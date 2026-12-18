@@ -124,7 +124,7 @@ button:focus-visible {
 
 .brand-subtitle {
   color: #a4a1ac;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.13em;
   white-space: nowrap;
@@ -144,7 +144,7 @@ button:focus-visible {
   color: #77747e;
   background: transparent;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   transition: background 160ms ease, color 160ms ease;
 }
@@ -170,7 +170,7 @@ button:focus-visible {
   color: #77747e;
   background: #fff;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 13px;
   text-align: left;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
@@ -202,7 +202,7 @@ button:focus-visible {
   padding: 4px 5px;
   border: 1px solid #e8e6eb;
   border-radius: 4px;
-  font: 500 9px/1 'DM Sans', sans-serif;
+  font: 500 11px/1 'DM Sans', sans-serif;
   white-space: nowrap;
 }
 
@@ -221,7 +221,7 @@ button:focus-visible {
   width: 31px;
   height: 31px;
   border-radius: 50%;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .mobile-menu {
@@ -256,7 +256,7 @@ button:focus-visible {
   color: #66636e;
   background: transparent;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
   text-align: left;
 }
 
@@ -277,7 +277,7 @@ button:focus-visible {
   justify-content: space-between;
   align-items: center;
   color: #a5a2ad;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -313,7 +313,7 @@ button:focus-visible {
   color: #47454e;
   background: transparent;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 650;
   text-align: left;
 }
@@ -330,7 +330,7 @@ button:focus-visible {
   flex: 0 0 auto;
   place-items: center;
   border-radius: 6px;
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 750;
   letter-spacing: -0.03em;
 }
@@ -374,7 +374,7 @@ button:focus-visible {
 .sidebar-group-count {
   margin-left: auto;
   color: #aaa7b1;
-  font: 500 9px/1 'DM Sans', sans-serif;
+  font: 500 11px/1 'DM Sans', sans-serif;
 }
 
 .chevron {
@@ -408,7 +408,7 @@ button:focus-visible {
   color: #85828d;
   background: transparent;
   cursor: pointer;
-  font-size: 10.5px;
+  font-size: 13.5px;
   line-height: 1.35;
   text-align: left;
   transition: color 140ms ease, background 140ms ease;
@@ -458,18 +458,18 @@ button:focus-visible {
 .sidebar-bottom p {
   margin: 10px 0 14px;
   color: #96939d;
-  font-size: 10px;
+  font-size: 12.5px;
   line-height: 1.7;
 }
 
 .sidebar-bottom p strong {
   color: #55515e;
-  font-size: 10.5px;
+  font-size: 13px;
 }
 
 .sidebar-bottom > span:last-child {
   color: #b3b0b9;
-  font-size: 8px;
+  font-size: 10.5px;
   font-weight: 650;
   letter-spacing: 0.1em;
 }
@@ -489,7 +489,7 @@ button:focus-visible {
 .home-eyebrow,
 .overline {
   color: #9c98a5;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.13em;
 }
@@ -555,7 +555,7 @@ button:focus-visible {
   max-width: 430px;
   margin: 15px 0 19px;
   color: #87848f;
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -571,7 +571,7 @@ button:focus-visible {
   background: var(--primary);
   box-shadow: 0 4px 10px rgb(255 57 34 / 18%);
   cursor: pointer;
-  font-size: 11px;
+  font-size: 13.5px;
   font-weight: 650;
   transition: background 150ms ease, transform 150ms ease;
 }
@@ -601,7 +601,7 @@ button:focus-visible {
   align-items: center;
   gap: 9px;
   color: #9a97a0;
-  font-size: 9px;
+  font-size: 11.5px;
 }
 
 .hero-proof strong {
@@ -820,7 +820,7 @@ button:focus-visible {
   margin: 0;
   color: #302e36;
   font-family: Manrope, sans-serif;
-  font-size: 19px;
+  font-size: 21px;
   font-weight: 700;
   letter-spacing: -0.045em;
 }
@@ -831,7 +831,7 @@ button:focus-visible {
   border-radius: 20px;
   color: #9a97a1;
   background: #fff;
-  font-size: 9px;
+  font-size: 11.5px;
 }
 
 .category-grid {
@@ -894,7 +894,7 @@ button:focus-visible {
   display: flex;
   justify-content: space-between;
   color: #b2afb8;
-  font-size: 8px;
+  font-size: 10.5px;
   font-weight: 650;
   letter-spacing: 0.1em;
 }
@@ -908,21 +908,21 @@ button:focus-visible {
   border-radius: 9px;
   color: var(--category-color);
   background: var(--category-bg);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 750;
 }
 
 .category-card > strong {
   margin-top: 10px;
   color: #37343e;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 650;
 }
 
 .category-description {
   margin-top: 5px;
   color: #94919b;
-  font-size: 9.5px;
+  font-size: 12.5px;
   line-height: 1.5;
 }
 
@@ -933,7 +933,7 @@ button:focus-visible {
   align-items: center;
   gap: 6px;
   color: var(--category-color);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 650;
 }
 
@@ -952,7 +952,7 @@ button:focus-visible {
   color: var(--primary);
   background: transparent;
   cursor: pointer;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 650;
 }
 
@@ -988,7 +988,7 @@ button:focus-visible {
   border-radius: 8px;
   color: var(--group-color);
   background: var(--group-soft);
-  font-size: 9px;
+  font-size: 11.5px;
   font-weight: 700;
 }
 
@@ -1004,7 +1004,7 @@ button:focus-visible {
   align-items: center;
   gap: 7px;
   color: #a19ea8;
-  font-size: 8px;
+  font-size: 10.5px;
 }
 
 .recent-category i {
@@ -1017,7 +1017,7 @@ button:focus-visible {
 .recent-copy strong {
   margin-top: 4px;
   color: #494650;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 650;
 }
 
@@ -1026,14 +1026,14 @@ button:focus-visible {
   margin-top: 3px;
   overflow: hidden;
   color: #9996a0;
-  font-size: 9px;
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .recent-time {
   color: #aaa7b0;
-  font-size: 9px;
+  font-size: 12px;
   text-align: right;
 }
 
@@ -1067,7 +1067,7 @@ button:focus-visible {
   flex-wrap: wrap;
   gap: 9px;
   color: #aaa7b1;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .breadcrumb button {
@@ -1092,7 +1092,7 @@ button:focus-visible {
   align-items: center;
   gap: 7px;
   color: var(--group-color);
-  font-size: 9px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -1126,7 +1126,7 @@ button:focus-visible {
   margin: 0;
   color: #77737d;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 19px;
+  font-size: 20px;
   line-height: 1.55;
 }
 
@@ -1136,14 +1136,14 @@ button:focus-visible {
   align-items: center;
   gap: 12px;
   color: #85818b;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .author-avatar {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .author-copy {
@@ -1154,19 +1154,19 @@ button:focus-visible {
 
 .author-copy strong {
   color: #5b5763;
-  font-size: 11px;
+  font-size: 13.5px;
   font-weight: 650;
 }
 
 .author-copy small {
   color: #aaa7b0;
-  font-size: 9px;
+  font-size: 11.5px;
 }
 
 .status-badge {
   padding: 3px 8px;
   border-radius: 999px;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 650;
   letter-spacing: 0.02em;
 }
@@ -1197,7 +1197,7 @@ button:focus-visible {
 .article-body {
   color: #37343a;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1.78;
 }
 
@@ -1303,7 +1303,7 @@ button:focus-visible {
   min-width: 480px;
   border-collapse: collapse;
   font-family: 'DM Sans', sans-serif;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.55;
 }
 
@@ -1318,7 +1318,7 @@ button:focus-visible {
 .table-wrap th {
   color: #5b5763;
   background: #f8f7f9;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
@@ -1353,7 +1353,7 @@ button:focus-visible {
   margin-top: 10px;
   color: var(--muted);
   font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   text-align: center;
 }
@@ -1371,7 +1371,7 @@ button:focus-visible {
   margin-bottom: 8px;
   color: #b72b1c;
   font-family: 'DM Sans', sans-serif;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.11em;
 }
@@ -1379,7 +1379,7 @@ button:focus-visible {
 .content-section blockquote p {
   margin: 0;
   color: inherit;
-  font-size: 16px;
+  font-size: 17px;
   font-style: italic;
   line-height: 1.65;
 }
@@ -1402,7 +1402,7 @@ button:focus-visible {
 .article-tags > span:first-child {
   margin-right: 4px;
   color: #aaa7b0;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
@@ -1413,7 +1413,7 @@ button:focus-visible {
   border-radius: 5px;
   color: #77737f;
   background: #fff;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .pagination {
@@ -1442,14 +1442,14 @@ button:focus-visible {
   align-items: center;
   gap: 5px;
   color: #9995a1;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 650;
   letter-spacing: 0.07em;
 }
 
 .page-turn strong {
   color: var(--primary);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 650;
 }
 
@@ -1476,7 +1476,7 @@ button:focus-visible {
   gap: 15px;
   border-top: 1px solid var(--line);
   color: #a09da7;
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .footer > span:first-child {
@@ -1485,7 +1485,7 @@ button:focus-visible {
 
 .footer > span:last-child {
   color: #aaa7b1;
-  font-size: 7px;
+  font-size: 10px;
   font-weight: 650;
   letter-spacing: 0.1em;
 }
@@ -1493,7 +1493,7 @@ button:focus-visible {
 .footer i {
   margin-left: 4px;
   color: var(--primary);
-  font-size: 10px;
+  font-size: 12px;
   font-style: normal;
 }
 
@@ -1557,7 +1557,7 @@ button:focus-visible {
 .search-caption {
   margin: 0 9px 8px;
   color: #a6a2ad;
-  font-size: 8px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
@@ -1596,13 +1596,13 @@ button:focus-visible {
 
 .search-result-copy strong {
   color: #4e4a55;
-  font-size: 10px;
+  font-size: 13.5px;
   font-weight: 650;
 }
 
 .search-result-copy small {
   color: #a19da8;
-  font-size: 8px;
+  font-size: 11.5px;
 }
 
 .search-result > svg {
@@ -1612,7 +1612,7 @@ button:focus-visible {
 .search-empty {
   padding: 30px 12px;
   color: #96929e;
-  font-size: 11px;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -1624,7 +1624,7 @@ button:focus-visible {
   gap: 17px;
   border-top: 1px solid #f0eef2;
   color: #a7a3ad;
-  font-size: 8px;
+  font-size: 10.5px;
 }
 
 .search-footer span {
@@ -1810,7 +1810,7 @@ button:focus-visible {
 
   .hero-intro {
     max-width: 440px;
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .hero-art {
@@ -1822,7 +1822,7 @@ button:focus-visible {
   }
 
   .section-heading h2 {
-    font-size: 17px;
+    font-size: 19px;
   }
 
   .category-grid {
@@ -1891,7 +1891,7 @@ button:focus-visible {
   }
 
   .article-description {
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .article-meta {
@@ -1912,11 +1912,11 @@ button:focus-visible {
   }
 
   .article-body {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .content-section blockquote p {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .section-divider {
