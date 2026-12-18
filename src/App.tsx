@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { articles, getArticle, getGroup, getSectionId, groups, imageSrc, parseInline, sectionText } from './lib/content'
+import { articles, getArticle, getGroup, getSectionId, groups, imageSrc, parseInline, REPO_URL, sectionText } from './lib/content'
 import type { Article, Block, Inline } from './lib/content'
 
 function SearchIcon() {
@@ -250,6 +250,111 @@ function HomePage({
   )
 }
 
+function useActiveSection(ids: string[]) {
+  const [active, setActive] = useState(ids[0])
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const offset = parseFloat(getComputedStyle(document.querySelector('.document-app') ?? document.documentElement).getPropertyValue('--sticky-top')) || 92
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+      if (atBottom) return setActive(ids[ids.length - 1])
+      // The current section is the last one whose heading has scrolled past the sticky top bar.
+      let current = ids[0]
+      for (const id of ids) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top <= offset + 24) current = id
+      }
+      setActive(current)
+    }
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [ids])
+  return [active, setActive] as const
+}
+
+function TableOfContents({ sections }: { sections: Article['sections'] }) {
+  const ids = useMemo(() => sections.map((section) => getSectionId(section.title)), [sections])
+  const [active, setActive] = useActiveSection(ids)
+
+  const goTo = (id: string) => {
+    setActive(id)
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  return (
+    <nav className="card toc" aria-label="Mục lục bài viết">
+      <p className="toc-title">Trong trang này</p>
+      <ul>
+        {sections.map((section, index) => (
+          <li key={ids[index]}>
+            <button
+              type="button"
+              className={active === ids[index] ? 'active' : undefined}
+              aria-current={active === ids[index] ? 'location' : undefined}
+              onClick={() => goTo(ids[index])}
+            >
+              {section.title}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+function ArticleActions({ article }: { article: Article }) {
+  const [copied, setCopied] = useState(false)
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1800)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  return (
+    <div className="article-actions">
+      <button type="button" onClick={copyLink} aria-live="polite">
+        <LinkIcon /> {copied ? 'Đã sao chép' : 'Sao chép liên kết'}
+      </button>
+      <a href={`${REPO_URL}/edit/main/content/${article.group}/${article.slug}.md`} target="_blank" rel="noopener noreferrer">
+        <EditIcon /> Sửa trên GitHub
+      </a>
+    </div>
+  )
+}
+
+function LinkIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5" />
+      <path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5" />
+    </svg>
+  )
+}
+
+function EditIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16v4Z" />
+      <path d="m13.5 6.5 4 4" />
+    </svg>
+  )
+}
+
 function ArticlePage({
   article,
   onSelectArticle,
@@ -266,7 +371,7 @@ function ArticlePage({
 
   return (
     <div className="reader-layout">
-      <article className="article">
+      <header className="card article-header">
         <div className="breadcrumb">
           <button type="button" onClick={onHome}>Document</button><span>/</span>
           <button type="button" onClick={onHome}>{group?.name}</button><span>/</span>
@@ -275,46 +380,51 @@ function ArticlePage({
         <div className={`article-label ${article.group}`}><span />{group?.name.toUpperCase()}<i />{article.category.toUpperCase()}</div>
         <h1>{article.title}</h1>
         <p className="article-description">{article.description}</p>
-        <div className="article-meta">
-          <span className="author-avatar">D</span>
-          <span className="author-copy"><strong>Document</strong><small>Người biên soạn</small></span>
-          <span className="article-meta-divider" />
-          <span>{article.updatedAt}</span>
-          <span className="article-meta-divider" />
-          <span>{article.readTime}</span>
-          {article.status !== 'published' && (
-            <span className={`status-badge ${article.status}`}>
-              {article.status === 'draft' ? 'Nháp' : 'Đang review'}
-            </span>
-          )}
+        <div className="article-header-footer">
+          <div className="article-meta">
+            <span>{article.readTime}</span>
+            <span className="article-meta-divider" />
+            <span>Cập nhật: {article.updatedAt}</span>
+            {article.status !== 'published' && (
+              <span className={`status-badge ${article.status}`}>
+                {article.status === 'draft' ? 'Nháp' : 'Đang review'}
+              </span>
+            )}
+          </div>
+          <ArticleActions article={article} />
         </div>
-        <div className="article-divider" />
-        <div className="article-body">
-          {article.sections.map((section, sectionIndex) => (
-            <section className="content-section" id={getSectionId(section.title)} key={section.title}>
-              <h2>{section.title}</h2>
-              {section.blocks.map((block, blockIndex) => <ContentBlock block={block} key={blockIndex} />)}
-              {sectionIndex < article.sections.length - 1 && <hr className="section-divider" />}
-            </section>
-          ))}
-        </div>
-        <div className="article-tags">
-          <span>CHỦ ĐỀ</span>
-          {article.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
-        </div>
-        <div className="pagination">
-          {previous ? (
-            <button type="button" className="page-turn" onClick={() => onSelectArticle(previous.slug)}>
-              <span><ArrowIcon left /> BÀI TRƯỚC</span><strong>{previous.title}</strong>
-            </button>
-          ) : <span />}
-          {next && (
-            <button type="button" className="page-turn next" onClick={() => onSelectArticle(next.slug)}>
-              <span>BÀI TIẾP THEO <ArrowIcon /></span><strong>{next.title}</strong>
-            </button>
-          )}
-        </div>
-      </article>
+      </header>
+
+      <div className="reader-grid">
+        <article className="card article">
+          <div className="article-body">
+            {article.sections.map((section, sectionIndex) => (
+              <section className="content-section" id={getSectionId(section.title)} key={section.title}>
+                <h2>{section.title}</h2>
+                {section.blocks.map((block, blockIndex) => <ContentBlock block={block} key={blockIndex} />)}
+                {sectionIndex < article.sections.length - 1 && <hr className="section-divider" />}
+              </section>
+            ))}
+          </div>
+          <div className="article-tags">
+            <span>CHỦ ĐỀ</span>
+            {article.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
+          </div>
+          <div className="pagination">
+            {previous ? (
+              <button type="button" className="page-turn" onClick={() => onSelectArticle(previous.slug)}>
+                <span><ArrowIcon left /> BÀI TRƯỚC</span><strong>{previous.title}</strong>
+              </button>
+            ) : <span />}
+            {next && (
+              <button type="button" className="page-turn next" onClick={() => onSelectArticle(next.slug)}>
+                <span>BÀI TIẾP THEO <ArrowIcon /></span><strong>{next.title}</strong>
+              </button>
+            )}
+          </div>
+        </article>
+        {article.sections.length > 1 && <TableOfContents sections={article.sections} />}
+      </div>
     </div>
   )
 }
@@ -495,7 +605,7 @@ export default function App() {
 
       <div className="workspace">
         {sidebarOpen && <button className="mobile-scrim" aria-label="Đóng menu" onClick={() => setSidebarOpen(false)} />}
-        <aside className={`sidebar${sidebarOpen ? ' open' : ''}`}>
+        <aside className={`sidebar card${sidebarOpen ? ' open' : ''}`}>
           <button type="button" className={`sidebar-home${!article ? ' active' : ''}`} onClick={goHome}>
             <span className="home-icon">⌂</span> Tổng quan
           </button>
