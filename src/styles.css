@@ -241,7 +241,7 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   border-right: 1px solid var(--line);
-  background: rgb(255 255 255 / 82%);
+  background: #f9f9f9;
 }
 
 .sidebar-home {
@@ -477,7 +477,8 @@ button:focus-visible {
 .main-content {
   min-width: 0;
   flex: 1;
-  padding: 0 46px;
+  padding: 0 32px;
+  background: #ffffff;
 }
 
 .home-page {
@@ -1047,7 +1048,7 @@ button:focus-visible {
 }
 
 .reader-layout {
-  max-width: 780px;
+  max-width: 900px;
   min-height: calc(100vh - 160px);
   margin: 0 auto;
   padding: 50px 0 76px;
@@ -1055,7 +1056,7 @@ button:focus-visible {
 
 .article {
   min-width: 0;
-  max-width: 740px;
+  max-width: 880px;
   margin: 0 auto;
   padding: 0 10px;
 }
