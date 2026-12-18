@@ -41,9 +41,9 @@ button:focus-visible {
   --primary-soft: #fff1ee;
   --primary-border: #ffd7d0;
   --primary-ink: #1b100d;
-  --container: 1280px;
+  --container: 1440px;
   --card-radius: 28px;
-  --sticky-top: 92px;
+  --sticky-top: 88px;
   min-height: 100vh;
   color: var(--ink);
   background: #f9f9f9;
@@ -51,7 +51,7 @@ button:focus-visible {
 
 .topbar {
   height: 72px;
-  padding: 0 max(34px, calc((100vw - var(--container)) / 2 + 24px));
+  padding: 0 max(16px, calc((100vw - var(--container)) / 2 + 16px));
   display: grid;
   grid-template-columns: minmax(270px, 1fr) auto minmax(270px, 1fr);
   align-items: center;
@@ -233,7 +233,7 @@ button:focus-visible {
   max-width: var(--container);
   min-height: calc(100vh - 72px);
   margin: 0 auto;
-  padding: 20px 24px 0;
+  padding: 16px 16px 0;
   display: flex;
   align-items: flex-start;
   gap: 20px;
@@ -248,7 +248,7 @@ button:focus-visible {
 .sidebar {
   width: 268px;
   flex: 0 0 268px;
-  height: calc(100vh - var(--sticky-top) - 20px);
+  height: calc(100vh - var(--sticky-top) - 16px);
   padding: 20px 14px 16px;
   position: sticky;
   top: var(--sticky-top);
@@ -380,10 +380,14 @@ button:focus-visible {
   --group-soft: #f0edfc;
 }
 
-.sidebar-group-icon,
 .group-badge {
   color: var(--group-color);
   background: var(--group-soft);
+}
+
+.sidebar-group-icon {
+  color: #6f6b77;
+  background: #f0eff2;
 }
 
 .sidebar-group-count {
@@ -1140,7 +1144,7 @@ button:focus-visible {
 }
 
 .toc {
-  max-height: calc(100vh - var(--sticky-top) - 20px);
+  max-height: calc(100vh - var(--sticky-top) - 16px);
   padding: 20px 14px 16px;
   position: sticky;
   top: var(--sticky-top);
@@ -1781,7 +1785,7 @@ button:focus-visible {
 
 @media (max-width: 1120px) {
   .topbar {
-    padding: 0 22px;
+    padding: 0 16px;
     grid-template-columns: minmax(225px, 1fr) auto minmax(210px, 1fr);
     gap: 15px;
   }
