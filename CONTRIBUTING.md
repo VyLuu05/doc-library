@@ -62,7 +62,7 @@ readTime: 5            # số phút đọc (không bắt buộc, mặc định t
 | In nghiêng | `*chữ nghiêng*` | |
 | Code trong dòng | `` `tên_biến` `` | |
 | Link ra ngoài | `[NN/g](https://www.nngroup.com)` | Tự mở trong tab mới. |
-| Link tới bài khác | `[Discovery](../po/product-discovery.md)` | Ghi đường dẫn tới file `.md`; site tự đổi thành `#/docs/product-discovery`. |
+| Link tới bài khác | `[Tuần 1](../po/tuan-1-tu-duy-nhu-mot-po.md)` | Ghi đường dẫn tới file `.md`; site tự đổi thành `#/docs/tuan-1-tu-duy-nhu-mot-po`. |
 | Gạch đầu dòng | `- Nội dung` | |
 | Danh sách đánh số | `1. Nội dung` | |
 | Callout "GHI NHỚ" | `> Nội dung` | Một mục có thể có nhiều callout. |
