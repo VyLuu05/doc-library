@@ -1,0 +1,568 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { articles, getArticle, getGroup, getSectionId, groups, imageSrc, parseInline, sectionText } from './lib/content'
+import type { Article, Block, Inline } from './lib/content'
+
+function SearchIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="10.8" cy="10.8" r="6.8" />
+      <path d="m16 16 4.2 4.2" />
+    </svg>
+  )
+}
+
+function ArrowIcon({ left = false }: { left?: boolean }) {
+  return (
+    <svg viewBox="0 0 20 20" aria-hidden="true" className={left ? 'arrow-left' : ''}>
+      <path d="M4 10h12M10 4l6 6-6 6" />
+    </svg>
+  )
+}
+
+function LogoMark() {
+  return (
+    <span className="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32">
+        <path d="M8 6.5h11.5a4.5 4.5 0 0 1 4.5 4.5v14H12a4 4 0 0 1-4-4V6.5Z" />
+        <path d="M12 11h7M12 15h7M12 19h4M8 21a4 4 0 0 0 4 4" />
+      </svg>
+    </span>
+  )
+}
+
+function SearchDialog({
+  onClose,
+  onSelect,
+}: {
+  onClose: () => void
+  onSelect: (slug: string) => void
+}) {
+  const [term, setTerm] = useState('')
+  const inputRef = useRef<HTMLInputElement>(null)
+  const results = useMemo(() => {
+    const query = term.trim().toLocaleLowerCase('vi')
+    if (!query) return articles.slice(0, 5)
+
+    return articles.filter((article) => {
+      const group = getGroup(article.group)?.name ?? ''
+      const text = [
+        article.title,
+        article.description,
+        article.category,
+        group,
+        ...article.tags,
+        ...article.sections.map(sectionText),
+      ].join(' ').toLocaleLowerCase('vi')
+      return text.includes(query)
+    })
+  }, [term])
+
+  useEffect(() => {
+    inputRef.current?.focus()
+  }, [])
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+      if (event.key === 'Enter' && results[0]) onSelect(results[0].slug)
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [onClose, onSelect, results])
+
+  return (
+    <div className="search-overlay" onMouseDown={onClose}>
+      <section
+        className="search-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Tìm tài liệu"
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        <label className="search-input">
+          <SearchIcon />
+          <input
+            ref={inputRef}
+            value={term}
+            onChange={(event) => setTerm(event.target.value)}
+            placeholder="Tìm tài liệu, chủ đề..."
+            aria-label="Tìm tài liệu"
+          />
+          <kbd>ESC</kbd>
+        </label>
+        <div className="search-results">
+          <p className="search-caption">{term ? `${results.length} kết quả` : 'GỢI Ý TÀI LIỆU'}</p>
+          {results.length ? results.map((article) => (
+            <button
+              type="button"
+              className="search-result"
+              key={article.slug}
+              onClick={() => onSelect(article.slug)}
+            >
+              <span className={`group-badge ${article.group}`}>{getGroup(article.group)?.short}</span>
+              <span className="search-result-copy">
+                <strong>{article.title}</strong>
+                <small>{getGroup(article.group)?.name} · {article.category}</small>
+              </span>
+              <ArrowIcon />
+            </button>
+          )) : (
+            <div className="search-empty">Không tìm thấy tài liệu phù hợp.</div>
+          )}
+        </div>
+        <div className="search-footer">
+          <span><kbd>↵</kbd> mở tài liệu đầu tiên</span>
+          <span><kbd>ESC</kbd> đóng tìm kiếm</span>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function SidebarArticle({
+  article,
+  active,
+  onSelect,
+}: {
+  article: Article
+  active: boolean
+  onSelect: (slug: string) => void
+}) {
+  return (
+    <button
+      type="button"
+      className={`sidebar-article${active ? ' active' : ''}`}
+      onClick={() => onSelect(article.slug)}
+    >
+      <span className="sidebar-dot" />
+      <span>{article.title}</span>
+    </button>
+  )
+}
+
+function HomePage({
+  activeGroup,
+  onSelectGroup,
+  onSelectArticle,
+}: {
+  activeGroup: string
+  onSelectGroup: (group: string) => void
+  onSelectArticle: (slug: string) => void
+}) {
+  const visibleArticles = activeGroup === 'all'
+    ? articles
+    : articles.filter((article) => article.group === activeGroup)
+
+  return (
+    <div className="home-page">
+      <div className="home-eyebrow"><span /> THƯ VIỆN KIẾN THỨC CỦA BẠN</div>
+      <section className="hero">
+        <div className="hero-copy">
+          <p className="overline">HỌC HỎI · GHI CHÚ · PHÁT TRIỂN</p>
+          <h1>Mọi kiến thức,<br /><em>ở đúng một nơi.</em></h1>
+          <p className="hero-intro">
+            Không gian lưu trữ những điều bạn đang học về UX, Product Owner và UI Design.
+            Dễ tìm lại, dễ kết nối và luôn sẵn sàng cho ý tưởng tiếp theo.
+          </p>
+          <button type="button" className="primary-button" onClick={() => onSelectArticle('ux-foundations')}>
+            Bắt đầu khám phá <ArrowIcon />
+          </button>
+          <div className="hero-proof">
+            <span className="proof-avatars" aria-hidden="true"><i>U</i><i>P</i><i>D</i></span>
+            <span><strong>3 chủ đề</strong> để bắt đầu hành trình</span>
+          </div>
+        </div>
+        <div className="hero-art" aria-hidden="true">
+          <div className="art-orbit orbit-one" />
+          <div className="art-orbit orbit-two" />
+          <div className="art-sheet sheet-back">
+            <span className="art-label">LEARNING PATH</span>
+            <div className="art-line short" />
+            <div className="art-line" />
+            <div className="art-mini-row"><i /><span /><b /></div>
+          </div>
+          <div className="art-sheet sheet-front">
+            <span className="art-file-icon">✳</span>
+            <span className="art-label">YOUR KNOWLEDGE</span>
+            <strong>Ideas become<br />understanding.</strong>
+            <div className="art-progress"><i /></div>
+            <span className="art-progress-caption">A little, every day</span>
+          </div>
+          <span className="art-spark spark-one">✳</span>
+          <span className="art-spark spark-two">✦</span>
+        </div>
+      </section>
+
+      <div className="section-heading">
+        <div>
+          <p className="overline">KHÁM PHÁ THEO CHỦ ĐỀ</p>
+          <h2>Chọn nơi bạn muốn bắt đầu</h2>
+        </div>
+        <span className="count-pill">{articles.length} tài liệu mẫu</span>
+      </div>
+      <div className="category-grid">
+        {groups.map((group, index) => {
+          const count = articles.filter((article) => article.group === group.id).length
+          return (
+            <button
+              type="button"
+              className={`category-card ${group.id}${activeGroup === group.id ? ' selected' : ''}`}
+              key={group.id}
+              onClick={() => onSelectGroup(activeGroup === group.id ? 'all' : group.id)}
+            >
+              <span className="category-topline">
+                <span>0{index + 1}</span><span>{String(count).padStart(2, '0')} NOTES</span>
+              </span>
+              <span className="category-icon">{group.short}</span>
+              <strong>{group.name}</strong>
+              <span className="category-description">{group.description}</span>
+              <span className="category-link">Khám phá chủ đề <ArrowIcon /></span>
+            </button>
+          )
+        })}
+      </div>
+
+      <div className="section-heading recent-heading">
+        <div>
+          <p className="overline">{activeGroup === 'all' ? 'ĐỌC VÀ TIẾP TỤC HỌC' : getGroup(activeGroup)?.name.toUpperCase()}</p>
+          <h2>{activeGroup === 'all' ? 'Tài liệu gần đây' : 'Tài liệu trong chủ đề'}</h2>
+        </div>
+        {activeGroup !== 'all' && (
+          <button type="button" className="text-button" onClick={() => onSelectGroup('all')}>Xem tất cả</button>
+        )}
+      </div>
+      <div className="recent-list">
+        {visibleArticles.map((article, index) => (
+          <button type="button" className="recent-row" key={article.slug} onClick={() => onSelectArticle(article.slug)}>
+            <span className={`recent-number ${article.group}`}>0{index + 1}</span>
+            <span className="recent-copy">
+              <span className="recent-category">{getGroup(article.group)?.name}<i />{article.category}</span>
+              <strong>{article.title}</strong>
+              <span>{article.description}</span>
+            </span>
+            <span className="recent-time">{article.readTime}</span>
+            <span className="recent-arrow"><ArrowIcon /></span>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function ArticlePage({
+  article,
+  onSelectArticle,
+  onHome,
+}: {
+  article: Article
+  onSelectArticle: (slug: string) => void
+  onHome: () => void
+}) {
+  const group = getGroup(article.group)
+  const index = articles.findIndex((item) => item.slug === article.slug)
+  const previous = articles[index - 1]
+  const next = articles[index + 1]
+
+  return (
+    <div className="reader-layout">
+      <article className="article">
+        <div className="breadcrumb">
+          <button type="button" onClick={onHome}>Document</button><span>/</span>
+          <button type="button" onClick={onHome}>{group?.name}</button><span>/</span>
+          <span>{article.category}</span>
+        </div>
+        <div className={`article-label ${article.group}`}><span />{group?.name.toUpperCase()}<i />{article.category.toUpperCase()}</div>
+        <h1>{article.title}</h1>
+        <p className="article-description">{article.description}</p>
+        <div className="article-meta">
+          <span className="author-avatar">D</span>
+          <span className="author-copy"><strong>Document</strong><small>Người biên soạn</small></span>
+          <span className="article-meta-divider" />
+          <span>{article.updatedAt}</span>
+          <span className="article-meta-divider" />
+          <span>{article.readTime}</span>
+          {article.status !== 'published' && (
+            <span className={`status-badge ${article.status}`}>
+              {article.status === 'draft' ? 'Nháp' : 'Đang review'}
+            </span>
+          )}
+        </div>
+        <div className="article-divider" />
+        <div className="article-body">
+          {article.sections.map((section, sectionIndex) => (
+            <section className="content-section" id={getSectionId(section.title)} key={section.title}>
+              <h2>{section.title}</h2>
+              {section.blocks.map((block, blockIndex) => <ContentBlock block={block} key={blockIndex} />)}
+              {sectionIndex < article.sections.length - 1 && <hr className="section-divider" />}
+            </section>
+          ))}
+        </div>
+        <div className="article-tags">
+          <span>CHỦ ĐỀ</span>
+          {article.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}
+        </div>
+        <div className="pagination">
+          {previous ? (
+            <button type="button" className="page-turn" onClick={() => onSelectArticle(previous.slug)}>
+              <span><ArrowIcon left /> BÀI TRƯỚC</span><strong>{previous.title}</strong>
+            </button>
+          ) : <span />}
+          {next && (
+            <button type="button" className="page-turn next" onClick={() => onSelectArticle(next.slug)}>
+              <span>BÀI TIẾP THEO <ArrowIcon /></span><strong>{next.title}</strong>
+            </button>
+          )}
+        </div>
+      </article>
+    </div>
+  )
+}
+
+function InlineNodes({ nodes }: { nodes: Inline[] }) {
+  return nodes.map((node, index) => {
+    switch (node.type) {
+      case 'text':
+        return node.text
+      case 'bold':
+        return <strong key={index}><InlineNodes nodes={node.children} /></strong>
+      case 'italic':
+        return <em key={index}><InlineNodes nodes={node.children} /></em>
+      case 'code':
+        return <code key={index}>{node.text}</code>
+      case 'image':
+        return <img className="inline-image" key={index} src={imageSrc(node.src)} alt={node.alt} loading="lazy" />
+      case 'link':
+        return (
+          <a
+            key={index}
+            href={node.href}
+            {...(node.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            <InlineNodes nodes={node.children} />
+          </a>
+        )
+    }
+  })
+}
+
+function RichText({ text }: { text: string }) {
+  return <InlineNodes nodes={parseInline(text)} />
+}
+
+function ContentBlock({ block }: { block: Block }) {
+  switch (block.type) {
+    case 'paragraph':
+      return <p><RichText text={block.text} /></p>
+    case 'list': {
+      const items = block.items.map((item, index) => <li key={index}><RichText text={item} /></li>)
+      return block.ordered ? <ol>{items}</ol> : <ul>{items}</ul>
+    }
+    case 'callout':
+      return <blockquote><span>GHI NHỚ</span><p><RichText text={block.text} /></p></blockquote>
+    case 'table':
+      return (
+        <div className="table-wrap" role="region" aria-label="Bảng" tabIndex={0}>
+          <table>
+            <thead>
+              <tr>
+                {block.header.map((cell, index) => (
+                  <th key={index} scope="col" style={block.align[index] ? { textAlign: block.align[index] } : undefined}>
+                    <RichText text={cell} />
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row, rowIndex) => (
+                <tr key={rowIndex}>
+                  {row.map((cell, index) => (
+                    <td key={index} style={block.align[index] ? { textAlign: block.align[index] } : undefined}>
+                      <RichText text={cell} />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )
+    case 'image':
+      if (!block.src) return null
+      return (
+        <figure className="content-figure">
+          <img src={block.src} alt={block.alt} loading="lazy" />
+          {block.caption && <figcaption>{block.caption}</figcaption>}
+        </figure>
+      )
+  }
+}
+
+function readSlugFromHash() {
+  const match = window.location.hash.match(/^#\/docs\/([^/?]+)/)
+  return match?.[1] ?? null
+}
+
+export default function App() {
+  const [articleSlug, setArticleSlug] = useState(readSlugFromHash)
+  const [activeGroup, setActiveGroup] = useState('all')
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({ ux: true, po: true, ui: true })
+  const [searchOpen, setSearchOpen] = useState(false)
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const article = getArticle(articleSlug)
+
+  const goHome = () => {
+    window.location.hash = '/docs'
+    setArticleSlug(null)
+    setActiveGroup('all')
+    setSidebarOpen(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const selectArticle = (slug: string) => {
+    window.location.hash = `/docs/${slug}`
+    setArticleSlug(slug)
+    setSearchOpen(false)
+    setSidebarOpen(false)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const selectGroup = (group: string) => {
+    setActiveGroup(group)
+    goHome()
+    if (group !== 'all') setActiveGroup(group)
+  }
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setArticleSlug(readSlugFromHash())
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault()
+        setSearchOpen(true)
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+
+  return (
+    <div className="document-app">
+      <header className="topbar">
+        <div className="topbar-brand">
+          <button
+            type="button"
+            className="mobile-menu"
+            aria-label={sidebarOpen ? 'Đóng menu' : 'Mở menu'}
+            onClick={() => setSidebarOpen((open) => !open)}
+          >
+            <span /><span /><span />
+          </button>
+          <button type="button" className="brand-button" onClick={goHome}>
+            <LogoMark /><span className="brand-name">Document<span>.</span></span>
+          </button>
+          <span className="brand-divider" />
+          <span className="brand-subtitle">KNOWLEDGE SPACE</span>
+        </div>
+        <nav className="top-nav" aria-label="Chủ đề tài liệu">
+          <button className={activeGroup === 'all' && !article ? 'active' : ''} onClick={() => selectGroup('all')} type="button">Tất cả</button>
+          {groups.map((group) => (
+            <button
+              type="button"
+              className={activeGroup === group.id || article?.group === group.id ? 'active' : ''}
+              key={group.id}
+              onClick={() => selectGroup(group.id)}
+            >
+              {group.short}
+            </button>
+          ))}
+        </nav>
+        <div className="topbar-actions">
+          <button type="button" className="search-trigger" onClick={() => setSearchOpen(true)}>
+            <SearchIcon /><span>Tìm tài liệu</span><kbd>⌘ K</kbd>
+          </button>
+          <span className="profile-avatar" title="Không gian cá nhân">D</span>
+        </div>
+      </header>
+
+      <div className="workspace">
+        {sidebarOpen && <button className="mobile-scrim" aria-label="Đóng menu" onClick={() => setSidebarOpen(false)} />}
+        <aside className={`sidebar${sidebarOpen ? ' open' : ''}`}>
+          <button type="button" className={`sidebar-home${!article ? ' active' : ''}`} onClick={goHome}>
+            <span className="home-icon">⌂</span> Tổng quan
+          </button>
+          <div className="sidebar-heading">
+            <span>THƯ VIỆN</span>
+            <button type="button" aria-label="Tìm kiếm tài liệu" onClick={() => setSearchOpen(true)}><SearchIcon /></button>
+          </div>
+          <nav className="sidebar-nav" aria-label="Điều hướng tài liệu">
+            {groups.map((group) => {
+              const groupArticles = articles.filter((item) => item.group === group.id)
+              const expanded = expandedGroups[group.id]
+              return (
+                <div className="sidebar-group" key={group.id}>
+                  <button
+                    className="sidebar-group-title"
+                    type="button"
+                    aria-expanded={expanded}
+                    onClick={() => setExpandedGroups((current) => ({ ...current, [group.id]: !current[group.id] }))}
+                  >
+                    <span className={`sidebar-group-icon ${group.id}`}>{group.short.slice(0, 1)}</span>
+                    <span>{group.name}</span>
+                    <span className="sidebar-group-count">{String(groupArticles.length).padStart(2, '0')}</span>
+                    <span className={`chevron${expanded ? ' expanded' : ''}`} />
+                  </button>
+                  {expanded && (
+                    <div className="sidebar-items">
+                      {groupArticles.map((item) => (
+                        <SidebarArticle
+                          key={item.slug}
+                          article={item}
+                          active={article?.slug === item.slug}
+                          onSelect={selectArticle}
+                        />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </nav>
+          <div className="sidebar-bottom">
+            <span className="sidebar-note-icon">✳</span>
+            <p><strong>Một ý tưởng hay?</strong><br />Ghi lại trước khi nó vụt mất.</p>
+            <span>YOUR SPACE · 2026</span>
+          </div>
+        </aside>
+
+        <main className="main-content">
+          {article ? (
+            <ArticlePage article={article} onSelectArticle={selectArticle} onHome={goHome} />
+          ) : (
+            <HomePage
+              activeGroup={activeGroup}
+              onSelectGroup={selectGroup}
+              onSelectArticle={selectArticle}
+            />
+          )}
+          <footer className="footer">
+            <span>Document<span>.</span> — Nơi những điều bạn học được kết nối với nhau.</span>
+            <span>MADE FOR YOUR CURIOSITY <i>✳</i></span>
+          </footer>
+        </main>
+      </div>
+
+      {searchOpen && (
+        <SearchDialog onClose={() => setSearchOpen(false)} onSelect={selectArticle} />
+      )}
+    </div>
+  )
+}

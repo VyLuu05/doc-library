@@ -1,0 +1,8 @@
+{
+  // Hide generated folders from the Explorer and search (used when doc/ is opened on its own).
+  "files.exclude": {
+    "dist": true,
+    "node_modules": true,
+    "**/.DS_Store": true
+  }
+}
