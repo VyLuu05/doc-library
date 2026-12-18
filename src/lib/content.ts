@@ -6,9 +6,6 @@ import type { Article } from './markdown'
 export type { Align, Article, Block, Inline, Section, Status } from './markdown'
 export { parseInline, sectionText } from './markdown'
 
-/** GitHub repo that hosts this site, used for "Sửa trên GitHub" links. */
-export const REPO_URL = 'https://github.com/VyLuu05/doc-library'
-
 export const groups = [
   {
     id: 'ux' as const,

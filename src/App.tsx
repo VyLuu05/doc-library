@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { articles, getArticle, getGroup, getSectionId, groups, imageSrc, parseInline, REPO_URL, sectionText } from './lib/content'
+import { articles, getArticle, getGroup, getSectionId, groups, imageSrc, parseInline, sectionText } from './lib/content'
 import type { Article, Block, Inline } from './lib/content'
 
 function SearchIcon() {
@@ -312,49 +312,6 @@ function TableOfContents({ sections }: { sections: Article['sections'] }) {
   )
 }
 
-function ArticleActions({ article }: { article: Article }) {
-  const [copied, setCopied] = useState(false)
-
-  const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href)
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 1800)
-    } catch {
-      setCopied(false)
-    }
-  }
-
-  return (
-    <div className="article-actions">
-      <button type="button" onClick={copyLink} aria-live="polite">
-        <LinkIcon /> {copied ? 'Đã sao chép' : 'Sao chép liên kết'}
-      </button>
-      <a href={`${REPO_URL}/edit/main/content/${article.group}/${article.slug}.md`} target="_blank" rel="noopener noreferrer">
-        <EditIcon /> Sửa trên GitHub
-      </a>
-    </div>
-  )
-}
-
-function LinkIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5" />
-      <path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5" />
-    </svg>
-  )
-}
-
-function EditIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 20h4L19 9a2.83 2.83 0 0 0-4-4L4 16v4Z" />
-      <path d="m13.5 6.5 4 4" />
-    </svg>
-  )
-}
-
 function ArticlePage({
   article,
   onSelectArticle,
@@ -391,7 +348,6 @@ function ArticlePage({
               </span>
             )}
           </div>
-          <ArticleActions article={article} />
         </div>
       </header>
 
