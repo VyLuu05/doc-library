@@ -223,10 +223,6 @@ function HomePage({
           <button type="button" className="primary-button" onClick={() => onSelectArticle('ux-foundations')}>
             Bắt đầu khám phá <ArrowIcon />
           </button>
-          <div className="hero-proof">
-            <span className="proof-avatars" aria-hidden="true"><i>U</i><i>P</i><i>D</i></span>
-            <span><strong>3 chủ đề</strong> để bắt đầu hành trình</span>
-          </div>
         </div>
         <div className="hero-art" aria-hidden="true">
           <div className="art-orbit orbit-one" />
@@ -610,7 +606,6 @@ export default function App() {
           <button type="button" className="search-trigger" onClick={() => setSearchOpen(true)}>
             <SearchIcon /><span>Tìm tài liệu</span><kbd>⌘ K</kbd>
           </button>
-          <span className="profile-avatar" title="Không gian cá nhân">D</span>
         </div>
       </header>
 
