@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { articles, getArticle, getGroup, getSectionId, groups, imageSrc, parseInline, sectionText } from './lib/content'
 import type { Article, Block, Inline } from './lib/content'
 
+const RECENT_LIMIT = 5
+
 function SearchIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -205,8 +207,11 @@ function HomePage({
   onSelectGroup: (group: string) => void
   onSelectArticle: (slug: string) => void
 }) {
+  // "Tài liệu gần đây": 5 bài cập nhật mới nhất; trong một chủ đề thì hiện đủ.
   const visibleArticles = activeGroup === 'all'
-    ? articles
+    ? [...articles]
+      .sort((a, b) => b.updatedAtIso.localeCompare(a.updatedAtIso) || b.order - a.order)
+      .slice(0, RECENT_LIMIT)
     : articles.filter((article) => article.group === activeGroup)
 
   return (
