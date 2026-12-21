@@ -135,7 +135,6 @@ function SidebarArticle({
       className={`sidebar-article${active ? ' active' : ''}`}
       onClick={() => onSelect(article.slug)}
     >
-      <span className="sidebar-dot" />
       <span>{article.title}</span>
     </button>
   )

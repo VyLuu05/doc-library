@@ -440,22 +440,9 @@ button:focus-visible {
 }
 
 .sidebar-article.active {
-  color: var(--primary);
-  background: var(--primary-soft);
+  color: #000000;
+  background: #f4efef;
   font-weight: 650;
-}
-
-.sidebar-dot {
-  width: 4px;
-  height: 4px;
-  flex: 0 0 4px;
-  border-radius: 50%;
-  background: #c9c6cf;
-}
-
-.sidebar-article.active .sidebar-dot {
-  background: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-border);
 }
 
 .sidebar-bottom {
