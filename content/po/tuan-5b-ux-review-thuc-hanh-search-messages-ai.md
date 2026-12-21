@@ -6,6 +6,7 @@ updatedAt: 2026-12-21
 tags: [Product Owner, UX review, Feature brief, AI prototype]
 status: published
 order: 17
+series: "Tuần 5: Wireframes, Prototypes & UX Review"
 ---
 
 ## Buổi này học gì?

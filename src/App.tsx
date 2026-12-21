@@ -140,6 +140,62 @@ function SidebarArticle({
   )
 }
 
+type SidebarEntry =
+  | { kind: 'article'; article: Article }
+  | { kind: 'series'; title: string; articles: Article[] }
+
+/** Gom các bài liền nhau có cùng `series` thành một mục cha. */
+function toSidebarEntries(list: Article[]): SidebarEntry[] {
+  const entries: SidebarEntry[] = []
+  for (const article of list) {
+    const last = entries[entries.length - 1]
+    if (article.series && last?.kind === 'series' && last.title === article.series) last.articles.push(article)
+    else if (article.series) entries.push({ kind: 'series', title: article.series, articles: [article] })
+    else entries.push({ kind: 'article', article })
+  }
+  return entries
+}
+
+function SidebarSeries({
+  title,
+  items,
+  activeSlug,
+  onSelect,
+}: {
+  title: string
+  items: Article[]
+  activeSlug?: string
+  onSelect: (slug: string) => void
+}) {
+  const containsActive = items.some((item) => item.slug === activeSlug)
+  const [open, setOpen] = useState(containsActive)
+  const [prevContains, setPrevContains] = useState(containsActive)
+  if (containsActive !== prevContains) {
+    setPrevContains(containsActive)
+    if (containsActive) setOpen(true)
+  }
+  return (
+    <div className="sidebar-series">
+      <button
+        type="button"
+        className={`sidebar-series-title${containsActive ? ' has-active' : ''}`}
+        aria-expanded={open}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <span>{title}</span>
+        <span className={`chevron${open ? ' expanded' : ''}`} />
+      </button>
+      {open && (
+        <div className="sidebar-series-items">
+          {items.map((item) => (
+            <SidebarArticle key={item.slug} article={item} active={activeSlug === item.slug} onSelect={onSelect} />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 function HomePage({
   activeGroup,
   onSelectGroup,
@@ -587,14 +643,24 @@ export default function App() {
                   </button>
                   {expanded && (
                     <div className="sidebar-items">
-                      {groupArticles.map((item) => (
-                        <SidebarArticle
-                          key={item.slug}
-                          article={item}
-                          active={article?.slug === item.slug}
-                          onSelect={selectArticle}
-                        />
-                      ))}
+                      {toSidebarEntries(groupArticles).map((entry) =>
+                        entry.kind === 'series' ? (
+                          <SidebarSeries
+                            key={`series:${entry.title}`}
+                            title={entry.title}
+                            items={entry.articles}
+                            activeSlug={article?.slug}
+                            onSelect={selectArticle}
+                          />
+                        ) : (
+                          <SidebarArticle
+                            key={entry.article.slug}
+                            article={entry.article}
+                            active={article?.slug === entry.article.slug}
+                            onSelect={selectArticle}
+                          />
+                        ),
+                      )}
                     </div>
                   )}
                 </div>

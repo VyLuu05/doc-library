@@ -6,6 +6,7 @@ updatedAt: 2026-12-18
 tags: [Product Owner, PRD, User story, Acceptance criteria]
 status: published
 order: 13
+series: "Tuần 2: Từ Problem statement đến PRD"
 ---
 
 ## Buổi này học gì?

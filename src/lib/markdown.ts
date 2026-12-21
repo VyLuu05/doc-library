@@ -41,6 +41,8 @@ export type Article = {
   tags: string[]
   status: Status
   order: number
+  /** Tên mục cha trong sidebar: các bài cùng series được gom lại (vd: Tuần 5a, 5b). */
+  series?: string
   sections: Section[]
 }
 
@@ -389,6 +391,7 @@ export function parseArticle(raw: string, path: string): ParseResult {
       tags,
       status,
       order: Number.isFinite(order) && str('order') ? order : 999,
+      ...(str('series') ? { series: str('series') } : {}),
       sections,
     },
   }

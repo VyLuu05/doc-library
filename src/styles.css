@@ -445,6 +445,45 @@ button:focus-visible {
   font-weight: 650;
 }
 
+.sidebar-series-title {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  border: 0;
+  border-radius: 6px;
+  color: #55515e;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  transition: color 140ms ease, background 140ms ease;
+}
+
+.sidebar-series-title:hover {
+  color: #292730;
+  background: #f8f7fa;
+}
+
+.sidebar-series-title.has-active {
+  color: #000000;
+}
+
+.sidebar-series-title .chevron {
+  flex: 0 0 6px;
+}
+
+.sidebar-series-items {
+  margin: 2px 0 4px 8px;
+  padding-left: 8px;
+  border-left: 1px solid #ebe9ee;
+}
+
 .sidebar-bottom {
   margin-top: auto;
   padding: 15px 12px 0;

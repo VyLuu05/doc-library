@@ -40,6 +40,7 @@ updatedAt: 2026-12-18
 tags: [User story, Backlog]
 status: draft          # draft | review | published
 order: 3               # thứ tự trong nhóm (không bắt buộc)
+series: "Tuần 5: ..."   # gom các bài liền nhau cùng series thành một mục cha trong sidebar (không bắt buộc)
 readTime: 5            # số phút đọc (không bắt buộc, mặc định tự tính)
 ---
 
