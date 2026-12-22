@@ -454,16 +454,19 @@ function InlineNodes({ nodes }: { nodes: Inline[] }) {
         return <code key={index}>{node.text}</code>
       case 'image':
         return <img className="inline-image" key={index} src={imageSrc(node.src)} alt={node.alt} loading="lazy" />
-      case 'link':
+      case 'link': {
+        const docSlug = node.href.match(/^#\/docs\/([^/?#]+)/)?.[1]
         return (
           <a
             key={index}
-            href={node.href}
+            href={docSlug ? docsPath(docSlug) : node.href}
+            {...(docSlug ? { 'data-doc-slug': docSlug } : {})}
             {...(node.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
           >
             <InlineNodes nodes={node.children} />
           </a>
         )
+      }
     }
   })
 }
@@ -520,13 +523,27 @@ function ContentBlock({ block }: { block: Block }) {
   }
 }
 
-function readSlugFromHash() {
-  const match = window.location.hash.match(/^#\/docs\/([^/?]+)/)
-  return match?.[1] ?? null
+// Path-based routes: <base>docs and <base>docs/<slug>. BASE_URL is "/" on Vercel
+// and "/<repo>/" on GitHub Pages.
+const BASE = import.meta.env.BASE_URL
+const docsPath = (slug?: string | null) => `${BASE}docs${slug ? `/${slug}` : ''}`
+
+function readSlugFromLocation() {
+  // Old links used #/docs/<slug>; move them to the path form.
+  const legacy = window.location.hash.match(/^#\/docs(?:\/([^/?]+))?/)
+  if (legacy) window.history.replaceState(null, '', docsPath(legacy[1]))
+  const rest = window.location.pathname.startsWith(BASE) ? window.location.pathname.slice(BASE.length) : ''
+  const match = rest.match(/^docs\/([^/?]+)/)
+  return match ? decodeURIComponent(match[1]) : null
+}
+
+function navigate(slug: string | null) {
+  const path = docsPath(slug)
+  if (window.location.pathname !== path) window.history.pushState(null, '', path)
 }
 
 export default function App() {
-  const [articleSlug, setArticleSlug] = useState(readSlugFromHash)
+  const [articleSlug, setArticleSlug] = useState(readSlugFromLocation)
   const [activeGroup, setActiveGroup] = useState('all')
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({ ux: true, po: true, ui: true })
   const [searchOpen, setSearchOpen] = useState(false)
@@ -534,7 +551,7 @@ export default function App() {
   const article = getArticle(articleSlug)
 
   const goHome = () => {
-    window.location.hash = '/docs'
+    navigate(null)
     setArticleSlug(null)
     setActiveGroup('all')
     setSidebarOpen(false)
@@ -542,7 +559,7 @@ export default function App() {
   }
 
   const selectArticle = (slug: string) => {
-    window.location.hash = `/docs/${slug}`
+    navigate(slug)
     setArticleSlug(slug)
     setSearchOpen(false)
     setSidebarOpen(false)
@@ -556,12 +573,25 @@ export default function App() {
   }
 
   useEffect(() => {
-    const onHashChange = () => {
-      setArticleSlug(readSlugFromHash())
+    const onPopState = () => {
+      setArticleSlug(readSlugFromLocation())
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
-    window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
+    // In-article links to other articles navigate without a full page load.
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const link = (event.target as Element | null)?.closest?.('a[data-doc-slug]')
+      if (!link) return
+      event.preventDefault()
+      navigate(link.getAttribute('data-doc-slug'))
+      onPopState()
+    }
+    window.addEventListener('popstate', onPopState)
+    document.addEventListener('click', onClick)
+    return () => {
+      window.removeEventListener('popstate', onPopState)
+      document.removeEventListener('click', onClick)
+    }
   }, [])
 
   useEffect(() => {

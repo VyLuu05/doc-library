@@ -39,6 +39,10 @@ jobs:
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
+      # GitHub Pages has no SPA rewrites: serve the app for /docs/<slug> deep links too.
+      - name: SPA fallback for deep links
+        run: cp dist/index.html dist/404.html
+
       - name: Upload site
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
