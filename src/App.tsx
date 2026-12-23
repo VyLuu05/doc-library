@@ -429,7 +429,7 @@ function ArticlePage({
             {article.sections.map((section, sectionIndex) => (
               <section className="content-section" id={getSectionId(section.title)} key={section.title}>
                 <h2>{section.title}</h2>
-                {groupDoDont(section.blocks, DO_DONT_PREVIEW.has(article.slug)).map((block, blockIndex) => (
+                {groupDoDont(section.blocks).map((block, blockIndex) => (
                   block.type === 'dodont'
                     ? <DoDont block={block} sectionTitle={section.title} key={blockIndex} />
                     : <ContentBlock block={block} sectionTitle={section.title} onSelectArticle={onSelectArticle} key={blockIndex} />
@@ -498,20 +498,14 @@ function RichText({ text }: { text: string }) {
 const DO_MARK = /^✓\s*/
 const DONT_MARK = /^✗\s*/
 
-// Do/Don't columns: under review on these pages before rolling out everywhere.
-const DO_DONT_PREVIEW = new Set(['oxu-data-comparison-table'])
-
 type DoDontBlock = {
   type: 'dodont'
   doTitle: string
   dontTitle: string
   /** Column titles came from ### headings: render them as h3 so the page outline keeps its anchors. */
   titlesAreHeadings: boolean
-  /**
-   * 'cards': one Do / Don't card per item (label bar under each item), like Material's Do/Don't.
-   * 'gallery': every item carries an illustration that already shows its label and caption.
-   */
-  variant: 'columns' | 'cards' | 'gallery'
+  /** 'gallery': every item carries an illustration that already shows its label and caption. */
+  variant: 'columns' | 'gallery'
   dos: string[]
   donts: string[]
 }
@@ -527,15 +521,14 @@ const itemImage = (item: string) => {
   const match = item.match(ITEM_IMAGE)
   return match ? { alt: match[1], src: match[2] } : null
 }
-// Under review: subsections drawn as Do / Don't cards instead of plain columns.
-const CARD_SUBSECTIONS = /^(accessibility|layout & positioning)$/i
 
 /**
  * Turns ✓/✗ lists into side-by-side Do / Don't columns:
  * - "### Nên …" + all-✓ list followed by "### Không nên …" + all-✗ list → one pair, headings as column titles;
- * - a single list mixing ✓ and ✗ items → split into the two columns.
+ * - a single list mixing ✓ and ✗ items → split into the two columns;
+ * - a list of only ✓ (or only ✗) items → one column.
  */
-function groupDoDont(blocks: Block[], preview: boolean): RenderBlock[] {
+function groupDoDont(blocks: Block[]): RenderBlock[] {
   const out: RenderBlock[] = []
   for (let i = 0; i < blocks.length; i++) {
     const current = blocks[i]
@@ -551,10 +544,6 @@ function groupDoDont(blocks: Block[], preview: boolean): RenderBlock[] {
         dos: current.items.filter((item) => markKind(item) === 'do'),
         donts: current.items.filter((item) => markKind(item) === 'dont'),
       })
-      continue
-    }
-    if (!preview) {
-      out.push(current)
       continue
     }
     const [h1, l1, h2, l2] = blocks.slice(i, i + 4)
@@ -574,14 +563,14 @@ function groupDoDont(blocks: Block[], preview: boolean): RenderBlock[] {
     const block = blocks[i]
     if (block.type === 'list' && !block.ordered) {
       const kinds = block.items.map(markKind)
-      if (kinds.includes('do') && kinds.includes('dont') && kinds.every(Boolean)) {
-        const previous = blocks[i - 1]
+      // Mixed ✓/✗ → two columns; only ✓ or only ✗ → a single full-width column.
+      if (block.items.length > 0 && kinds.every(Boolean)) {
         out.push({
           type: 'dodont',
           doTitle: 'Nên',
           dontTitle: 'Không nên',
           titlesAreHeadings: false,
-          variant: previous?.type === 'heading' && CARD_SUBSECTIONS.test(previous.text.trim()) ? 'cards' : 'columns',
+          variant: 'columns',
           dos: block.items.filter((_, index) => kinds[index] === 'do').map(stripMark),
           donts: block.items.filter((_, index) => kinds[index] === 'dont').map(stripMark),
         })
@@ -615,27 +604,6 @@ function DoDont({ block, sectionTitle }: { block: DoDontBlock; sectionTitle: str
       </div>
     )
   }
-  if (block.variant === 'cards') {
-    const cards = (kind: 'do' | 'dont', items: string[]) => (
-      <ul className={`dodont-cards ${kind}`} aria-label={kind === 'do' ? 'Nên' : 'Không nên'}>
-        {items.map((item, index) => (
-          <li className="dodont-card" key={index}>
-            <p className="dodont-card-body"><RichText text={item} /></p>
-            <p className="dodont-card-label">
-              <span aria-hidden="true">{kind === 'do' ? '✓' : '✕'}</span>
-              {kind === 'do' ? 'Nên' : 'Không nên'}
-            </p>
-          </li>
-        ))}
-      </ul>
-    )
-    return (
-      <div className="dodont dodont--cards">
-        {cards('do', block.dos)}
-        {cards('dont', block.donts)}
-      </div>
-    )
-  }
   const column = (kind: 'do' | 'dont', title: string, items: string[]) => {
     const id = block.titlesAreHeadings ? subheadingId(sectionTitle, title) : undefined
     const Title = block.titlesAreHeadings ? 'h3' : 'p'
@@ -653,8 +621,8 @@ function DoDont({ block, sectionTitle }: { block: DoDontBlock; sectionTitle: str
   }
   return (
     <div className="dodont">
-      {column('do', block.doTitle, block.dos)}
-      {column('dont', block.dontTitle, block.donts)}
+      {block.dos.length > 0 && column('do', block.doTitle, block.dos)}
+      {block.donts.length > 0 && column('dont', block.dontTitle, block.donts)}
     </div>
   )
 }
