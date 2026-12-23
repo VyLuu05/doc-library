@@ -51,4 +51,4 @@ Component này chỉ có một biến thể mặc định.
 
 - [Button](oxu-comp-button.md)
 - [Contact button](oxu-comp-contact-button.md)
-- [Dashboard layout](oxu-data-dashboard-layout.md)
+- [Radio Button](oxu-comp-radio-button.md)
