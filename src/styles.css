@@ -1173,6 +1173,11 @@ button:focus-visible {
   background: #f6f5f8;
 }
 
+.toc li.toc-sub button {
+  padding: 5px 10px 5px 22px;
+  font-size: 12.5px;
+}
+
 .toc button.active {
   color: var(--primary);
   background: var(--primary-soft);
@@ -1336,6 +1341,136 @@ button:focus-visible {
 
 .content-section p {
   margin: 0 0 19px;
+}
+
+.content-section h3.content-subheading {
+  margin: 28px 0 12px;
+  color: #292730;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  scroll-margin-top: var(--sticky-top, 92px);
+}
+
+.content-section h2 + h3.content-subheading {
+  margin-top: 4px;
+}
+
+/* ✓ / ✗ lists (best practices, khi nào dùng) */
+.content-section ul.mark-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.content-section li.mark-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.mark-item .mark {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.2em;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.mark-item.do .mark {
+  color: #137a3e;
+  background: #e5f5eb;
+}
+
+.mark-item.dont .mark {
+  color: #b42318;
+  background: #fdecea;
+}
+
+/* Code blocks */
+.code-block {
+  position: relative;
+  margin: 18px 0 24px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #f8f7f9;
+}
+
+.code-block .code-lang {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.code-block pre {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  color: #3d3944;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* "Pattern liên quan" cards */
+.related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 8px 0 22px;
+}
+
+.related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: inherit;
+  background: var(--paper);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.related-card:hover {
+  border-color: #dcd9e0;
+  box-shadow: 0 6px 18px rgb(41 39 48 / 6%);
+}
+
+.related-card strong {
+  color: #292730;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.related-series {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.related-description {
+  color: #77737f;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .content-section ul {
@@ -2109,4 +2244,37 @@ button:focus-visible {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.code-block pre code {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.related-card strong {
+  line-height: 1.35;
+}
+
+.related-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }

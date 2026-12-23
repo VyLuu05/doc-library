@@ -4,7 +4,7 @@ import { isExternalUrl, mapBlockTexts, parseArticle, resolveRelativePath, sortAr
 import type { Article } from './markdown'
 
 export type { Align, Article, Block, Inline, Section, Status } from './markdown'
-export { parseInline, sectionText } from './markdown'
+export { parseInline, resolveHref, sectionText } from './markdown'
 
 export const groups = [
   {

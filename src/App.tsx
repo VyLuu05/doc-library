@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { articles, getArticle, getGroup, getSectionId, groups, imageSrc, parseInline, sectionText } from './lib/content'
+import { articles, getArticle, getGroup, getSectionId, groups, imageSrc, parseInline, resolveHref, sectionText } from './lib/content'
 import type { Article, Block, Inline } from './lib/content'
 
 const RECENT_LIMIT = 5
@@ -338,8 +338,23 @@ function useActiveSection(ids: string[]) {
   return [active, setActive] as const
 }
 
+type TocEntry = { id: string; title: string; level: 2 | 3 }
+
+/** Id of a "### " heading: prefixed with its section so names like "Content" stay unique. */
+const subheadingId = (sectionTitle: string, text: string) => `${getSectionId(sectionTitle)}--${getSectionId(text)}`
+
+function tocEntries(sections: Article['sections']): TocEntry[] {
+  return sections.flatMap((section) => [
+    { id: getSectionId(section.title), title: section.title, level: 2 as const },
+    ...section.blocks.flatMap((block) => block.type === 'heading'
+      ? [{ id: subheadingId(section.title, block.text), title: block.text, level: 3 as const }]
+      : []),
+  ])
+}
+
 function TableOfContents({ sections }: { sections: Article['sections'] }) {
-  const ids = useMemo(() => sections.map((section) => getSectionId(section.title)), [sections])
+  const entries = useMemo(() => tocEntries(sections), [sections])
+  const ids = useMemo(() => entries.map((entry) => entry.id), [entries])
   const [active, setActive] = useActiveSection(ids)
 
   const goTo = (id: string) => {
@@ -351,15 +366,15 @@ function TableOfContents({ sections }: { sections: Article['sections'] }) {
     <nav className="card toc" aria-label="Mục lục bài viết">
       <p className="toc-title">Trong trang này</p>
       <ul>
-        {sections.map((section, index) => (
-          <li key={ids[index]}>
+        {entries.map((entry, index) => (
+          <li key={ids[index]} className={entry.level === 3 ? 'toc-sub' : undefined}>
             <button
               type="button"
               className={active === ids[index] ? 'active' : undefined}
               aria-current={active === ids[index] ? 'location' : undefined}
               onClick={() => goTo(ids[index])}
             >
-              {section.title}
+              {entry.title}
             </button>
           </li>
         ))}
@@ -388,7 +403,8 @@ function ArticlePage({
         <div className="breadcrumb">
           <button type="button" onClick={onHome}>Document</button><span>/</span>
           <button type="button" onClick={onHome}>{group?.name}</button><span>/</span>
-          <span>{article.category}</span>
+          {article.series && <><span>{article.series}</span><span>/</span></>}
+          <span>{article.series ? article.title : article.category}</span>
         </div>
         <div className={`article-label ${article.group}`}><span />{group?.name.toUpperCase()}<i />{article.category.toUpperCase()}</div>
         <h1>{article.title}</h1>
@@ -413,7 +429,9 @@ function ArticlePage({
             {article.sections.map((section, sectionIndex) => (
               <section className="content-section" id={getSectionId(section.title)} key={section.title}>
                 <h2>{section.title}</h2>
-                {section.blocks.map((block, blockIndex) => <ContentBlock block={block} key={blockIndex} />)}
+                {section.blocks.map((block, blockIndex) => (
+                  <ContentBlock block={block} sectionTitle={section.title} onSelectArticle={onSelectArticle} key={blockIndex} />
+                ))}
                 {sectionIndex < article.sections.length - 1 && <hr className="section-divider" />}
               </section>
             ))}
@@ -475,13 +493,67 @@ function RichText({ text }: { text: string }) {
   return <InlineNodes nodes={parseInline(text)} />
 }
 
-function ContentBlock({ block }: { block: Block }) {
+const DO_MARK = /^✓\s*/
+const DONT_MARK = /^✗\s*/
+
+/** A list whose every item is just a link to another article renders as cards ("Pattern liên quan"). */
+function relatedArticles(items: string[]) {
+  const found = items.map((item) => {
+    const match = item.trim().match(/^\[[^\]]+\]\(([^)\s]+)\)$/)
+    const slug = match && resolveHref(match[1])?.href.match(/^#\/docs\/([^/?#]+)/)?.[1]
+    return slug ? getArticle(slug) : undefined
+  })
+  return found.every(Boolean) ? (found as Article[]) : null
+}
+
+function ContentBlock({
+  block,
+  sectionTitle,
+  onSelectArticle,
+}: {
+  block: Block
+  sectionTitle: string
+  onSelectArticle: (slug: string) => void
+}) {
   switch (block.type) {
     case 'paragraph':
       return <p><RichText text={block.text} /></p>
+    case 'heading':
+      return <h3 className="content-subheading" id={subheadingId(sectionTitle, block.text)}>{block.text}</h3>
+    case 'code':
+      return (
+        <div className="code-block">
+          {block.lang && <span className="code-lang">{block.lang}</span>}
+          <pre><code>{block.text}</code></pre>
+        </div>
+      )
     case 'list': {
-      const items = block.items.map((item, index) => <li key={index}><RichText text={item} /></li>)
-      return block.ordered ? <ol>{items}</ol> : <ul>{items}</ul>
+      const related = !block.ordered && relatedArticles(block.items)
+      if (related) {
+        return (
+          <div className="related-grid">
+            {related.map((item) => (
+              <button type="button" className="related-card" key={item.slug} onClick={() => onSelectArticle(item.slug)}>
+                {item.series && <span className="related-series">{item.series}</span>}
+                <strong>{item.title}</strong>
+                <span className="related-description">{item.description}</span>
+              </button>
+            ))}
+          </div>
+        )
+      }
+      const items = block.items.map((item, index) => {
+        const mark = DO_MARK.test(item) ? 'do' : DONT_MARK.test(item) ? 'dont' : null
+        if (!mark) return <li key={index}><RichText text={item} /></li>
+        return (
+          <li key={index} className={`mark-item ${mark}`}>
+            <span className="mark" aria-hidden="true">{mark === 'do' ? '✓' : '✗'}</span>
+            <span><span className="sr-only">{mark === 'do' ? 'Nên: ' : 'Không nên: '}</span><RichText text={item.replace(mark === 'do' ? DO_MARK : DONT_MARK, '')} /></span>
+          </li>
+        )
+      })
+      const marked = block.items.some((item) => DO_MARK.test(item) || DONT_MARK.test(item))
+      return block.ordered ? <ol>{items}</ol> : <ul className={marked ? 'mark-list' : undefined}>{items}</ul>
     }
     case 'callout':
       return <blockquote><span>GHI NHỚ</span><p><RichText text={block.text} /></p></blockquote>
@@ -534,7 +606,16 @@ function readSlugFromLocation() {
   if (legacy) window.history.replaceState(null, '', docsPath(legacy[1]))
   const rest = window.location.pathname.startsWith(BASE) ? window.location.pathname.slice(BASE.length) : ''
   const match = rest.match(/^docs\/([^/?]+)/)
-  return match ? decodeURIComponent(match[1]) : null
+  const slug = match ? decodeURIComponent(match[1]) : null
+  // Renamed or split articles keep their old slug in `aliases`.
+  if (slug && !getArticle(slug)) {
+    const moved = articles.find((article) => article.aliases.includes(slug))
+    if (moved) {
+      window.history.replaceState(null, '', docsPath(moved.slug) + window.location.hash)
+      return moved.slug
+    }
+  }
+  return slug
 }
 
 function navigate(slug: string | null) {

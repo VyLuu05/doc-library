@@ -23,6 +23,8 @@ export type Block =
   | { type: 'callout'; text: string }
   | { type: 'image'; src: string; alt: string; caption?: string }
   | { type: 'table'; align: Align[]; header: string[]; rows: string[][] }
+  | { type: 'heading'; text: string }
+  | { type: 'code'; lang: string; text: string }
 
 export type Section = {
   title: string
@@ -43,6 +45,8 @@ export type Article = {
   order: number
   /** Tên mục cha trong sidebar: các bài cùng series được gom lại (vd: Tuần 5a, 5b). */
   series?: string
+  /** Slug cũ của bài (đã đổi tên hoặc tách bài): link cũ tự chuyển về bài này. */
+  aliases: string[]
   sections: Section[]
 }
 
@@ -164,6 +168,7 @@ export function blockTexts(block: Block): string[] {
     case 'table':
       return [...block.header, ...block.rows.flat()]
     case 'image':
+    case 'code':
       return []
     default:
       return [block.text]
@@ -181,6 +186,7 @@ export function mapBlockTexts(block: Block, fn: (text: string) => string) {
       block.rows = block.rows.map((row) => row.map(fn))
       break
     case 'image':
+    case 'code':
       break
     default:
       block.text = fn(block.text)
@@ -191,6 +197,7 @@ export function mapBlockTexts(block: Block, fn: (text: string) => string) {
 export function sectionText(section: Section): string {
   return [section.title, ...section.blocks.map((b) => {
     if (b.type === 'image') return b.caption ?? b.alt
+    if (b.type === 'code') return b.text
     return blockTexts(b).map(inlineToText).join(' ')
   })].join(' ')
 }
@@ -255,6 +262,7 @@ function parseSections(body: string, warnings: string[]): Section[] {
   let callout: string[] = []
   let list: { ordered: boolean; items: string[] } | null = null
   let table: string[] = []
+  let code: { lang: string; lines: string[] } | null = null
 
   const flush = () => {
     if (!current) return
@@ -274,12 +282,34 @@ function parseSections(body: string, warnings: string[]): Section[] {
 
   for (const rawLine of body.split(/\r?\n/)) {
     const line = rawLine.trim()
+    // Fenced code block: ```lang ... ``` (content kept verbatim)
+    if (code) {
+      if (/^```\s*$/.test(line)) {
+        current?.blocks.push({ type: 'code', lang: code.lang, text: code.lines.join('\n') })
+        code = null
+      } else {
+        code.lines.push(rawLine)
+      }
+      continue
+    }
+    const fence = line.match(/^```\s*([\w-]*)\s*$/)
+    if (fence && current) {
+      flush()
+      code = { lang: fence[1], lines: [] }
+      continue
+    }
     if (/^<!--.*-->$/.test(line)) continue // single-line HTML comment: note for writers, not rendered
     const heading = line.match(/^##\s+(.+)$/)
     if (heading) {
       flush()
       current = { title: inlineToText(heading[1].trim()), blocks: [] }
       sections.push(current)
+      continue
+    }
+    const subheading = line.match(/^###\s+(.+)$/)
+    if (subheading && current) {
+      flush()
+      current.blocks.push({ type: 'heading', text: subheading[1].trim() })
       continue
     }
     if (!line) {
@@ -314,8 +344,8 @@ function parseSections(body: string, warnings: string[]): Section[] {
       list.items[list.items.length - 1] += ` ${line}`
     } else {
       if (callout.length || list) flush()
-      if (/^#\s+/.test(line) || /^#{3,}\s+/.test(line)) {
-        warnings.push(`Chỉ hỗ trợ tiêu đề "## ". Dòng "${line}" được xem như đoạn văn in đậm.`)
+      if (/^#\s+/.test(line) || /^#{4,}\s+/.test(line)) {
+        warnings.push(`Chỉ hỗ trợ tiêu đề "## " và "### ". Dòng "${line}" được xem như đoạn văn in đậm.`)
         paragraph.push(`**${line.replace(/^#+\s+/, '')}**`)
       } else {
         paragraph.push(line)
@@ -323,6 +353,7 @@ function parseSections(body: string, warnings: string[]): Section[] {
     }
   }
   flush()
+  if (code) warnings.push('Khối code mở bằng ``` nhưng chưa đóng.')
   return sections
 }
 
@@ -392,6 +423,7 @@ export function parseArticle(raw: string, path: string): ParseResult {
       status,
       order: Number.isFinite(order) && str('order') ? order : 999,
       ...(str('series') ? { series: str('series') } : {}),
+      aliases: Array.isArray(data.aliases) ? data.aliases : str('aliases') ? [str('aliases')] : [],
       sections,
     },
   }
