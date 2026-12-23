@@ -64,4 +64,4 @@ Card nhóm các nội dung liên quan, hỗ trợ ảnh, tiêu đề, chữ, but
 
 - [Elevation và shadow](oxu-ui-elevation.md)
 - [Dashboard layout](oxu-data-dashboard-layout.md)
-- [List](oxu-comp-list.md)
+- [Carousel](oxu-comp-carousel.md)
