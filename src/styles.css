@@ -239,8 +239,8 @@ button:focus-visible {
 }
 
 .sidebar {
-  width: 268px;
-  flex: 0 0 268px;
+  width: 288px;
+  flex: 0 0 288px;
   height: calc(100vh - var(--sticky-top) - 16px);
   padding: 20px 14px 16px;
   position: sticky;
@@ -322,7 +322,7 @@ button:focus-visible {
   background: transparent;
   cursor: pointer;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 600;
   text-align: left;
 }
 
@@ -405,13 +405,16 @@ button:focus-visible {
 }
 
 .sidebar-items {
-  padding: 3px 0 7px 17px;
+  padding: 4px 0 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .sidebar-article {
   width: 100%;
   min-height: 34px;
-  padding: 6px 8px;
+  padding: 7px 10px;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -421,8 +424,9 @@ button:focus-visible {
   background: transparent;
   cursor: pointer;
   font-size: 13.5px;
-  line-height: 1.35;
+  line-height: 1.45;
   text-align: left;
+  text-wrap: pretty;
   transition: color 140ms ease, background 140ms ease;
 }
 
@@ -434,15 +438,15 @@ button:focus-visible {
 .sidebar-article.active {
   color: #000000;
   background: #f4efef;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .sidebar-series-title {
   width: 100%;
   min-height: 34px;
-  padding: 6px 8px;
+  padding: 7px 10px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 9px;
   border: 0;
@@ -452,8 +456,9 @@ button:focus-visible {
   cursor: pointer;
   font-size: 13.5px;
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.45;
   text-align: left;
+  text-wrap: pretty;
   transition: color 140ms ease, background 140ms ease;
 }
 
@@ -464,16 +469,24 @@ button:focus-visible {
 
 .sidebar-series-title.has-active {
   color: #000000;
-  font-weight: 650;
+  font-weight: 500;
 }
 
 .sidebar-series-title .chevron {
   flex: 0 0 6px;
+  margin-top: 5px;
+}
+
+.sidebar-series-title .chevron.expanded {
+  margin-top: 9px;
 }
 
 .sidebar-series-items {
-  margin: 2px 0 4px 8px;
-  padding-left: 8px;
+  margin: 2px 0 6px 10px;
+  padding-left: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   border-left: 1px solid #ebe9ee;
 }
 
@@ -1394,6 +1407,178 @@ button:focus-visible {
   background: #fdecea;
 }
 
+/* Do / Don't columns */
+.content-section .dodont {
+  margin: 16px 0 26px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.dodont-col {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.content-section .dodont-title {
+  margin: 0;
+  padding: 11px 16px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 650;
+  letter-spacing: 0;
+  line-height: 1.35;
+  scroll-margin-top: var(--sticky-top, 92px);
+}
+
+.dodont-col.do {
+  border-top: 3px solid #1f9d55;
+}
+
+.dodont-col.dont {
+  border-top: 3px solid #d92d20;
+}
+
+.dodont-col.do .dodont-title {
+  color: #0f5f30;
+  background: #effaf3;
+}
+
+.dodont-col.dont .dodont-title {
+  color: #8f1d14;
+  background: #fef3f2;
+}
+
+.dodont-title .mark {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.dodont-col.do .dodont-title .mark {
+  background: #1f9d55;
+}
+
+.dodont-col.dont .dodont-title .mark {
+  background: #d92d20;
+}
+
+.content-section .dodont-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.content-section .dodont-col li {
+  margin: 0;
+  padding: 10px 16px;
+  border-top: 1px solid #f0eef3;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.content-section .dodont-col li:nth-child(even) {
+  background: #faf9fb;
+}
+
+/* Do / Don't gallery: illustrations that already carry their label and caption */
+.content-section .dodont--gallery {
+  gap: 20px;
+}
+
+.content-section .dodont-gallery {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  list-style: none;
+}
+
+.content-section .dodont-gallery li {
+  margin: 0;
+  padding: 0;
+}
+
+.content-section .dodont-gallery img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 1120 / 1360;
+}
+
+/* Do / Don't cards (Material-style label bar) */
+.content-section .dodont-cards {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+}
+
+.content-section .dodont-card {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-section .dodont-card-body {
+  flex: 1;
+  min-height: 112px;
+  margin: 0;
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  border-radius: 16px 16px 0 0;
+  color: #2b2930;
+  background: #efedf6;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.content-section .dodont-card-label {
+  margin: 0;
+  padding: 9px 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-radius: 0 0 16px 16px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.dodont-cards.do .dodont-card-label {
+  color: #0f2a10;
+  background: #63bc5f;
+}
+
+.dodont-cards.dont .dodont-card-label {
+  color: #2e0f07;
+  background: #ef7150;
+}
+
+.dodont-card-label span {
+  font-size: 16px;
+  font-weight: 700;
+}
+
 /* Code blocks */
 .code-block {
   position: relative;
@@ -1950,8 +2135,8 @@ button:focus-visible {
   }
 
   .sidebar {
-    width: 236px;
-    flex-basis: 236px;
+    width: 252px;
+    flex-basis: 252px;
   }
 
   .article-header {

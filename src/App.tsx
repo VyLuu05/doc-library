@@ -429,8 +429,10 @@ function ArticlePage({
             {article.sections.map((section, sectionIndex) => (
               <section className="content-section" id={getSectionId(section.title)} key={section.title}>
                 <h2>{section.title}</h2>
-                {section.blocks.map((block, blockIndex) => (
-                  <ContentBlock block={block} sectionTitle={section.title} onSelectArticle={onSelectArticle} key={blockIndex} />
+                {groupDoDont(section.blocks, DO_DONT_PREVIEW.has(article.slug)).map((block, blockIndex) => (
+                  block.type === 'dodont'
+                    ? <DoDont block={block} sectionTitle={section.title} key={blockIndex} />
+                    : <ContentBlock block={block} sectionTitle={section.title} onSelectArticle={onSelectArticle} key={blockIndex} />
                 ))}
                 {sectionIndex < article.sections.length - 1 && <hr className="section-divider" />}
               </section>
@@ -495,6 +497,167 @@ function RichText({ text }: { text: string }) {
 
 const DO_MARK = /^✓\s*/
 const DONT_MARK = /^✗\s*/
+
+// Do/Don't columns: under review on these pages before rolling out everywhere.
+const DO_DONT_PREVIEW = new Set(['oxu-data-comparison-table'])
+
+type DoDontBlock = {
+  type: 'dodont'
+  doTitle: string
+  dontTitle: string
+  /** Column titles came from ### headings: render them as h3 so the page outline keeps its anchors. */
+  titlesAreHeadings: boolean
+  /**
+   * 'cards': one Do / Don't card per item (label bar under each item), like Material's Do/Don't.
+   * 'gallery': every item carries an illustration that already shows its label and caption.
+   */
+  variant: 'columns' | 'cards' | 'gallery'
+  dos: string[]
+  donts: string[]
+}
+type RenderBlock = Block | DoDontBlock
+
+const markKind = (item: string) => (DO_MARK.test(item) ? 'do' : DONT_MARK.test(item) ? 'dont' : null)
+const isMarkList = (block: Block | undefined, kind: 'do' | 'dont'): block is Extract<Block, { type: 'list' }> =>
+  block?.type === 'list' && !block.ordered && block.items.length > 0 && block.items.every((item) => markKind(item) === kind)
+const stripMark = (item: string) => item.replace(DO_MARK, '').replace(DONT_MARK, '')
+// "✓ Text ![alt](src)": an item that ends with its own illustration.
+const ITEM_IMAGE = /\s*!\[([^\]]*)\]\(([^)\s]+)\)\s*$/
+const itemImage = (item: string) => {
+  const match = item.match(ITEM_IMAGE)
+  return match ? { alt: match[1], src: match[2] } : null
+}
+// Under review: subsections drawn as Do / Don't cards instead of plain columns.
+const CARD_SUBSECTIONS = /^(accessibility|layout & positioning)$/i
+
+/**
+ * Turns ✓/✗ lists into side-by-side Do / Don't columns:
+ * - "### Nên …" + all-✓ list followed by "### Không nên …" + all-✗ list → one pair, headings as column titles;
+ * - a single list mixing ✓ and ✗ items → split into the two columns.
+ */
+function groupDoDont(blocks: Block[], preview: boolean): RenderBlock[] {
+  const out: RenderBlock[] = []
+  for (let i = 0; i < blocks.length; i++) {
+    const current = blocks[i]
+    // Illustrated ✓/✗ lists always render as a gallery.
+    if (current.type === 'list' && !current.ordered && current.items.length > 0
+      && current.items.every((item) => markKind(item) && itemImage(item))) {
+      out.push({
+        type: 'dodont',
+        doTitle: 'Nên',
+        dontTitle: 'Không nên',
+        titlesAreHeadings: false,
+        variant: 'gallery',
+        dos: current.items.filter((item) => markKind(item) === 'do'),
+        donts: current.items.filter((item) => markKind(item) === 'dont'),
+      })
+      continue
+    }
+    if (!preview) {
+      out.push(current)
+      continue
+    }
+    const [h1, l1, h2, l2] = blocks.slice(i, i + 4)
+    if (h1?.type === 'heading' && isMarkList(l1, 'do') && h2?.type === 'heading' && isMarkList(l2, 'dont')) {
+      out.push({
+        type: 'dodont',
+        doTitle: h1.text,
+        dontTitle: h2.text,
+        titlesAreHeadings: true,
+        variant: 'columns',
+        dos: l1.items.map(stripMark),
+        donts: l2.items.map(stripMark),
+      })
+      i += 3
+      continue
+    }
+    const block = blocks[i]
+    if (block.type === 'list' && !block.ordered) {
+      const kinds = block.items.map(markKind)
+      if (kinds.includes('do') && kinds.includes('dont') && kinds.every(Boolean)) {
+        const previous = blocks[i - 1]
+        out.push({
+          type: 'dodont',
+          doTitle: 'Nên',
+          dontTitle: 'Không nên',
+          titlesAreHeadings: false,
+          variant: previous?.type === 'heading' && CARD_SUBSECTIONS.test(previous.text.trim()) ? 'cards' : 'columns',
+          dos: block.items.filter((_, index) => kinds[index] === 'do').map(stripMark),
+          donts: block.items.filter((_, index) => kinds[index] === 'dont').map(stripMark),
+        })
+        continue
+      }
+    }
+    out.push(block)
+  }
+  return out
+}
+
+function DoDont({ block, sectionTitle }: { block: DoDontBlock; sectionTitle: string }) {
+  if (block.variant === 'gallery') {
+    const column = (kind: 'do' | 'dont', items: string[]) => (
+      <ul className={`dodont-gallery ${kind}`} aria-label={kind === 'do' ? 'Nên' : 'Không nên'}>
+        {items.map((item, index) => {
+          const image = itemImage(item)
+          if (!image) return null
+          return (
+            <li key={index}>
+              <img src={imageSrc(image.src)} alt={image.alt} loading="lazy" decoding="async" />
+            </li>
+          )
+        })}
+      </ul>
+    )
+    return (
+      <div className="dodont dodont--gallery">
+        {block.dos.length > 0 && column('do', block.dos)}
+        {block.donts.length > 0 && column('dont', block.donts)}
+      </div>
+    )
+  }
+  if (block.variant === 'cards') {
+    const cards = (kind: 'do' | 'dont', items: string[]) => (
+      <ul className={`dodont-cards ${kind}`} aria-label={kind === 'do' ? 'Nên' : 'Không nên'}>
+        {items.map((item, index) => (
+          <li className="dodont-card" key={index}>
+            <p className="dodont-card-body"><RichText text={item} /></p>
+            <p className="dodont-card-label">
+              <span aria-hidden="true">{kind === 'do' ? '✓' : '✕'}</span>
+              {kind === 'do' ? 'Nên' : 'Không nên'}
+            </p>
+          </li>
+        ))}
+      </ul>
+    )
+    return (
+      <div className="dodont dodont--cards">
+        {cards('do', block.dos)}
+        {cards('dont', block.donts)}
+      </div>
+    )
+  }
+  const column = (kind: 'do' | 'dont', title: string, items: string[]) => {
+    const id = block.titlesAreHeadings ? subheadingId(sectionTitle, title) : undefined
+    const Title = block.titlesAreHeadings ? 'h3' : 'p'
+    return (
+      <div className={`dodont-col ${kind}`}>
+        <Title className="dodont-title" id={id}>
+          <span className="mark" aria-hidden="true">{kind === 'do' ? '✓' : '✗'}</span>
+          {title}
+        </Title>
+        <ul aria-label={title}>
+          {items.map((item, index) => <li key={index}><RichText text={item} /></li>)}
+        </ul>
+      </div>
+    )
+  }
+  return (
+    <div className="dodont">
+      {column('do', block.doTitle, block.dos)}
+      {column('dont', block.dontTitle, block.donts)}
+    </div>
+  )
+}
 
 /** A list whose every item is just a link to another article renders as cards ("Pattern liên quan"). */
 function relatedArticles(items: string[]) {

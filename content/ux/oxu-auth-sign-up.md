@@ -59,52 +59,52 @@ Dùng Sign up để tạo tài khoản sẵn sàng cho doanh nghiệp và chỉ 
 
 ### Content
 
-- ✓ Mở đầu bằng giá trị kinh doanh rõ ràng.
-- ✓ Chỉ hỏi thông tin thiết yếu.
-- ✓ Dùng CTA cụ thể: Create account.
-- ✓ Hiện quy tắc mật khẩu ngay từ đầu.
-- ✗ Hỏi thông tin không cần thiết.
-- ✗ Tách tên thành nhiều trường (dùng một trường tên khi có thể).
-- ✗ Dùng CTA mơ hồ như Submit hay Continue.
-- ✗ Giấu quy tắc mật khẩu trong đoạn văn dài.
+- ✓ Mở đầu bằng giá trị kinh doanh rõ ràng. ![Nên: Mở đầu bằng giá trị kinh doanh rõ ràng.](images/sign-up/do-mo-dau-bang-gia-tri-kinh.png)
+- ✓ Chỉ hỏi thông tin thiết yếu. ![Nên: Chỉ hỏi thông tin thiết yếu.](images/sign-up/do-chi-hoi-thong-tin-thiet-yeu.png)
+- ✓ Dùng CTA cụ thể: Create account. ![Nên: Dùng CTA cụ thể: Create account.](images/sign-up/do-dung-cta-cu-the-create-account.png)
+- ✓ Hiện quy tắc mật khẩu ngay từ đầu. ![Nên: Hiện quy tắc mật khẩu ngay từ đầu.](images/sign-up/do-hien-quy-tac-mat-khau-ngay.png)
+- ✗ Hỏi thông tin không cần thiết. ![Không nên: Hỏi thông tin không cần thiết.](images/sign-up/dont-hoi-thong-tin-khong-can-thiet.png)
+- ✗ Tách tên thành nhiều trường (dùng một trường tên khi có thể). ![Không nên: Tách tên thành nhiều trường (dùng một trường tên khi có thể).](images/sign-up/dont-tach-ten-thanh-nhieu-truong-dung.png)
+- ✗ Dùng CTA mơ hồ như Submit hay Continue. ![Không nên: Dùng CTA mơ hồ như Submit hay Continue.](images/sign-up/dont-dung-cta-mo-ho-nhu-submit.png)
+- ✗ Giấu quy tắc mật khẩu trong đoạn văn dài. ![Không nên: Giấu quy tắc mật khẩu trong đoạn văn dài.](images/sign-up/dont-giau-quy-tac-mat-khau-trong.png)
 
 ### Accessibility
 
-- ✓ Gắn nhãn cho mọi trường.
-- ✓ Hỗ trợ autofill mật khẩu an toàn.
-- ✓ Thông báo lỗi validation rõ ràng.
-- ✓ Link điều khoản không làm mất dữ liệu đã nhập.
-- ✗ Chỉ dựa vào màu sắc.
-- ✗ Tự động submit.
-- ✗ Dùng CAPTCHA khó tiếp cận.
+- ✓ Gắn nhãn cho mọi trường. ![Nên: Gắn nhãn cho mọi trường.](images/sign-up/do-gan-nhan-cho-moi-truong.png)
+- ✓ Hỗ trợ autofill mật khẩu an toàn. ![Nên: Hỗ trợ autofill mật khẩu an toàn.](images/sign-up/do-ho-tro-autofill-mat-khau-an.png)
+- ✓ Thông báo lỗi validation rõ ràng. ![Nên: Thông báo lỗi validation rõ ràng.](images/sign-up/do-thong-bao-loi-validation-ro-rang.png)
+- ✓ Link điều khoản không làm mất dữ liệu đã nhập. ![Nên: Link điều khoản không làm mất dữ liệu đã nhập.](images/sign-up/do-link-dieu-khoan-khong-lam-mat.png)
+- ✗ Chỉ dựa vào màu sắc. ![Không nên: Chỉ dựa vào màu sắc.](images/sign-up/dont-chi-dua-vao-mau-sac.png)
+- ✗ Tự động submit. ![Không nên: Tự động submit.](images/sign-up/dont-tu-dong-submit.png)
+- ✗ Dùng CAPTCHA khó tiếp cận. ![Không nên: Dùng CAPTCHA khó tiếp cận.](images/sign-up/dont-dung-captcha-kho-tiep-can.png)
 
 ### Visual design
 
-- ✓ Form gọn và tập trung.
-- ✓ Phản hồi độ mạnh mật khẩu rõ ràng.
-- ✓ Validation tại chỗ sau khi nhập.
-- ✓ Tách SSO khỏi đăng ký bằng email.
-- ✗ Hiện mọi nhà cung cấp SSO (chỉ giữ những cái liên quan nhất).
-- ✗ Chèn nội dung marketing vào form.
-- ✗ Hiện lỗi trước khi người dùng chạm vào trường.
+- ✓ Form gọn và tập trung. ![Nên: Form gọn và tập trung.](images/sign-up/do-form-gon-va-tap-trung.png)
+- ✓ Phản hồi độ mạnh mật khẩu rõ ràng. ![Nên: Phản hồi độ mạnh mật khẩu rõ ràng.](images/sign-up/do-phan-hoi-do-manh-mat-khau.png)
+- ✓ Validation tại chỗ sau khi nhập. ![Nên: Validation tại chỗ sau khi nhập.](images/sign-up/do-validation-tai-cho-sau-khi-nhap.png)
+- ✓ Tách SSO khỏi đăng ký bằng email. ![Nên: Tách SSO khỏi đăng ký bằng email.](images/sign-up/do-tach-sso-khoi-dang-ky-bang.png)
+- ✗ Hiện mọi nhà cung cấp SSO (chỉ giữ những cái liên quan nhất). ![Không nên: Hiện mọi nhà cung cấp SSO (chỉ giữ những cái liên quan nhất).](images/sign-up/dont-hien-moi-nha-cung-cap-sso.png)
+- ✗ Chèn nội dung marketing vào form. ![Không nên: Chèn nội dung marketing vào form.](images/sign-up/dont-chen-noi-dung-marketing-vao-form.png)
+- ✗ Hiện lỗi trước khi người dùng chạm vào trường. ![Không nên: Hiện lỗi trước khi người dùng chạm vào trường.](images/sign-up/dont-hien-loi-truoc-khi-nguoi-dung.png)
 
 ### Mobile & touch
 
-- ✓ Dùng input email phù hợp mobile.
-- ✓ Giữ flow trên một màn hình khi có thể.
-- ✓ Vùng chạm đủ lớn.
-- ✓ Test autofill và trình quản lý mật khẩu.
-- ✗ Form nhiều cột trên mobile.
-- ✗ Đòi mật khẩu phức tạp gây khó chịu.
-- ✗ Mất dữ liệu khi người dùng mở link điều khoản.
+- ✓ Dùng input email phù hợp mobile. ![Nên: Dùng input email phù hợp mobile.](images/sign-up/do-dung-input-email-phu-hop-mobile.png)
+- ✓ Giữ flow trên một màn hình khi có thể. ![Nên: Giữ flow trên một màn hình khi có thể.](images/sign-up/do-giu-flow-tren-mot-man-hinh.png)
+- ✓ Vùng chạm đủ lớn. ![Nên: Vùng chạm đủ lớn.](images/sign-up/do-vung-cham-du-lon.png)
+- ✓ Test autofill và trình quản lý mật khẩu. ![Nên: Test autofill và trình quản lý mật khẩu.](images/sign-up/do-test-autofill-va-trinh-quan-ly.png)
+- ✗ Form nhiều cột trên mobile. ![Không nên: Form nhiều cột trên mobile.](images/sign-up/dont-form-nhieu-cot-tren-mobile.png)
+- ✗ Đòi mật khẩu phức tạp gây khó chịu. ![Không nên: Đòi mật khẩu phức tạp gây khó chịu.](images/sign-up/dont-doi-mat-khau-phuc-tap-gay.png)
+- ✗ Mất dữ liệu khi người dùng mở link điều khoản. ![Không nên: Mất dữ liệu khi người dùng mở link điều khoản.](images/sign-up/dont-mat-du-lieu-khi-nguoi-dung.png)
 
 ### Layout & positioning
 
-- ✓ Căn giữa form với độ rộng tập trung.
-- ✓ Luôn hiện Sign in cho người dùng cũ.
-- ✓ Đặt SSO gần email, có đường phân cách rõ.
-- ✗ Dùng modal (đăng ký cần một trang riêng).
-- ✗ Để nội dung marketing đẩy form xuống dưới màn hình đầu.
+- ✓ Căn giữa form với độ rộng tập trung. ![Nên: Căn giữa form với độ rộng tập trung.](images/sign-up/do-can-giua-form-voi-do-rong.png)
+- ✓ Luôn hiện Sign in cho người dùng cũ. ![Nên: Luôn hiện Sign in cho người dùng cũ.](images/sign-up/do-luon-hien-sign-in-cho-nguoi.png)
+- ✓ Đặt SSO gần email, có đường phân cách rõ. ![Nên: Đặt SSO gần email, có đường phân cách rõ.](images/sign-up/do-dat-sso-gan-email-co-duong.png)
+- ✗ Dùng modal (đăng ký cần một trang riêng). ![Không nên: Dùng modal (đăng ký cần một trang riêng).](images/sign-up/dont-dung-modal-dang-ky-can-mot.png)
+- ✗ Để nội dung marketing đẩy form xuống dưới màn hình đầu. ![Không nên: Để nội dung marketing đẩy form xuống dưới màn hình đầu.](images/sign-up/dont-de-noi-dung-marketing-day-form.png)
 
 ## Pattern liên quan
 
