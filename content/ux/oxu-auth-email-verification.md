@@ -49,23 +49,23 @@ Email verification xác nhận người dùng **sở hữu email** họ đã dù
 
 ### Content
 
-- ✓ Hiện địa chỉ email đã gửi link tới.
-- ✓ Nói rõ thời hạn của link.
-- ✓ Hướng dẫn kiểm tra thư mục spam.
-- ✗ Giấu cách đổi email.
-- ✗ Cho gửi lại không giới hạn.
+- ✓ Hiện địa chỉ email đã gửi link tới. ![Nên: Hiện địa chỉ email đã gửi link tới.](images/email-verification/do-hien-dia-chi-email-da-gui.png)
+- ✓ Nói rõ thời hạn của link. ![Nên: Nói rõ thời hạn của link.](images/email-verification/do-noi-ro-thoi-han-cua-link.png)
+- ✓ Hướng dẫn kiểm tra thư mục spam. ![Nên: Hướng dẫn kiểm tra thư mục spam.](images/email-verification/do-huong-dan-kiem-tra-thu-muc.png)
+- ✗ Giấu cách đổi email. ![Không nên: Giấu cách đổi email.](images/email-verification/dont-giau-cach-doi-email.png)
+- ✗ Cho gửi lại không giới hạn. ![Không nên: Cho gửi lại không giới hạn.](images/email-verification/dont-cho-gui-lai-khong-gioi-han.png)
 
 ### Accessibility
 
-- ✓ Thông báo gửi lại thành công bằng live region.
-- ✓ Ô nhập mã hỗ trợ autofill mã một lần.
-- ✗ Chỉ dùng màu để thể hiện trạng thái.
+- ✓ Thông báo gửi lại thành công bằng live region. ![Nên: Thông báo gửi lại thành công bằng live region.](images/email-verification/do-thong-bao-gui-lai-thanh-cong.png)
+- ✓ Ô nhập mã hỗ trợ autofill mã một lần. ![Nên: Ô nhập mã hỗ trợ autofill mã một lần.](images/email-verification/do-o-nhap-ma-ho-tro-autofill.png)
+- ✗ Chỉ dùng màu để thể hiện trạng thái. ![Không nên: Chỉ dùng màu để thể hiện trạng thái.](images/email-verification/dont-chi-dung-mau-de-the-hien.png)
 
 ### Layout & positioning
 
-- ✓ Dùng card căn giữa, giống màn hình đăng nhập.
-- ✓ Đặt Resend và Change email gần thông báo.
-- ✗ Chặn toàn bộ app mà không có cách đăng xuất.
+- ✓ Dùng card căn giữa, giống màn hình đăng nhập. ![Nên: Dùng card căn giữa, giống màn hình đăng nhập.](images/email-verification/do-dung-card-can-giua-giong-man.png)
+- ✓ Đặt Resend và Change email gần thông báo. ![Nên: Đặt Resend và Change email gần thông báo.](images/email-verification/do-dat-resend-va-change-email-gan.png)
+- ✗ Chặn toàn bộ app mà không có cách đăng xuất. ![Không nên: Chặn toàn bộ app mà không có cách đăng xuất.](images/email-verification/dont-chan-toan-bo-app-ma-khong.png)
 
 ## Pattern liên quan
 
