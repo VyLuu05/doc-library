@@ -50,5 +50,5 @@ Component này chỉ có một biến thể mặc định.
 ## Pattern liên quan
 
 - [Button](oxu-comp-button.md)
-- [Contact button](oxu-comp-contact-button.md)
+- [Tabs](oxu-comp-tabs.md)
 - [Radio Button](oxu-comp-radio-button.md)

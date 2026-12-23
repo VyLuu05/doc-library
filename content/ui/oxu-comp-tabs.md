@@ -1,0 +1,69 @@
+---
+title: Tabs
+category: Navigation components
+description: Tabs cho phép chuyển giữa các nội dung liên quan cùng cấp phân cấp, luôn hiện thành một nhóm.
+updatedAt: 2026-12-23
+tags: [OXU, UI Components, Navigation]
+status: published
+order: 134
+series: Navigation components
+---
+
+## Tổng quan
+
+Tabs cho phép người dùng chuyển giữa các nội dung liên quan **cùng cấp phân cấp**. Luôn hiện tabs thành một nhóm. Tabs sắp xếp nội dung liên quan thành các phần rõ ràng để người dùng đổi view mà không rối mắt.
+
+Dùng tab chỉ có chữ cho điều hướng thông thường, và tab có icon khi icon làm rõ thêm. Để tạo nhóm tab, ghép các component tab riêng lẻ theo một trong các biến thể bên dưới.
+
+## Biến thể
+
+| Biến thể | Cách dùng |
+| --- | --- |
+| Primary tabs | Nằm dưới app bar và làm nổi các trang đích chính. |
+| Secondary tabs | Sắp xếp nội dung liên quan bên trong một section. |
+
+## Trạng thái
+
+| Trạng thái | Mô tả |
+| --- | --- |
+| Default | Tab chưa được chọn. |
+| Hover | Con trỏ đang ở trên tab. |
+| Focused | Focus ring nhìn thấy được. |
+| Active | Tab đang được chọn. |
+| Disabled | Tab không khả dụng. |
+
+## Best practices
+
+### Nội dung
+
+- ✓ Nhóm nội dung cùng cấp phân cấp vào tabs, thành các nhóm được định nghĩa rõ.
+- ✓ Đưa các component hỗ trợ vào tab khi chúng giúp người dùng hoàn thành luồng việc.
+- ✗ Dùng tabs cho nội dung tuần tự phải đọc theo thứ tự. Thay vào đó, tạo phân cấp trong nội dung bằng typography và khoảng trắng.
+- ✗ Dùng tabs để so sánh song song.
+
+### Nhãn
+
+- ✓ Dùng nhãn rõ ràng, ngắn gọn, giúp người dùng biết trước nội dung.
+- ✗ Để nhãn tab xuống dòng thứ hai.
+- ✗ Cắt nhãn trừ khi bắt buộc, vì chữ bị cắt khó hiểu hơn.
+
+### Dùng đúng component
+
+- ✗ Dùng tabs để điều hướng trang hoặc cho luồng làm đổi ngữ cảnh.
+- ✗ Trộn các biến thể tab trong một nhóm.
+
+### Tab cuộn được
+
+- ✓ Đặt tab cuộn được đầu tiên cách mép đầu 52 px để thấy rõ còn tab khác.
+
+### Accessibility
+
+- ✓ Dùng role `tablist`, `tab` và `tabpanel`.
+- ✓ Phím mũi tên di chuyển giữa các tab; phím Tab đi vào panel.
+- ✓ Đánh dấu tab đang chọn bằng `aria-selected="true"`.
+
+## Pattern liên quan
+
+- [Segmented Control](oxu-comp-segmented-control.md)
+- [Navigation Bar](oxu-comp-navigation-bar.md)
+- [Side navigation](oxu-comp-side-navigation.md)
