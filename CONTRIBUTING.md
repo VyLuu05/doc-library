@@ -98,6 +98,18 @@ In đậm, link, code và ảnh giữa dòng dùng được trong đoạn văn, 
 - Luôn viết **mô tả alt** trong `![...]`, vì người dùng trình đọc màn hình cần nó. Thiếu alt thì `npm run check` sẽ cảnh báo.
 - Có thể dùng ảnh từ URL `https://...`, nhưng ảnh lưu trong repo ổn định hơn.
 
+### Hình minh hoạ Best practices
+
+Khi **mọi ý** ✓/✗ trong một danh sách đều kết thúc bằng một ảnh, danh sách tự hiện thành gallery Nên / Không nên. Bộ hình được render từ `scripts/best-practice-images/`:
+
+```sh
+npm run images -- --status                        # trang nào còn thiếu hình
+npm run images -- oxu-auth-session-timeout          # render hình từ pages/<slug>.mjs
+npm run images -- oxu-auth-session-timeout --write  # render và gắn hình vào bài
+```
+
+Cần có Google Chrome. Sửa câu chữ của một ý thì phải sửa key tương ứng trong spec rồi render lại, vì caption nằm trong hình.
+
 ### `npm run check` sẽ báo lỗi khi
 
 - Link tới một bài `.md` không tồn tại, hoặc link không an toàn (ví dụ `javascript:`).

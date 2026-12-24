@@ -9,6 +9,7 @@
     "lint": "oxlint src",
     "check": "node scripts/check-content.ts",
     "new": "node scripts/new-article.ts",
+    "images": "node scripts/best-practice-images/render.mjs",
     "verify": "npm run lint && npm run check && npm run build",
     "preview": "vite preview"
   },
