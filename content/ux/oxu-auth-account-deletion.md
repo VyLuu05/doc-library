@@ -2,7 +2,7 @@
 title: Account deletion
 category: Authentication
 description: Account deletion cho phép người dùng xoá vĩnh viễn tài khoản và dữ liệu một cách rõ ràng, an toàn.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 tags: [OXU, Authentication, User flow]
 status: published
 order: 27
@@ -47,21 +47,21 @@ Account deletion cho phép người dùng **xoá vĩnh viễn** tài khoản và
 
 ### Content
 
-- ✓ Nêu hậu quả rõ ràng, cụ thể.
-- ✓ Dùng CTA phá huỷ: Delete account.
-- ✗ Viết câu chữ khiến người dùng thấy có lỗi.
-- ✗ Dùng CTA mơ hồ như OK.
+- ✓ Nêu hậu quả rõ ràng, cụ thể. ![Nên: Nêu hậu quả rõ ràng, cụ thể.](images/account-deletion/do-neu-hau-qua-ro-rang-cu.png)
+- ✓ Dùng CTA phá huỷ: Delete account. ![Nên: Dùng CTA phá huỷ: Delete account.](images/account-deletion/do-dung-cta-pha-huy-delete-account.png)
+- ✗ Viết câu chữ khiến người dùng thấy có lỗi. ![Không nên: Viết câu chữ khiến người dùng thấy có lỗi.](images/account-deletion/dont-viet-cau-chu-khien-nguoi-dung.png)
+- ✗ Dùng CTA mơ hồ như OK. ![Không nên: Dùng CTA mơ hồ như OK.](images/account-deletion/dont-dung-cta-mo-ho-nhu-ok.png)
 
 ### Visual design
 
-- ✓ Dùng style nút phá huỷ.
-- ✓ Đặt chức năng xoá trong danger zone riêng.
-- ✗ Style nút xoá giống hành động chính.
+- ✓ Dùng style nút phá huỷ. ![Nên: Dùng style nút phá huỷ.](images/account-deletion/do-dung-style-nut-pha-huy.png)
+- ✓ Đặt chức năng xoá trong danger zone riêng. ![Nên: Đặt chức năng xoá trong danger zone riêng.](images/account-deletion/do-dat-chuc-nang-xoa-trong-danger.png)
+- ✗ Style nút xoá giống hành động chính. ![Không nên: Style nút xoá giống hành động chính.](images/account-deletion/dont-style-nut-xoa-giong-hanh-dong.png)
 
 ### Layout & positioning
 
-- ✓ Đặt chức năng xoá ở cuối trang settings.
-- ✗ Đặt Delete cạnh các hành động hay dùng.
+- ✓ Đặt chức năng xoá ở cuối trang settings. ![Nên: Đặt chức năng xoá ở cuối trang settings.](images/account-deletion/do-dat-chuc-nang-xoa-o-cuoi.png)
+- ✗ Đặt Delete cạnh các hành động hay dùng. ![Không nên: Đặt Delete cạnh các hành động hay dùng.](images/account-deletion/dont-dat-delete-canh-cac-hanh-dong.png)
 
 ## Pattern liên quan
 
