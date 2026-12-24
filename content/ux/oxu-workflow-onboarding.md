@@ -2,7 +2,7 @@
 title: Onboarding
 category: Workflows
 description: Onboarding giúp người dùng mới đạt thành công đầu tiên thật nhanh.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 tags: [OXU, Workflows, User flow]
 status: published
 order: 70
@@ -49,22 +49,22 @@ Onboarding giúp người dùng mới **đạt thành công đầu tiên thật 
 
 ### Content
 
-- ✓ Hiện tiến độ (ví dụ "Step 2 of 4").
-- ✓ Giải thích vì sao hỏi mỗi câu.
-- ✗ Hỏi thông tin không dùng tới.
-- ✗ Bắt xem product tour dài.
+- ✓ Hiện tiến độ (ví dụ "Step 2 of 4"). ![Nên: Hiện tiến độ (ví dụ "Step 2 of 4").](images/onboarding/do-hien-tien-do-vi-du-step.png)
+- ✓ Giải thích vì sao hỏi mỗi câu. ![Nên: Giải thích vì sao hỏi mỗi câu.](images/onboarding/do-giai-thich-vi-sao-hoi-moi.png)
+- ✗ Hỏi thông tin không dùng tới. ![Không nên: Hỏi thông tin không dùng tới.](images/onboarding/dont-hoi-thong-tin-khong-dung-toi.png)
+- ✗ Bắt xem product tour dài. ![Không nên: Bắt xem product tour dài.](images/onboarding/dont-bat-xem-product-tour-dai.png)
 
 ### Behavior
 
-- ✓ Cho Skip các bước tuỳ chọn.
-- ✓ Nhớ tiến độ qua các phiên.
-- ✗ Chặn truy cập sản phẩm cho đến khi onboarding xong.
+- ✓ Cho Skip các bước tuỳ chọn. ![Nên: Cho Skip các bước tuỳ chọn.](images/onboarding/do-cho-skip-cac-buoc-tuy-chon.png)
+- ✓ Nhớ tiến độ qua các phiên. ![Nên: Nhớ tiến độ qua các phiên.](images/onboarding/do-nho-tien-do-qua-cac-phien.png)
+- ✗ Chặn truy cập sản phẩm cho đến khi onboarding xong. ![Không nên: Chặn truy cập sản phẩm cho đến khi onboarding xong.](images/onboarding/dont-chan-truy-cap-san-pham-cho.png)
 
 ### Layout & positioning
 
-- ✓ Layout toàn trang, tập trung cho các bước thiết lập.
-- ✓ Nút Back và Continue ở vị trí nhất quán.
-- ✗ Chỉ hiện onboarding trong các popover nhỏ.
+- ✓ Layout toàn trang, tập trung cho các bước thiết lập. ![Nên: Layout toàn trang, tập trung cho các bước thiết lập.](images/onboarding/do-layout-toan-trang-tap-trung-cho.png)
+- ✓ Nút Back và Continue ở vị trí nhất quán. ![Nên: Nút Back và Continue ở vị trí nhất quán.](images/onboarding/do-nut-back-va-continue-o-vi.png)
+- ✗ Chỉ hiện onboarding trong các popover nhỏ. ![Không nên: Chỉ hiện onboarding trong các popover nhỏ.](images/onboarding/dont-chi-hien-onboarding-trong-cac-popover.png)
 
 ## Pattern liên quan
 
