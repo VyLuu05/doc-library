@@ -2,7 +2,7 @@
 title: Data import & export
 category: Workflows
 description: Data import & export cho phép đưa dữ liệu vào từ file và xuất ra theo định dạng chuẩn.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 tags: [OXU, Workflows, User flow]
 status: published
 order: 74
@@ -49,21 +49,21 @@ Data import & export cho phép người dùng **đưa dữ liệu vào từ file
 
 ### Content
 
-- ✓ Nói rõ loại file, giới hạn dung lượng và các cột bắt buộc.
-- ✓ Giải thích chuyện gì xảy ra với dữ liệu trùng.
-- ✗ Làm hỏng cả lần import vì vài dòng lỗi mà không giải thích.
+- ✓ Nói rõ loại file, giới hạn dung lượng và các cột bắt buộc. ![Nên: Nói rõ loại file, giới hạn dung lượng và các cột bắt buộc.](images/data-import-export/do-noi-ro-loai-file-gioi-han.png)
+- ✓ Giải thích chuyện gì xảy ra với dữ liệu trùng. ![Nên: Giải thích chuyện gì xảy ra với dữ liệu trùng.](images/data-import-export/do-giai-thich-chuyen-gi-xay-ra.png)
+- ✗ Làm hỏng cả lần import vì vài dòng lỗi mà không giải thích. ![Không nên: Làm hỏng cả lần import vì vài dòng lỗi mà không giải thích.](images/data-import-export/dont-lam-hong-ca-lan-import-vi.png)
 
 ### Accessibility
 
-- ✓ Thông báo tiến độ và kết quả.
-- ✓ Bước ghép cột dùng được bằng bàn phím.
-- ✗ Chỉ dùng màu để báo dòng lỗi.
+- ✓ Thông báo tiến độ và kết quả. ![Nên: Thông báo tiến độ và kết quả.](images/data-import-export/do-thong-bao-tien-do-va-ket.png)
+- ✓ Bước ghép cột dùng được bằng bàn phím. ![Nên: Bước ghép cột dùng được bằng bàn phím.](images/data-import-export/do-buoc-ghep-cot-dung-duoc-bang.png)
+- ✗ Chỉ dùng màu để báo dòng lỗi. ![Không nên: Chỉ dùng màu để báo dòng lỗi.](images/data-import-export/dont-chi-dung-mau-de-bao-dong.png)
 
 ### Layout & positioning
 
-- ✓ Dùng wizard cho các bước import.
-- ✓ Đặt Export gần dữ liệu mà nó xuất ra.
-- ✗ Giấu kết quả import sau khi job chạy xong.
+- ✓ Dùng wizard cho các bước import. ![Nên: Dùng wizard cho các bước import.](images/data-import-export/do-dung-wizard-cho-cac-buoc-import.png)
+- ✓ Đặt Export gần dữ liệu mà nó xuất ra. ![Nên: Đặt Export gần dữ liệu mà nó xuất ra.](images/data-import-export/do-dat-export-gan-du-lieu-ma.png)
+- ✗ Giấu kết quả import sau khi job chạy xong. ![Không nên: Giấu kết quả import sau khi job chạy xong.](images/data-import-export/dont-giau-ket-qua-import-sau-khi.png)
 
 ## Pattern liên quan
 
