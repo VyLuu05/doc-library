@@ -2,7 +2,7 @@
 title: Team invite & roles
 category: Workflows
 description: Team invite & roles cho phép admin mời người tham gia và gán quyền.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 tags: [OXU, Workflows, User flow]
 status: published
 order: 71
@@ -49,21 +49,21 @@ Team invite & roles cho phép admin **mời người tham gia và gán quyền**
 
 ### Content
 
-- ✓ Mô tả mỗi vai trò làm được gì.
-- ✓ Hiện trạng thái Pending / Active / Expired.
-- ✗ Dùng tên vai trò mà không có mô tả.
+- ✓ Mô tả mỗi vai trò làm được gì. ![Nên: Mô tả mỗi vai trò làm được gì.](images/team-invite-roles/do-mo-ta-moi-vai-tro-lam.png)
+- ✓ Hiện trạng thái Pending / Active / Expired. ![Nên: Hiện trạng thái Pending / Active / Expired.](images/team-invite-roles/do-hien-trang-thai-pending-active-expired.png)
+- ✗ Dùng tên vai trò mà không có mô tả. ![Không nên: Dùng tên vai trò mà không có mô tả.](images/team-invite-roles/dont-dung-ten-vai-tro-ma-khong.png)
 
 ### Security
 
-- ✓ Xác nhận khi hạ vai trò hoặc gỡ thành viên.
-- ✓ Ghi thay đổi vào audit trail.
-- ✗ Cho người không phải admin đổi vai trò.
+- ✓ Xác nhận khi hạ vai trò hoặc gỡ thành viên. ![Nên: Xác nhận khi hạ vai trò hoặc gỡ thành viên.](images/team-invite-roles/do-xac-nhan-khi-ha-vai-tro.png)
+- ✓ Ghi thay đổi vào audit trail. ![Nên: Ghi thay đổi vào audit trail.](images/team-invite-roles/do-ghi-thay-doi-vao-audit-trail.png)
+- ✗ Cho người không phải admin đổi vai trò. ![Không nên: Cho người không phải admin đổi vai trò.](images/team-invite-roles/dont-cho-nguoi-khong-phai-admin-doi.png)
 
 ### Layout & positioning
 
-- ✓ Dùng data table cho danh sách thành viên, có tìm kiếm và bộ lọc.
-- ✓ Mở form mời trong dialog.
-- ✗ Giấu lời mời đang chờ ở một trang khác.
+- ✓ Dùng data table cho danh sách thành viên, có tìm kiếm và bộ lọc. ![Nên: Dùng data table cho danh sách thành viên, có tìm kiếm và bộ lọc.](images/team-invite-roles/do-dung-data-table-cho-danh-sach.png)
+- ✓ Mở form mời trong dialog. ![Nên: Mở form mời trong dialog.](images/team-invite-roles/do-mo-form-moi-trong-dialog.png)
+- ✗ Giấu lời mời đang chờ ở một trang khác. ![Không nên: Giấu lời mời đang chờ ở một trang khác.](images/team-invite-roles/dont-giau-loi-moi-dang-cho-o.png)
 
 ## Pattern liên quan
 
