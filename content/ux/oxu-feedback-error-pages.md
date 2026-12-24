@@ -2,7 +2,7 @@
 title: Error pages
 category: User Feedback
 description: Error pages giải thích chuyện gì đã xảy ra khi không hiện được trang và giúp người dùng tìm lối ra.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 tags: [OXU, User Feedback, User flow]
 status: published
 order: 83
@@ -45,16 +45,16 @@ Error pages giải thích **chuyện gì đã xảy ra** khi không hiện đư�
 
 ### Content
 
-- ✓ Dùng ngôn ngữ đơn giản, mã lỗi chỉ là chữ phụ.
-- ✓ Đưa ra ít nhất một bước tiếp theo rõ ràng.
-- ✗ Đổ lỗi cho người dùng.
-- ✗ Hiện stack trace.
+- ✓ Dùng ngôn ngữ đơn giản, mã lỗi chỉ là chữ phụ. ![Nên: Dùng ngôn ngữ đơn giản, mã lỗi chỉ là chữ phụ.](images/error-pages/do-dung-ngon-ngu-don-gian-ma.png)
+- ✓ Đưa ra ít nhất một bước tiếp theo rõ ràng. ![Nên: Đưa ra ít nhất một bước tiếp theo rõ ràng.](images/error-pages/do-dua-ra-it-nhat-mot-buoc.png)
+- ✗ Đổ lỗi cho người dùng. ![Không nên: Đổ lỗi cho người dùng.](images/error-pages/dont-do-loi-cho-nguoi-dung.png)
+- ✗ Hiện stack trace. ![Không nên: Hiện stack trace.](images/error-pages/dont-hien-stack-trace.png)
 
 ### Layout & positioning
 
-- ✓ Giữ header và điều hướng khi có thể.
-- ✓ Căn giữa thông báo, kèm một hành động chính.
-- ✗ Để người dùng vào ngõ cụt, không có link nào.
+- ✓ Giữ header và điều hướng khi có thể. ![Nên: Giữ header và điều hướng khi có thể.](images/error-pages/do-giu-header-va-dieu-huong-khi.png)
+- ✓ Căn giữa thông báo, kèm một hành động chính. ![Nên: Căn giữa thông báo, kèm một hành động chính.](images/error-pages/do-can-giua-thong-bao-kem-mot.png)
+- ✗ Để người dùng vào ngõ cụt, không có link nào. ![Không nên: Để người dùng vào ngõ cụt, không có link nào.](images/error-pages/dont-de-nguoi-dung-vao-ngo-cut.png)
 
 ## Pattern liên quan
 
