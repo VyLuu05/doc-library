@@ -1,0 +1,44 @@
+// Chat with an AI: messages, prompt box, tool row, meters. Shared by the oxu-ai-* pages.
+import { badge, crop, div, icon, small } from './kit.mjs'
+import { layer } from './nav.mjs'
+
+export const fill = '<i style="flex:1"></i>'
+export const mark = (size = 34) => `<span style="width:${size}px;height:${size}px;border-radius:50%;background:#0b0c0e;flex:none;display:inline-flex;align-items:center;justify-content:center">${icon('star', Math.round(size * 0.56), '#fff')}</span>`
+const say = (t, size = 19) => `<div style="font-size:${size}px;line-height:1.42">${t}</div>`
+export const you = (t, style = '') => div(`align-self:flex-end;max-width:84%;background:#e8f2ff;border-radius:16px 16px 4px 16px;padding:11px 16px;font-size:19px;line-height:1.4;${style}`, t)
+/** Answer: AI mark, name, text (string or blocks), then what sits below it. */
+export const ai = (t, below = '', { name = 'OXU AI', size = 19 } = {}) => div('display:flex;gap:12px;align-items:flex-start', mark(), div('flex:1;min-width:0;display:flex;flex-direction:column;gap:11px', name && `<b style="font-size:17px;line-height:34px;margin-bottom:-10px">${name}</b>`, t && say(t, size), below))
+export const thumb = (up = true, { size = 23, color = '#4a525a', on = false } = {}) => `<svg class="i" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${on ? color : 'none'}" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" style="flex:none;${up ? '' : 'transform:rotate(180deg)'}"><path d="M7 11v9H3v-9zM7 11l4.5-8a2.5 2.5 0 012.5 2.5V9h5a2 2 0 012 2.3l-1.2 7A2 2 0 0117.8 20H7"/></svg>`
+const label = (ic, t) => `<span style="display:inline-flex;align-items:center;gap:7px;font-size:16px;font-weight:500;color:#4a525a;white-space:nowrap">${ic}${t}</span>`
+/** Row under an answer. `sel` = 'up' | 'down' for a given vote. */
+export const tools = ({ sel = '', words = true, gap = 18, extra = '' } = {}) => div(`display:flex;gap:${gap}px;align-items:center;height:30px`, label(icon('file', 21, '#4a525a'), words ? 'Copy' : ''), label(icon('retry', 21, '#4a525a'), words ? 'Try again' : ''), thumb(true, sel === 'up' ? { color: '#006eee', on: true } : {}), thumb(false, sel === 'down' ? { color: '#006eee', on: true } : {}), extra)
+export const round = (ic, { bg = '#006eee', color = '#fff', size = 40, cls = '' } = {}) => `<span class="${cls}" style="width:${size}px;height:${size}px;border-radius:50%;background:${bg};display:inline-flex;align-items:center;justify-content:center;flex:none">${ic === 'stop' ? `<i style="width:${size * 0.34}px;height:${size * 0.34}px;border-radius:3px;background:${color}"></i>` : icon(ic, Math.round(size * 0.55), color)}</span>`
+export const send = round('up'), sendOff = round('up', { bg: '#dbe0e5' }), stop = round('stop', { bg: '#0b0c0e' }), attach = round('plus', { bg: '#eef1f4', color: '#33393f' })
+export const caret = '<b class="caret" style="display:inline-block;vertical-align:middle"></b>'
+/** Prompt box. `value` '' shows the placeholder. */
+export const prompt = (value = '', { hint = 'Ask OXU AI', focus = false, left = attach, mid = '', right = send, above = '', line = '#aab4bf', style = '' } = {}) => div(`position:relative;border:${focus ? '2.5px solid #006eee' : `1.5px solid ${line}`};border-radius:18px;padding:13px 14px 12px 16px;display:flex;flex-direction:column;gap:9px;background:#fff;flex:none;${style}`, above, `<div style="font-size:19px;line-height:1.42;${value ? '' : 'color:#66717d'}">${value || ''}${focus ? caret : ''}${value ? '' : hint}</div>`, div('display:flex;align-items:center;gap:12px', left, mid, fill, right))
+export const pick = (t = 'Balanced', open = false) => `<span style="display:inline-flex;align-items:center;gap:7px;border:1.5px solid ${open ? '#006eee' : '#cdd3d9'};border-radius:20px;padding:6px 13px;font-size:16px;font-weight:600;white-space:nowrap;background:#fff">${t}${icon('down', 16)}</span>`
+export const idea = (t, cls = '') => `<span class="${cls}" style="border:1.5px solid #b3d3fb;background:#f3f8ff;color:#0058c2;border-radius:20px;padding:8px 15px;font-size:17px;font-weight:600;white-space:nowrap;display:inline-flex;gap:8px;align-items:center">${t}</span>`
+export const ideas = (...t) => div('display:flex;flex-wrap:wrap;gap:10px', ...t.map((x) => (x.startsWith('<') ? x : idea(x))))
+export const file = (name, meta = '', x = true) => `<span style="display:inline-flex;align-items:center;gap:9px;border:1.5px solid #cdd3d9;border-radius:10px;padding:7px 11px;font-size:16px;font-weight:600;background:#fff;white-space:nowrap">${icon('file', 21, '#006eee')}<span>${name}${meta ? `<span style="font-weight:400;color:#5a626b"> · ${meta}</span>` : ''}</span>${x ? icon('x', 17, '#4a525a') : ''}</span>`
+export const files = (...f) => div('display:flex;gap:9px;flex-wrap:wrap', ...f)
+export const dots = '<span style="display:inline-flex;gap:7px;align-items:center;height:26px"><i style="width:11px;height:11px;border-radius:50%;background:#5a626b"></i><i style="width:11px;height:11px;border-radius:50%;background:#98a2ad"></i><i style="width:11px;height:11px;border-radius:50%;background:#cdd3d9"></i></span>'
+export const TONE = { ok: '#5a626b', warn: '#c27803', bad: '#d42222', blue: '#006eee' }
+export const meter = (pct, kind = 'ok', h = 9) => `<div style="height:${h}px;border-radius:6px;background:#e3e7eb;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;background:${TONE[kind] ?? kind}"></i></div>`
+/** Small ring + words, for the corner of a prompt box. */
+export const ring = (pct, kind = 'ok', words = `${pct}% used`) => `<span style="display:inline-flex;gap:8px;align-items:center;font-size:16px;font-weight:600;color:${kind === 'ok' ? '#4a525a' : kind === 'warn' ? '#8a5300' : '#b91c1c'};white-space:nowrap"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="3.4"><circle cx="12" cy="12" r="9" stroke="#dbe0e5"/><circle cx="12" cy="12" r="9" stroke="${TONE[kind]}" stroke-dasharray="${(pct * 0.5655).toFixed(1)} 99" transform="rotate(-90 12 12)"/></svg>${words}</span>`
+/** Page with the prompt box on the bottom edge: room(messages…, prompt). */
+export const room = (...c) => crop(...c.slice(0, -1), fill, c.at(-1))
+export const top = (right = pick(), title = 'OXU AI') => div('display:flex;justify-content:space-between;align-items:center;gap:12px', `<b style="font-size:24px">${title}</b>`, right)
+/** Grey lines for a long answer. */
+export const bars = (...w) => div('display:flex;flex-direction:column;gap:11px', ...w.map((x) => `<i style="height:12px;border-radius:6px;background:#e3e7eb;width:${x}%"></i>`))
+export const step = (state, t, meta = '') => div(`display:flex;gap:12px;align-items:center;font-size:18px;font-weight:${state === 'now' ? 600 : 500};color:${state === 'next' ? '#5a626b' : '#0b0c0e'}`, state === 'done' ? icon('check', 23, '#217403') : state === 'now' ? '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke-width="3"><circle cx="12" cy="12" r="9" stroke="#dbe0e5"/><path d="M12 3a9 9 0 019 9" stroke="#006eee" stroke-linecap="round"/></svg>' : '<i style="width:17px;height:17px;border:2px solid #aab4bf;border-radius:50%;margin:3px"></i>', `<span style="flex:1">${t}</span>`, meta && small(meta))
+export const model = (name, desc, { on = false, right = '', cls = '', off = false } = {}) => div(`display:flex;gap:13px;align-items:center;padding:11px 14px;border-radius:10px;${on ? 'background:#e8f2ff;' : ''}${off ? 'color:#5a626b;' : ''}${cls === 'focus' ? 'outline:3px solid #006eee;' : ''}`, div('flex:1;min-width:0', `<b style="font-size:19px">${name}</b>`, desc && small(desc)), right, on ? icon('check', 24, '#006eee') : '<i style="width:24px"></i>')
+export const box = (...c) => div('border:1.5px solid #cdd3d9;border-radius:14px;padding:8px;background:#fff;box-shadow:0 10px 28px rgba(0,0,0,.13);display:flex;flex-direction:column;gap:3px;position:relative', ...c)
+export const best = badge('Best for most', 'blue')
+/** Small chat drawing for minis(): grey bubbles, `c` on top. */
+export const tiny = (...c) => div('display:flex;flex-direction:column;gap:12px;padding:16px 14px;height:100%;box-sizing:border-box', ...c)
+export const tinyBox = (style = '', t = 'Ask OXU AI') => layer(`left:12px;right:12px;border:1.5px solid #aab4bf;border-radius:12px;background:#fff;height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 7px 0 12px;font-size:15px;color:#5a626b;${style}`, t, round('up', { size: 28 }))
+export const tinyYou = (w = 60) => `<i style="align-self:flex-end;width:${w}%;height:26px;border-radius:10px;background:#cfe3fd"></i>`
+/** Purple dashed frame around something small. */
+export const show = (html, inset = '-6px -7px') => `<span style="position:relative;display:inline-flex;align-items:center;gap:10px">${html}<i style="position:absolute;inset:${inset};border:2.5px dashed #7427c4;border-radius:12px"></i></span>`
