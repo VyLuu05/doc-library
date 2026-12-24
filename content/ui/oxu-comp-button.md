@@ -2,7 +2,7 @@
 title: Button
 category: Actions
 description: Button giúp người dùng hoàn thành hành động trong luồng B2B: các loại button, trạng thái, cách đặt vị trí và nhóm button.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 tags: [OXU, UI Components, Actions]
 status: published
 order: 100
@@ -63,33 +63,33 @@ Button có thể:
 
 ### Nhãn
 
-- ✓ Dùng nhãn ngắn, trực tiếp, bắt đầu bằng động từ mô tả điều sẽ xảy ra.
-- ✓ Giữ nhãn trên một dòng. Nếu thiếu chỗ, chuyển button xuống dưới nội dung liên quan.
-- ✓ Nếu không có nhãn, dùng icon rõ nghĩa và thêm tooltip.
+- ✓ Dùng nhãn ngắn, trực tiếp, bắt đầu bằng động từ mô tả điều sẽ xảy ra. ![Nên: Dùng nhãn ngắn, trực tiếp, bắt đầu bằng động từ mô tả điều sẽ xảy ra.](images/button/do-dung-nhan-ngan-truc-tiep-bat.png)
+- ✓ Giữ nhãn trên một dòng. Nếu thiếu chỗ, chuyển button xuống dưới nội dung liên quan. ![Nên: Giữ nhãn trên một dòng. Nếu thiếu chỗ, chuyển button xuống dưới nội dung liên quan.](images/button/do-giu-nhan-tren-mot-dong-neu.png)
+- ✓ Nếu không có nhãn, dùng icon rõ nghĩa và thêm tooltip. ![Nên: Nếu không có nhãn, dùng icon rõ nghĩa và thêm tooltip.](images/button/do-neu-khong-co-nhan-dung-icon.png)
 
 ### Thứ bậc
 
-- ✓ Dùng một primary button cho hành động chính của mỗi section.
-- ✓ Dùng style ít nổi bật hơn cho secondary button.
-- ✓ Chọn kích thước dễ dùng mà không lấn át bố cục.
+- ✓ Dùng một primary button cho hành động chính của mỗi section. ![Nên: Dùng một primary button cho hành động chính của mỗi section.](images/button/do-dung-mot-primary-button-cho-hanh.png)
+- ✓ Dùng style ít nổi bật hơn cho secondary button. ![Nên: Dùng style ít nổi bật hơn cho secondary button.](images/button/do-dung-style-it-noi-bat-hon.png)
+- ✓ Chọn kích thước dễ dùng mà không lấn át bố cục. ![Nên: Chọn kích thước dễ dùng mà không lấn át bố cục.](images/button/do-chon-kich-thuoc-de-dung-ma.png)
 
 ### Nhóm button
 
-- ✓ Canh phải nhóm button bên trong component có khung.
-- ✓ Primary button có thể đi cùng text button hoặc secondary button, vì cả hai đều tính là hành động phụ.
-- ✓ Trong nhóm xếp dọc, luôn đặt primary button trên cùng.
-- ✗ Nhóm các text button với nhau. Một nhóm button nên có một hành động chính và một hành động ít nổi bật hơn.
-- ✗ Nhóm secondary button với text button, vì cả hai đều là hành động phụ.
-- ✗ Nhóm hai primary button với nhau.
+- ✓ Canh phải nhóm button bên trong component có khung. ![Nên: Canh phải nhóm button bên trong component có khung.](images/button/do-canh-phai-nhom-button-ben-trong.png)
+- ✓ Primary button có thể đi cùng text button hoặc secondary button, vì cả hai đều tính là hành động phụ. ![Nên: Primary button có thể đi cùng text button hoặc secondary button, vì cả hai đều tính là hành động phụ.](images/button/do-primary-button-co-the-di-cung.png)
+- ✓ Trong nhóm xếp dọc, luôn đặt primary button trên cùng. ![Nên: Trong nhóm xếp dọc, luôn đặt primary button trên cùng.](images/button/do-trong-nhom-xep-doc-luon-dat.png)
+- ✗ Nhóm các text button với nhau. Một nhóm button nên có một hành động chính và một hành động ít nổi bật hơn. ![Không nên: Nhóm các text button với nhau. Một nhóm button nên có một hành động chính và một hành động ít nổi bật hơn.](images/button/dont-nhom-cac-text-button-voi-nhau.png)
+- ✗ Nhóm secondary button với text button, vì cả hai đều là hành động phụ. ![Không nên: Nhóm secondary button với text button, vì cả hai đều là hành động phụ.](images/button/dont-nhom-secondary-button-voi-text-button.png)
+- ✗ Nhóm hai primary button với nhau. ![Không nên: Nhóm hai primary button với nhau.](images/button/dont-nhom-hai-primary-button-voi-nhau.png)
 
 Lưu ý: bảng Do/Don't trên Confluence ghi “Left-align button groups on full-page layouts” ở cột Don't, mâu thuẫn với quy tắc Vị trí (layout toàn trang canh trái). Bài này theo quy tắc Vị trí.
 
 ### Accessibility
 
-- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.
-- ✓ Icon button cần tên truy cập được (`aria-label`) khớp với tooltip.
-- ✓ Đạt tương phản WCAG 2.1 AA: 4.5:1 cho chữ, 3:1 cho icon và đường viền.
-- ✓ Vùng chạm tối thiểu 44 × 44 px.
+- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được. ![Nên: Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.](images/button/do-dung-duoc-hoan-toan-bang-ban.png)
+- ✓ Icon button cần tên truy cập được (`aria-label`) khớp với tooltip. ![Nên: Icon button cần tên truy cập được (aria-label) khớp với tooltip.](images/button/do-icon-button-can-ten-truy-cap.png)
+- ✓ Đạt tương phản WCAG 2.1 AA: 4.5:1 cho chữ, 3:1 cho icon và đường viền. ![Nên: Đạt tương phản WCAG 2.1 AA: 4.5:1 cho chữ, 3:1 cho icon và đường viền.](images/button/do-dat-tuong-phan-wcag-2-1.png)
+- ✓ Vùng chạm tối thiểu 44 × 44 px. ![Nên: Vùng chạm tối thiểu 44 × 44 px.](images/button/do-vung-cham-toi-thieu-44-44.png)
 
 ## Pattern liên quan
 
