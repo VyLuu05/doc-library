@@ -2,7 +2,7 @@
 title: Session timeout & sign out
 category: Authentication
 description: Flow này kết thúc phiên đăng nhập an toàn mà vẫn bảo vệ phần việc chưa lưu của người dùng.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 tags: [OXU, Authentication, User flow]
 status: published
 order: 26
@@ -47,21 +47,21 @@ Flow này kết thúc phiên đăng nhập an toàn mà vẫn **bảo vệ phầ
 
 ### Content
 
-- ✓ Giải thích vì sao người dùng bị đăng xuất.
-- ✓ Hiện thời gian còn lại trong cảnh báo.
-- ✗ Đăng xuất người dùng mà không cảnh báo khi có thể mất dữ liệu.
+- ✓ Giải thích vì sao người dùng bị đăng xuất. ![Nên: Giải thích vì sao người dùng bị đăng xuất.](images/session-timeout/do-giai-thich-vi-sao-nguoi-dung.png)
+- ✓ Hiện thời gian còn lại trong cảnh báo. ![Nên: Hiện thời gian còn lại trong cảnh báo.](images/session-timeout/do-hien-thoi-gian-con-lai-trong.png)
+- ✗ Đăng xuất người dùng mà không cảnh báo khi có thể mất dữ liệu. ![Không nên: Đăng xuất người dùng mà không cảnh báo khi có thể mất dữ liệu.](images/session-timeout/dont-dang-xuat-nguoi-dung-ma-khong.png)
 
 ### Accessibility
 
-- ✓ Cho người dùng đủ thời gian phản hồi (WCAG 2.2.1).
-- ✓ Chuyển focus vào dialog cảnh báo và đọc thông báo.
-- ✗ Chỉ có đồng hồ đếm ngược bằng hình ảnh.
+- ✓ Cho người dùng đủ thời gian phản hồi (WCAG 2.2.1). ![Nên: Cho người dùng đủ thời gian phản hồi (WCAG 2.2.1).](images/session-timeout/do-cho-nguoi-dung-du-thoi-gian.png)
+- ✓ Chuyển focus vào dialog cảnh báo và đọc thông báo. ![Nên: Chuyển focus vào dialog cảnh báo và đọc thông báo.](images/session-timeout/do-chuyen-focus-vao-dialog-canh-bao.png)
+- ✗ Chỉ có đồng hồ đếm ngược bằng hình ảnh. ![Không nên: Chỉ có đồng hồ đếm ngược bằng hình ảnh.](images/session-timeout/dont-chi-co-dong-ho-dem-nguoc.png)
 
 ### Layout & positioning
 
-- ✓ Dùng modal dialog cho cảnh báo hết phiên.
-- ✓ Đặt Sign out trong avatar menu.
-- ✗ Giấu Sign out sâu trong settings.
+- ✓ Dùng modal dialog cho cảnh báo hết phiên. ![Nên: Dùng modal dialog cho cảnh báo hết phiên.](images/session-timeout/do-dung-modal-dialog-cho-canh-bao.png)
+- ✓ Đặt Sign out trong avatar menu. ![Nên: Đặt Sign out trong avatar menu.](images/session-timeout/do-dat-sign-out-trong-avatar-menu.png)
+- ✗ Giấu Sign out sâu trong settings. ![Không nên: Giấu Sign out sâu trong settings.](images/session-timeout/dont-giau-sign-out-sau-trong-settings.png)
 
 ## Pattern liên quan
 
