@@ -1,0 +1,37 @@
+import { btn, crop, div, field, h1, h2, icon, keycap, lines, link, p, problem, row, silence, small, tag } from '../kit.mjs'
+import { layer, note, outline } from '../nav.mjs'
+import { box, num } from '../data.mjs'
+import { actions, no, popup, yes } from '../surface.mjs'
+
+const x = layer('right:22px;top:26px', icon('x', 26))
+const save = [h2('Save your changes?'), p('You edited 3 fields.')]
+const badgeAt = (style, n) => layer(style, num(n))
+
+export default {
+  // Content
+  'Nhãn hành động rõ, nói đúng kết quả, như **Delete project** hoặc **Discard changes**.': popup({ note: 'The button repeats the title' }, h2('Delete this project?'), p('“Acme site” and its 24 files will be gone for good.'), actions(no('Keep project'), yes('Delete project', 'red'))),
+  'Nội dung chỉ xoay quanh một yêu cầu hoặc một quyết định.': popup({ note: 'One question, two answers' }, ...save, actions(no('Discard changes'), yes('Save changes'))),
+  'Căn trái nội dung khi dài nhiều dòng cho dễ đọc. Nội dung một dòng có thể căn trái hoặc giữa tuỳ layout.': popup({ note: 'Every line starts at the same place' }, h2('Archive this project?'), p('Your team can still read it, but no one can edit it. You can bring it back at any time from Settings.'), layer('left:20px;top:26px;height:150px;border-left:3px dashed #7427c4'), actions(no('Keep it active'), yes('Archive project'))),
+  'Dùng nút mơ hồ như OK, Yes hay Cancel cho hành động phá huỷ.': popup({ trouble: 'Cancel the plan, or cancel this popup?' }, h2('Cancel your plan?'), p('Your team will lose access today.'), actions(no('Cancel'), yes('OK', 'red'))),
+  'Nhồi popup bằng chữ dài, nhiều việc khác nhau hoặc link thừa.': popup({ width: 520, trouble: 'I just wanted to save.' }, h2('Save, share and more'), div('font-size:16px;line-height:1.45', 'Before you save, please check your name, your team and your plan. You can also invite people, change your photo, or read about our new reports. Prices change in May.'), div('display:flex;flex-direction:column;gap:9px;font-size:17px', ...['Email me tips', 'Invite my team', 'Try the new editor'].map((t) => `<span style="display:flex;gap:10px;align-items:center">${box()}${t}</span>`)), div('display:flex;gap:16px;font-size:16px', link('Terms'), link('Blog'), link('Pricing'), link('Help'), link('Careers')), actions(no('Later'), no('Share'), yes('Save'))),
+
+  // Accessibility
+  'Khi popup mở, đặt focus đầu tiên vào input hoặc hành động chính.': popup({ note: 'Focus starts in the field' }, h2('Rename project'), field('Project name', 'Acme site', 'focus'), actions(no('Keep old name'), yes('Rename'))),
+  'Dùng focus trap để Tab chỉ di chuyển bên trong modal.': popup({ note: 'Tab: 1, 2, 3, then 1 again' }, h2('Rename project'), field('Project name', 'Acme site'), actions(no('Keep old name'), yes('Rename')), badgeAt('left:12px;top:128px', 1), badgeAt('right:264px;bottom:58px', 2), badgeAt('right:14px;bottom:58px', 3)),
+  'Cho Esc đóng các popup không quan trọng.': popup({ extra: div('display:flex;gap:14px;align-items:center;background:#fff;border-radius:10px;padding:10px 18px', keycap('Esc'), '<b>Closes this popup</b>') }, h2('What’s new'), p('You can now share a report with one link.'), x, actions(yes('Got it'))),
+  'Để mất focus sau khi đóng. Trả focus về nút kích hoạt.': crop(h1('Projects'), lines(92, 84, 60), div('position:relative;display:flex', btn('Rename', 'outline', 'sm'), outline('left:-9px;top:-9px;width:124px;height:62px;border-color:#a3abb3')), small('Focus was here before the popup opened'), silence('Focus is on nothing'), problem('The popup closed. I have to start<br>again from the top of the page.')),
+  'Chỉ dùng màu để báo lỗi hoặc cảnh báo.': popup({ trouble: 'It turned red. What did I do wrong?' }, h2('Rename project'), field('Project name', 'Acme site', 'bad'), actions(no('Keep old name'), yes('Rename'))),
+
+  // Visual design
+  'Lớp nền mờ (scrim) nhẹ để giữ sự chú ý vào popup.': popup({ dim: 0.5, note: 'The page dims to 50%' }, ...save, actions(no('Discard changes'), yes('Save changes'))),
+  'Thứ bậc rõ giữa tiêu đề, nội dung và hành động.': popup({ note: 'Read in order: title, text, action', style: 'padding-left:72px' }, h2('Delete this project?'), p('Its 24 files will be gone for good.'), actions(no('Keep project'), yes('Delete project', 'red')), badgeAt('left:24px;top:28px', 1), badgeAt('left:24px;top:76px', 2), badgeAt('left:24px;bottom:34px', 3)),
+  'Nền trang trí cạnh tranh với nội dung.': popup({ trouble: 'I can’t read the question.', style: 'background:repeating-linear-gradient(45deg,#ffd000 0 22px,#ff8a00 22px 44px)' }, ...save, layer('right:26px;top:16px', icon('star', 54, '#7427c4')), layer('right:92px;top:52px', icon('rocket', 46, '#dc2626')), actions(no('Discard changes'), yes('Save changes'))),
+  'Trộn tín hiệu thị giác mâu thuẫn, như dùng màu đỏ cho hành động chính an toàn.': popup({ trouble: 'Red means danger. Is saving bad?' }, ...save, actions(yes('Discard changes'), yes('Save changes', 'red'))),
+
+  // Layout & positioning
+  'Căn giữa popup để trải nghiệm desktop nhất quán.': popup({ extra: layer('left:50%;top:0;bottom:0;border-left:3px dashed #c9a2f2') + layer('top:50%;left:0;right:0;border-top:3px dashed #c9a2f2') + layer('left:24px;bottom:40px', tag('Same space on every side')), style: 'z-index:2' }, ...save, actions(no('Discard changes'), yes('Save changes'))),
+  'Đặt hành động chính ở vị trí nổi bật.': popup({ note: 'Filled, and last in the row' }, ...save, div('position:relative', actions(no('Discard changes'), yes('Save changes')), outline('right:-8px;top:-8px;width:158px;height:60px'))),
+  'Căn trái nội dung khi dài nhiều dòng. Nội dung một dòng có thể căn trái hoặc giữa tuỳ layout.': crop(h1('Projects'), div('background:#8b939b;border-radius:16px;padding:20px 28px;display:flex;flex-direction:column;gap:18px', div('background:#fff;border-radius:14px;padding:18px 22px;text-align:center', h2('Project saved'), p('You can close this page.')), div('background:#fff;border-radius:14px;padding:18px 22px', h2('Archive this project?'), p('Your team can still read it, but no one can edit it. You can bring it back at any time.'))), row(note('1 line: center'), note('2 lines: left'))),
+  'Để popup tràn khỏi viewport. Cho phần nội dung cuộn.': `<div class="frame browser"><div class="bar"><i></i><i></i><i></i></div><div class="in">${h1('Projects')}</div><div class="scrim" style="align-items:flex-start;padding-top:66px;overflow:hidden"><div class="dialog" style="width:480px;height:640px;flex:none">${h2('Before you archive')}${lines(92, 86, 95, 70, 90, 84, 96, 62, 88)}${problem('Where are the buttons?<br>The popup is taller than my screen.')}${lines(92, 86, 95, 70, 90, 84)}</div></div></div>`,
+  'Chồng nhiều popup lên nhau.': popup({ trouble: 'Three popups. Which one do I answer?', width: 430, style: 'margin-top:40px;z-index:0', behind: h1('Projects') }, layer('left:-54px;top:-94px;width:400px;height:180px;background:#fff;border-radius:16px;padding:20px 24px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:-2', h2('Rename project')), layer('left:-27px;top:-47px;width:415px;height:180px;background:#fff;border-radius:16px;padding:20px 24px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:-1', h2('Save your changes?')), layer('inset:0;background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.3)'), div('position:relative;display:flex;flex-direction:column;gap:18px', h2('Are you sure?'), p('This also closes the other popups.'), actions(no('No'), yes('Yes')))),
+}
