@@ -2,7 +2,7 @@
 title: Checkout & approval
 category: Workflows
 description: Checkout & approval dẫn người mua B2B từ giỏ hàng đến đơn hàng, kể cả bước quản lý phê duyệt khi cần.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 tags: [OXU, Workflows, User flow]
 status: published
 order: 73
@@ -49,21 +49,21 @@ Checkout & approval dẫn người mua B2B **từ giỏ hàng đến đơn hàng
 
 ### Content
 
-- ✓ Hiện tổng chi phí gồm thuế và phí trước khi gửi.
-- ✓ Hiện rõ trạng thái phê duyệt.
-- ✗ Thêm phí bất ngờ ở bước cuối.
+- ✓ Hiện tổng chi phí gồm thuế và phí trước khi gửi. ![Nên: Hiện tổng chi phí gồm thuế và phí trước khi gửi.](images/checkout-approval/do-hien-tong-chi-phi-gom-thue.png)
+- ✓ Hiện rõ trạng thái phê duyệt. ![Nên: Hiện rõ trạng thái phê duyệt.](images/checkout-approval/do-hien-ro-trang-thai-phe-duyet.png)
+- ✗ Thêm phí bất ngờ ở bước cuối. ![Không nên: Thêm phí bất ngờ ở bước cuối.](images/checkout-approval/dont-them-phi-bat-ngo-o-buoc.png)
 
 ### Behavior
 
-- ✓ Lưu giỏ hàng và đơn nháp.
-- ✓ Thông báo cho người dùng khi trạng thái thay đổi.
-- ✗ Mất giỏ hàng khi đơn bị từ chối.
+- ✓ Lưu giỏ hàng và đơn nháp. ![Nên: Lưu giỏ hàng và đơn nháp.](images/checkout-approval/do-luu-gio-hang-va-don-nhap.png)
+- ✓ Thông báo cho người dùng khi trạng thái thay đổi. ![Nên: Thông báo cho người dùng khi trạng thái thay đổi.](images/checkout-approval/do-thong-bao-cho-nguoi-dung-khi.png)
+- ✗ Mất giỏ hàng khi đơn bị từ chối. ![Không nên: Mất giỏ hàng khi đơn bị từ chối.](images/checkout-approval/dont-mat-gio-hang-khi-don-bi.png)
 
 ### Layout & positioning
 
-- ✓ Trên desktop, giữ phần tóm tắt đơn hàng luôn hiện.
-- ✓ Trên mobile, dùng một cột.
-- ✗ Giấu tổng tiền dưới màn hình đầu.
+- ✓ Trên desktop, giữ phần tóm tắt đơn hàng luôn hiện. ![Nên: Trên desktop, giữ phần tóm tắt đơn hàng luôn hiện.](images/checkout-approval/do-tren-desktop-giu-phan-tom-tat.png)
+- ✓ Trên mobile, dùng một cột. ![Nên: Trên mobile, dùng một cột.](images/checkout-approval/do-tren-mobile-dung-mot-cot.png)
+- ✗ Giấu tổng tiền dưới màn hình đầu. ![Không nên: Giấu tổng tiền dưới màn hình đầu.](images/checkout-approval/dont-giau-tong-tien-duoi-man-hinh.png)
 
 ## Pattern liên quan
 
