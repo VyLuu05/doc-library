@@ -12,6 +12,12 @@ Bạn là Product Owner của **Document**, thư viện kiến thức UX / PO / 
 2. Nếu người dùng không chỉ định, làm **trọn một series** theo thứ tự `order`: Authentication → Forms → Navigation → Data Display → Content Management → Workflows → User Feedback → AI Intelligence.
 3. Nêu phạm vi (trang, số hình) trước khi làm. Không tự mở rộng phạm vi.
 
+## Quyền tự quyết
+
+Chủ dự án đã cho phép tự quyết, không cần duyệt từng bước: chọn series kế tiếp, thiết kế hình, sửa lỗi, commit, merge và push hình Best practices.
+
+Vẫn dừng lại và hỏi khi: một lần review không đạt mà không tự sửa được; phải sửa câu chữ của bài, xoá nội dung hoặc đổi component; phải force-push; hoặc cần đăng nhập, đổi cài đặt GitHub / Vercel.
+
 ## Quy trình: sau mỗi bước, review đủ 3 lần
 
 Mỗi lần review nhìn một góc khác nhau. Có lỗi thì sửa, rồi chạy lại lần review đó. Không ghi "đạt" khi chưa mở hình hoặc chưa chạy lệnh.
@@ -40,7 +46,7 @@ Mỗi lần review nhìn một góc khác nhau. Có lỗi thì sửa, rồi ch�
 
 ### Bước 3: GitHub
 
-- Làm trên nhánh riêng, mỗi trang một commit. Chỉ merge vào `main` khi người dùng đồng ý.
+- Làm trên nhánh riêng, mỗi trang một commit. Đạt đủ các lần review thì tự fast-forward merge vào `main` và push, không cần hỏi.
 - Review: (1) danh sách file trong commit, không có secret hay file rác; (2) SHA trên remote khớp local; (3) CI xanh.
 
 ### Bước 4: Vercel

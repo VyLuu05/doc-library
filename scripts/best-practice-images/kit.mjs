@@ -24,6 +24,16 @@ const PATHS = {
   pin: '<path d="M12 21s7-6 7-11a7 7 0 00-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.500"/>',
   share: '<path d="M12 15V4M8 8l4-4 4 4M5 13v7h14v-7"/>',
   more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',
+  file: '<path d="M6 2h8l5 5v15H6zM14 2v5h5M9 13h7M9 17h5"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M4 18l6-5 4 3 3-3 4 4"/>',
+  upload: '<path d="M12 16V5M7 10l5-5 5 5M4 17v3h16v-3"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  down: '<path d="M5 9l7 7 7-7"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+  filter: '<path d="M4 6h16M7 12h10M10 18h4"/>',
+  retry: '<path d="M20 11a8 8 0 10-2 6M20 5v6h-6"/>',
   star: '<path d="M12 3l2.700 6 6.300.600-4.800 4.300 1.500 6.300L12 17l-5.700 3.200 1.500-6.300L3 9.600 9.300 9z"/>',
 }
 export const icon = (name, size = 24, color = 'currentColor') => {
@@ -83,6 +93,31 @@ export const avatar = (initials = 'JM', size = 96, color = '#006eee', radius = '
 export const neutralAvatar = (size = 96) => `<span class="avatar" style="width:${size}px;height:${size}px;background:#e3e8ed">${icon('user', size * 0.55, '#66717d')}</span>`
 export const stat = (n, t, cls = '') => `<div class="stat ${cls}"><b>${n}</b><span>${t}</span></div>`
 
+// Forms
+/** Code boxes. '' = empty; `focus` is the index of the active box. */
+export const otp = (values, { size = 74, gap = 14, focus = -1, state = '', split, style = () => '' } = {}) =>
+  `<div class="otp" style="gap:${gap}px">${[...values].map((v, i) => `${split === i ? '<b class="dash"></b>' : ''}<span class="box ${state} ${i === focus ? 'focus' : ''}" style="width:${size}px;height:${size}px;font-size:${Math.round(size * 0.42)}px;${style(i)}">${v === ' ' ? '' : v}${i === focus && v === ' ' ? '<b class="caret"></b>' : ''}</span>`).join('')}</div>`
+export const code = (...rows) => `<div class="code">${rows.map(esc).join('<br>')}</div>`
+export const chip = (t, cls = '') => `<span class="chip ${cls}">${t}${icon('x', 16)}</span>`
+/** Input that holds chips, then the text being typed (null = no caret). */
+export const chipField = (label, chips, typed = null, cls = '') =>
+  `<div class="field"><label>${label}</label><div class="chips ${cls}">${chips.map((c) => (c.startsWith('<') ? c : chip(c))).join('')}${typed === null ? '' : `<span class="typed">${typed}<b class="caret"></b></span>`}</div></div>`
+/** Dropdown list. Prefix an item with * = selected (tick), > = focused. */
+export const menu = (...items) => `<div class="menu">${items.map((t) => {
+  const on = t.includes('*'), hl = t.includes('>')
+  return `<div class="opt ${hl ? 'hl' : ''} ${on ? 'on' : ''}"><span>${t.replace(/^[*>]+/, '')}</span>${on ? icon('check', 22, '#006eee') : ''}</div>`
+}).join('')}</div>`
+export const search = (value, { state = '', right = '', ghost } = {}) =>
+  `<div class="input search ${state}">${icon('search', 24, '#66717d')}<span class="${ghost ? 'ghost' : ''}" style="flex:1">${value}${state === 'focus' ? '<b class="caret" style="display:inline-block;vertical-align:middle"></b>' : ''}</span>${right}</div>`
+export const fileRow = (ic, name, meta, right = icon('trash', 24, '#5a626b'), below = '') =>
+  `<div class="file"><span class="ficon">${icon(ic, 28, '#006eee')}</span><div style="flex:1;min-width:0"><b>${name}</b><div class="small">${meta}</div>${below}</div>${right}</div>`
+export const progress = (pct, color = '#006eee') => `<div class="progress"><i style="width:${pct}%;background:${color}"></i></div>`
+export const drop = (cls, ...c) => `<div class="drop ${cls}">${c.join('')}</div>`
+export const error = (t) => `<div class="error">${icon('warning', 22)}<span>${t}</span></div>`
+export const keys = (...k) => `<div class="row">${k.map((t) => (t.startsWith('-') ? small(t.slice(1)) : keycap(t))).join('')}</div>`
+export const target = (body, label = '') => `<span class="target">${body}</span>${label ? `<span class="tag">${label}</span>` : ''}`
+export const keypad = () => `<div class="keypad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map((k) => `<span class="${k ? '' : 'none'}">${k}</span>`).join('')}</div>`
+
 export const CSS = `
 *{box-sizing:border-box;margin:0}
 body{width:719px;height:874px;background:#fff;font:400 21px/1.4 Inter,sans-serif;color:#0b0c0e;-webkit-font-smoothing:antialiased;overflow:hidden}
@@ -140,6 +175,25 @@ hr{border:0;border-top:1px solid #e3e6ea;width:100%}
 .measure .tag{align-self:center}
 .avatar{display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:600;flex:none;border-radius:50%}
 .stat{display:flex;flex-direction:column;align-items:center;flex:1}.stat b{font-size:28px;font-weight:700}.stat span{font-size:17px;color:#5a626b}
+.otp{display:flex;align-items:center}.box{border:2px solid #aab4bf;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:600;background:#fff;flex:none}
+.box.focus{border:3px solid #006eee;box-shadow:0 0 0 4px #cfe3fc}.box.bad{border-color:#dc2626}.dash{width:16px;height:3px;background:#66717d;flex:none}
+.code{background:#f3ecfb;border:1.500px solid #d3b9ee;border-radius:10px;padding:15px 18px;font:600 17px/1.550 ui-monospace,Menlo,monospace;color:#5b1b9e;white-space:pre}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#e8f2ff;color:#0b4a94;border-radius:8px;padding:6px 11px;font-size:18px;font-weight:600;white-space:nowrap}
+.chip.bad{background:#fde8e8;color:#b91c1c;outline:1.500px solid #dc2626}.chip.plain{background:#eceff2;color:#434b54}
+.chips{min-height:58px;border:1.500px solid #aab4bf;border-radius:9px;display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:10px 12px;background:#fff;position:relative}
+.chips.focus{border:2.500px solid #006eee;box-shadow:0 0 0 4px #cfe3fc}.typed{display:inline-flex;align-items:center;min-height:32px;white-space:nowrap}
+.menu{border:1.500px solid #dbe0e5;border-radius:11px;padding:7px;box-shadow:0 10px 26px rgba(0,0,0,.12);background:#fff;margin-top:-8px}
+.opt{display:flex;justify-content:space-between;align-items:center;padding:10px 13px;border-radius:7px;font-size:20px}.opt.on{font-weight:600}.opt.hl{background:#e8f2ff}
+.search{gap:12px}.ghost{color:#66717d}
+.file{display:flex;align-items:center;gap:14px;border:1.500px solid #dbe0e5;border-radius:11px;padding:13px 16px}.file b{font-size:19px;white-space:nowrap}
+.file>.btn.sm{align-self:center}.ficon{width:48px;height:48px;border-radius:9px;background:#e8f2ff;display:flex;align-items:center;justify-content:center;flex:none}
+.progress{height:9px;border-radius:5px;background:#e3e8ed;margin-top:8px;overflow:hidden}.progress i{display:block;height:100%;border-radius:5px}
+.drop{border:2.500px dashed #7a8794;border-radius:14px;background:#f8fafc;padding:24px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.drop.active{border-color:#006eee;background:#e8f2ff;box-shadow:0 0 0 5px #cfe3fc}
+.error{display:flex;gap:9px;align-items:flex-start;color:#b91c1c;font-weight:500;font-size:19px}
+.target{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border:2.500px dashed #7427c4;border-radius:10px;flex:none}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;background:#d5dae0;margin:0 -28px -20px;padding:12px 14px 16px;flex:none}.keypad span{background:#fff;border-radius:8px;height:46px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:500}.keypad .none{background:none}
+.input.bad{border:2.500px solid #dc2626}
 .outline-tag{outline:2.500px dashed #7427c4;outline-offset:10px;border-radius:6px}
 `
 

@@ -99,11 +99,15 @@ const FIND_PROBLEMS = `(async () => {
   if (![...document.fonts].some((f) => f.family.includes('Inter') && f.status === 'loaded')) out.push('font Inter did not load')
   if (document.querySelector('.caption').getBoundingClientRect().bottom > ${HEIGHT}) out.push('caption too long')
   const root = document.querySelector('.stage')
+  // A bleed runs past its parent on purpose: pull it back in while measuring the parent.
+  const bleeds = [...root.querySelectorAll('[data-bleed]')].map((el) => [el, el.style.marginRight])
+  for (const [el] of bleeds) el.style.marginRight = '0'
   for (const el of root.querySelectorAll('.in, .btn, .input, .tag, .badge, .card, .dialog, .row, .setting')) {
     if (el.closest('[data-bleed]')) continue
     if (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2)
       out.push('overflow in .' + el.className + ': "' + el.textContent.slice(0, 40) + '" ' + (el.scrollWidth - el.clientWidth) + 'x' + (el.scrollHeight - el.clientHeight))
   }
+  for (const [el, margin] of bleeds) el.style.marginRight = margin
   return out
 })()`
 
@@ -134,7 +138,7 @@ async function render(slug, chrome, write) {
   if (write) {
     const out = markdown.split('\n')
     items.forEach((item, i) => {
-      const alt = `${item.mark === '✓' ? 'Nên' : 'Không nên'}: ${item.text.replace(/`/g, '')}`
+      const alt = `${item.mark === '✓' ? 'Nên' : 'Không nên'}: ${item.text.replace(/[`[\]]/g, '')}` // brackets would end the alt text early
       out[item.index] = `- ${item.mark} ${item.text} ![${alt}](images/${folder}/${names[i]})`
     })
     writeFileSync(mdPath, out.join('\n'))
