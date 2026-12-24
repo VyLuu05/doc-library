@@ -2,7 +2,7 @@
 title: Multi-step wizard
 category: Workflows
 description: Multi-step wizard chia một việc dài hoặc phức tạp thành các bước rõ ràng, có thứ tự.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 tags: [OXU, Workflows, User flow]
 status: published
 order: 72
@@ -48,21 +48,21 @@ Multi-step wizard chia một việc **dài hoặc phức tạp** thành các bư
 
 ### Content
 
-- ✓ Tiêu đề bước ngắn, rõ.
-- ✓ Hiện "Step X of Y".
-- ✗ Giấu tổng số bước.
+- ✓ Tiêu đề bước ngắn, rõ. ![Nên: Tiêu đề bước ngắn, rõ.](images/multi-step-wizard/do-tieu-de-buoc-ngan-ro.png)
+- ✓ Hiện "Step X of Y". ![Nên: Hiện "Step X of Y".](images/multi-step-wizard/do-hien-step-x-of-y.png)
+- ✗ Giấu tổng số bước. ![Không nên: Giấu tổng số bước.](images/multi-step-wizard/dont-giau-tong-so-buoc.png)
 
 ### Accessibility
 
-- ✓ Chuyển focus tới tiêu đề bước khi đổi bước.
-- ✓ Thông báo lỗi và link tới trường bị lỗi.
-- ✗ Chỉ dựa vào màu của thanh tiến độ.
+- ✓ Chuyển focus tới tiêu đề bước khi đổi bước. ![Nên: Chuyển focus tới tiêu đề bước khi đổi bước.](images/multi-step-wizard/do-chuyen-focus-toi-tieu-de-buoc.png)
+- ✓ Thông báo lỗi và link tới trường bị lỗi. ![Nên: Thông báo lỗi và link tới trường bị lỗi.](images/multi-step-wizard/do-thong-bao-loi-va-link-toi.png)
+- ✗ Chỉ dựa vào màu của thanh tiến độ. ![Không nên: Chỉ dựa vào màu của thanh tiến độ.](images/multi-step-wizard/dont-chi-dua-vao-mau-cua-thanh.png)
 
 ### Layout & positioning
 
-- ✓ Thanh tiến độ đặt phía trên nội dung.
-- ✓ Back bên trái, Continue bên phải.
-- ✗ Đổi vị trí nút giữa các bước.
+- ✓ Thanh tiến độ đặt phía trên nội dung. ![Nên: Thanh tiến độ đặt phía trên nội dung.](images/multi-step-wizard/do-thanh-tien-do-dat-phia-tren.png)
+- ✓ Back bên trái, Continue bên phải. ![Nên: Back bên trái, Continue bên phải.](images/multi-step-wizard/do-back-ben-trai-continue-ben-phai.png)
+- ✗ Đổi vị trí nút giữa các bước. ![Không nên: Đổi vị trí nút giữa các bước.](images/multi-step-wizard/dont-doi-vi-tri-nut-giua-cac.png)
 
 ## Pattern liên quan
 
