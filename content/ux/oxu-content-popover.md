@@ -2,7 +2,7 @@
 title: Popover
 category: Content Management
 description: Popover hiện ngữ cảnh hoặc hành động tập trung mà không rời khỏi trang.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 tags: [OXU, Content Management, User flow]
 status: published
 order: 60
@@ -34,36 +34,36 @@ Popover đưa ngữ cảnh và hành động nhanh ra mà không kéo người d
 
 ### Content
 
-- ✓ Nội dung ngắn gọn, tập trung.
-- ✓ Hành động chính dễ với tới.
-- ✓ Nhãn control rõ ràng.
-- ✗ Nhồi nhiều thông tin.
-- ✗ Đặt điều hướng hoặc form trong popover. Dùng modal.
-- ✗ Nội dung dài phải cuộn.
+- ✓ Nội dung ngắn gọn, tập trung. ![Nên: Nội dung ngắn gọn, tập trung.](images/popover/do-noi-dung-ngan-gon-tap-trung.png)
+- ✓ Hành động chính dễ với tới. ![Nên: Hành động chính dễ với tới.](images/popover/do-hanh-dong-chinh-de-voi-toi.png)
+- ✓ Nhãn control rõ ràng. ![Nên: Nhãn control rõ ràng.](images/popover/do-nhan-control-ro-rang.png)
+- ✗ Nhồi nhiều thông tin. ![Không nên: Nhồi nhiều thông tin.](images/popover/dont-nhoi-nhieu-thong-tin.png)
+- ✗ Đặt điều hướng hoặc form trong popover. Dùng modal. ![Không nên: Đặt điều hướng hoặc form trong popover. Dùng modal.](images/popover/dont-dat-dieu-huong-hoac-form-trong.png)
+- ✗ Nội dung dài phải cuộn. ![Không nên: Nội dung dài phải cuộn.](images/popover/dont-noi-dung-dai-phai-cuon.png)
 
 ### Accessibility
 
-- ✓ Hỗ trợ bàn phím với Tab và Esc.
-- ✓ Dùng ARIA state như `aria-haspopup` và `aria-expanded`.
-- ✓ Quản lý focus khi mở và khi đóng.
-- ✗ Chỉ mở được bằng hover.
-- ✗ Ẩn trạng thái focus.
+- ✓ Hỗ trợ bàn phím với Tab và Esc. ![Nên: Hỗ trợ bàn phím với Tab và Esc.](images/popover/do-ho-tro-ban-phim-voi-tab.png)
+- ✓ Dùng ARIA state như `aria-haspopup` và `aria-expanded`. ![Nên: Dùng ARIA state như aria-haspopup và aria-expanded.](images/popover/do-dung-aria-state-nhu-aria-haspopup.png)
+- ✓ Quản lý focus khi mở và khi đóng. ![Nên: Quản lý focus khi mở và khi đóng.](images/popover/do-quan-ly-focus-khi-mo-va.png)
+- ✗ Chỉ mở được bằng hover. ![Không nên: Chỉ mở được bằng hover.](images/popover/dont-chi-mo-duoc-bang-hover.png)
+- ✗ Ẩn trạng thái focus. ![Không nên: Ẩn trạng thái focus.](images/popover/dont-an-trang-thai-focus.png)
 
 ### Visual design
 
-- ✓ Tách popover khỏi nền trang.
-- ✓ Bóng đổ và chuyển cảnh nhẹ.
-- ✓ Chỉ rõ về phía nút kích hoạt.
-- ✗ Animation gây mất tập trung.
-- ✗ Hoà lẫn vào nền trang.
+- ✓ Tách popover khỏi nền trang. ![Nên: Tách popover khỏi nền trang.](images/popover/do-tach-popover-khoi-nen-trang.png)
+- ✓ Bóng đổ và chuyển cảnh nhẹ. ![Nên: Bóng đổ và chuyển cảnh nhẹ.](images/popover/do-bong-do-va-chuyen-canh-nhe.png)
+- ✓ Chỉ rõ về phía nút kích hoạt. ![Nên: Chỉ rõ về phía nút kích hoạt.](images/popover/do-chi-ro-ve-phia-nut-kich.png)
+- ✗ Animation gây mất tập trung. ![Không nên: Animation gây mất tập trung.](images/popover/dont-animation-gay-mat-tap-trung.png)
+- ✗ Hoà lẫn vào nền trang. ![Không nên: Hoà lẫn vào nền trang.](images/popover/dont-hoa-lan-vao-nen-trang.png)
 
 ### Layout & positioning
 
-- ✓ Đặt popover gần nút kích hoạt.
-- ✓ Nội dung chính vẫn nhìn thấy được.
-- ✓ Điều chỉnh layout theo thiết bị.
-- ✗ Để popover tràn ra ngoài màn hình.
-- ✗ Che điều hướng quan trọng.
+- ✓ Đặt popover gần nút kích hoạt. ![Nên: Đặt popover gần nút kích hoạt.](images/popover/do-dat-popover-gan-nut-kich-hoat.png)
+- ✓ Nội dung chính vẫn nhìn thấy được. ![Nên: Nội dung chính vẫn nhìn thấy được.](images/popover/do-noi-dung-chinh-van-nhin-thay.png)
+- ✓ Điều chỉnh layout theo thiết bị. ![Nên: Điều chỉnh layout theo thiết bị.](images/popover/do-dieu-chinh-layout-theo-thiet-bi.png)
+- ✗ Để popover tràn ra ngoài màn hình. ![Không nên: Để popover tràn ra ngoài màn hình.](images/popover/dont-de-popover-tran-ra-ngoai-man.png)
+- ✗ Che điều hướng quan trọng. ![Không nên: Che điều hướng quan trọng.](images/popover/dont-che-dieu-huong-quan-trong.png)
 
 ## Pattern liên quan
 
