@@ -35,7 +35,8 @@ function fileNames(items) {
     let name
     do name = `${mark === '✓' ? 'do' : 'dont'}-${all.slice(0, count++).join('-')}`
     while (used.has(name) && count <= all.length + 1)
-    if (used.has(name)) throw new Error(`Duplicate best practice: ${text}`)
+    // The same sentence can appear in two sections: number the later ones.
+    for (let n = 2, base = name; used.has(name); n++) name = `${base}-${n}`
     used.add(name)
     return `${name}.png`
   })
@@ -100,14 +101,14 @@ const FIND_PROBLEMS = `(async () => {
   if (document.querySelector('.caption').getBoundingClientRect().bottom > ${HEIGHT}) out.push('caption too long')
   const root = document.querySelector('.stage')
   // A bleed runs past its parent on purpose: pull it back in while measuring the parent.
-  const bleeds = [...root.querySelectorAll('[data-bleed]')].map((el) => [el, el.style.marginRight])
-  for (const [el] of bleeds) el.style.marginRight = '0'
+  const bleeds = [...root.querySelectorAll('[data-bleed]')].map((el) => [el, el.style.cssText])
+  for (const [el] of bleeds) getComputedStyle(el).position === 'absolute' ? (el.style.display = 'none') : (el.style.marginRight = '0')
   for (const el of root.querySelectorAll('.in, .btn, .input, .tag, .badge, .card, .dialog, .row, .setting')) {
     if (el.closest('[data-bleed]')) continue
     if (el.scrollWidth > el.clientWidth + 2 || el.scrollHeight > el.clientHeight + 2)
       out.push('overflow in .' + el.className + ': "' + el.textContent.slice(0, 40) + '" ' + (el.scrollWidth - el.clientWidth) + 'x' + (el.scrollHeight - el.clientHeight))
   }
-  for (const [el, margin] of bleeds) el.style.marginRight = margin
+  for (const [el, css] of bleeds) el.style.cssText = css
   return out
 })()`
 
@@ -123,9 +124,13 @@ async function render(slug, chrome, write) {
   mkdirSync(outDir, { recursive: true })
   const names = fileNames(items)
   const { frameTree } = await chrome.send('Page.getFrameTree')
+  const seen = {}
   for (const [i, item] of items.entries()) {
-    if (!specs[item.text]) { problems.push(`no spec for: ${item.text}`); continue }
-    const html = page(item.mark === '✓' ? 'do' : 'dont', item.text, specs[item.text])
+    // An array holds one picture per occurrence of a repeated sentence.
+    const nth = seen[item.text] = (seen[item.text] ?? -1) + 1
+    const body = [specs[item.text]].flat()[nth]
+    if (!body) { problems.push(`no spec for: ${item.text}`); continue }
+    const html = page(item.mark === '✓' ? 'do' : 'dont', item.text, body)
     await chrome.send('Page.setDocumentContent', { frameId: frameTree.frame.id, html })
     const { result } = await chrome.send('Runtime.evaluate', { expression: FIND_PROBLEMS, awaitPromise: true, returnByValue: true })
     for (const problem of result.value ?? ['page check failed']) problems.push(`${names[i]}: ${problem}`)
@@ -138,7 +143,7 @@ async function render(slug, chrome, write) {
   if (write) {
     const out = markdown.split('\n')
     items.forEach((item, i) => {
-      const alt = `${item.mark === '✓' ? 'Nên' : 'Không nên'}: ${item.text.replace(/[`[\]]/g, '')}` // brackets would end the alt text early
+      const alt = `${item.mark === '✓' ? 'Nên' : 'Không nên'}: ${item.text.replace(/[`[\]]|\*\*/g, '')}` // brackets would end the alt text early
       out[item.index] = `- ${item.mark} ${item.text} ![${alt}](images/${folder}/${names[i]})`
     })
     writeFileSync(mdPath, out.join('\n'))
