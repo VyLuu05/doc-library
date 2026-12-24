@@ -2,7 +2,7 @@
 title: Contact button
 category: Actions
 description: Contact button là nút nổi (FAB) ở góc dưới phải, mở menu các lựa chọn liên hệ theo ngữ cảnh.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-24
 tags: [OXU, UI Components, Actions]
 status: published
 order: 101
@@ -35,22 +35,22 @@ Component này chỉ có một biến thể mặc định.
 
 ### Số lượng
 
-- ✓ Chỉ dùng một FAB mỗi trang.
-- ✗ Đặt nhiều hơn một floating action button trên cùng một màn hình.
-- ✗ Dùng contact button khi footer đã có phần liên hệ.
+- ✓ Chỉ dùng một FAB mỗi trang. ![Nên: Chỉ dùng một FAB mỗi trang.](images/contact-button/do-chi-dung-mot-fab-moi-trang.png)
+- ✗ Đặt nhiều hơn một floating action button trên cùng một màn hình. ![Không nên: Đặt nhiều hơn một floating action button trên cùng một màn hình.](images/contact-button/dont-dat-nhieu-hon-mot-floating-action.png)
+- ✗ Dùng contact button khi footer đã có phần liên hệ. ![Không nên: Dùng contact button khi footer đã có phần liên hệ.](images/contact-button/dont-dung-contact-button-khi-footer-da.png)
 
 ### Kích thước
 
-- ✓ Dùng độ rộng định sẵn cho menu liên hệ.
-- ✓ Trên mobile, mở menu toàn chiều rộng và toàn chiều cao, phủ lên CTA.
-- ✓ Đặt chiều cao menu theo số lựa chọn liên hệ.
-- ✗ Đổi độ rộng của button hoặc menu; chúng đã được tối ưu cho từng viewport. Chỉ chiều cao button co giãn theo nội dung.
+- ✓ Dùng độ rộng định sẵn cho menu liên hệ. ![Nên: Dùng độ rộng định sẵn cho menu liên hệ.](images/contact-button/do-dung-do-rong-dinh-san-cho.png)
+- ✓ Trên mobile, mở menu toàn chiều rộng và toàn chiều cao, phủ lên CTA. ![Nên: Trên mobile, mở menu toàn chiều rộng và toàn chiều cao, phủ lên CTA.](images/contact-button/do-tren-mobile-mo-menu-toan-chieu.png)
+- ✓ Đặt chiều cao menu theo số lựa chọn liên hệ. ![Nên: Đặt chiều cao menu theo số lựa chọn liên hệ.](images/contact-button/do-dat-chieu-cao-menu-theo-so.png)
+- ✗ Đổi độ rộng của button hoặc menu; chúng đã được tối ưu cho từng viewport. Chỉ chiều cao button co giãn theo nội dung. ![Không nên: Đổi độ rộng của button hoặc menu; chúng đã được tối ưu cho từng viewport. Chỉ chiều cao button co giãn theo nội dung.](images/contact-button/dont-doi-do-rong-cua-button-hoac.png)
 
 ### Accessibility
 
-- ✓ FAB cần tên truy cập được, như “Contact us”.
-- ✓ Chuyển focus vào menu khi menu mở và trả focus về button khi đóng; đóng bằng Esc.
-- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.
+- ✓ FAB cần tên truy cập được, như “Contact us”. ![Nên: FAB cần tên truy cập được, như “Contact us”.](images/contact-button/do-fab-can-ten-truy-cap-duoc.png)
+- ✓ Chuyển focus vào menu khi menu mở và trả focus về button khi đóng; đóng bằng Esc. ![Nên: Chuyển focus vào menu khi menu mở và trả focus về button khi đóng; đóng bằng Esc.](images/contact-button/do-chuyen-focus-vao-menu-khi-menu.png)
+- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được. ![Nên: Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.](images/contact-button/do-dung-duoc-hoan-toan-bang-ban.png)
 
 ## Pattern liên quan
 
