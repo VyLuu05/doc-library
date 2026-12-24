@@ -1,15 +1,15 @@
 // npm run images -- --status            list pages that still need illustrations
 // npm run images -- <slug> [...slug]    render the PNGs of pages/<slug>.mjs
-// npm run images -- <slug> --write      …and add them to content/ux/<slug>.md
+// npm run images -- <slug> --write      …and add them to the article
 // Needs Google Chrome (or CHROME_PATH) and a network connection for the Inter font.
 import { spawn } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { page } from './kit.mjs'
 
 const root = join(import.meta.dirname, '../..')
-const contentDir = join(root, 'content/ux')
+const groups = ['ux', 'ui'].map((group) => join(root, 'content', group))
 const WIDTH = 719
 const HEIGHT = 874
 const ITEM = /^- ([✓✗]) (.+?)(?:\s*!\[[^\]]*\]\(([^)\s]+)\))?\s*$/
@@ -43,11 +43,12 @@ function fileNames(items) {
 }
 
 function status() {
-  for (const file of readdirSync(contentDir).filter((f) => f.endsWith('.md')).sort()) {
-    const items = bestPractices(readFileSync(join(contentDir, file), 'utf8'))
+  const files = groups.flatMap((dir) => readdirSync(dir).filter((f) => f.endsWith('.md')).sort().map((f) => join(dir, f)))
+  for (const path of files) {
+    const items = bestPractices(readFileSync(path, 'utf8'))
     if (!items.length) continue
     const done = items.filter((i) => i.image).length
-    console.log(`${done === items.length ? '✓' : '·'} ${String(done).padStart(2)}/${String(items.length).padEnd(2)} ${file.replace('.md', '')}`)
+    console.log(`${done === items.length ? '✓' : '·'} ${String(done).padStart(2)}/${String(items.length).padEnd(2)} ${basename(path, '.md')}`)
   }
 }
 
@@ -113,6 +114,8 @@ const FIND_PROBLEMS = `(async () => {
 })()`
 
 async function render(slug, chrome, write) {
+  const contentDir = groups.find((dir) => existsSync(join(dir, `${slug}.md`)))
+  if (!contentDir) throw new Error(`No article named ${slug}`)
   const mdPath = join(contentDir, `${slug}.md`)
   const markdown = readFileSync(mdPath, 'utf8')
   const items = bestPractices(markdown)
