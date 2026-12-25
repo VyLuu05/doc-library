@@ -2,7 +2,7 @@
 title: Avatar
 category: Data display
 description: Avatar đại diện cho một người, công ty hoặc thực thể trong OXU Ecosystem: kích thước, hình dạng, trạng thái và avatar dùng làm bộ lọc.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Data display]
 status: published
 order: 160
@@ -46,9 +46,9 @@ Chọn hình dạng avatar theo thứ nó đại diện:
 
 ### Accessibility
 
-- ✓ Đặt alt text cho avatar ảnh bằng tên của người hoặc công ty. Nếu tên đã hiện cạnh avatar, đánh dấu avatar là trang trí.
-- ✓ Avatar tương tác cần tên truy cập được và focus ring nhìn thấy được.
-- ✗ Chỉ dựa vào màu nền để nhận diện người.
+- ✓ Đặt alt text cho avatar ảnh bằng tên của người hoặc công ty. Nếu tên đã hiện cạnh avatar, đánh dấu avatar là trang trí. ![Nên: Đặt alt text cho avatar ảnh bằng tên của người hoặc công ty. Nếu tên đã hiện cạnh avatar, đánh dấu avatar là trang trí.](images/avatar/do-dat-alt-text-cho-avatar-anh.png)
+- ✓ Avatar tương tác cần tên truy cập được và focus ring nhìn thấy được. ![Nên: Avatar tương tác cần tên truy cập được và focus ring nhìn thấy được.](images/avatar/do-avatar-tuong-tac-can-ten-truy.png)
+- ✗ Chỉ dựa vào màu nền để nhận diện người. ![Không nên: Chỉ dựa vào màu nền để nhận diện người.](images/avatar/dont-chi-dua-vao-mau-nen-de.png)
 
 ## Pattern liên quan
 
