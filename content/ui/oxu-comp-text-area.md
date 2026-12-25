@@ -2,7 +2,7 @@
 title: Text Area
 category: Form controls
 description: Text Area cho chữ nhiều dòng, kèm quy tắc đếm ký tự, bộ đếm, giới hạn mềm và màu bộ đếm theo ngưỡng.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Form controls]
 status: published
 order: 116
@@ -60,14 +60,14 @@ Mọi màu của bộ đếm phải đạt tương phản 4.5:1.
 
 ### Khi nào dùng
 
-- ✓ Dùng text area cho nội dung nhiều dòng, như bình luận hoặc mô tả.
-- ✗ Dùng text area cho nội dung một dòng; hãy dùng text input.
-- ✗ Dùng text area cho số, ngày, mật khẩu hoặc email; hãy dùng text input.
+- ✓ Dùng text area cho nội dung nhiều dòng, như bình luận hoặc mô tả. ![Nên: Dùng text area cho nội dung nhiều dòng, như bình luận hoặc mô tả.](images/text-area/do-dung-text-area-cho-noi-dung.png)
+- ✗ Dùng text area cho nội dung một dòng; hãy dùng text input. ![Không nên: Dùng text area cho nội dung một dòng; hãy dùng text input.](images/text-area/dont-dung-text-area-cho-noi-dung.png)
+- ✗ Dùng text area cho số, ngày, mật khẩu hoặc email; hãy dùng text input. ![Không nên: Dùng text area cho số, ngày, mật khẩu hoặc email; hãy dùng text input.](images/text-area/dont-dung-text-area-cho-so-ngay.png)
 
 ### Accessibility
 
-- ✓ Liên kết nhãn, helper text và thông báo lỗi với trường.
-- ✓ Nếu có giới hạn ký tự, liên kết bộ đếm với trường và chỉ thông báo số còn lại khi gần giới hạn và khi vượt (`aria-live="polite"`), không thông báo sau mỗi lần gõ phím.
+- ✓ Liên kết nhãn, helper text và thông báo lỗi với trường. ![Nên: Liên kết nhãn, helper text và thông báo lỗi với trường.](images/text-area/do-lien-ket-nhan-helper-text-va.png)
+- ✓ Nếu có giới hạn ký tự, liên kết bộ đếm với trường và chỉ thông báo số còn lại khi gần giới hạn và khi vượt (`aria-live="polite"`), không thông báo sau mỗi lần gõ phím. ![Nên: Nếu có giới hạn ký tự, liên kết bộ đếm với trường và chỉ thông báo số còn lại khi gần giới hạn và khi vượt (aria-live="polite"), không thông báo sau mỗi lần gõ phím.](images/text-area/do-neu-co-gioi-han-ky-tu.png)
 
 ## Pattern liên quan
 
