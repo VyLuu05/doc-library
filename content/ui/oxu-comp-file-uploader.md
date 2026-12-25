@@ -2,7 +2,7 @@
 title: File Uploader
 category: Form controls
 description: File Uploader cho phép tải file lên, bằng vùng kéo thả trên desktop hoặc button trên mobile.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Form controls]
 status: published
 order: 120
@@ -35,22 +35,22 @@ File uploader cho phép người dùng tải file của mình lên, thường g�
 
 ### Hành vi
 
-- ✓ Cho phép một hoặc nhiều file, tuỳ theo việc cần làm.
-- ✓ Dùng kéo thả trên desktop và button trên mobile.
+- ✓ Cho phép một hoặc nhiều file, tuỳ theo việc cần làm. ![Nên: Cho phép một hoặc nhiều file, tuỳ theo việc cần làm.](images/file-uploader/do-cho-phep-mot-hoac-nhieu-file.png)
+- ✓ Dùng kéo thả trên desktop và button trên mobile. ![Nên: Dùng kéo thả trên desktop và button trên mobile.](images/file-uploader/do-dung-keo-tha-tren-desktop-va.png)
 
 ### Nội dung
 
-- ✓ Nói rõ giới hạn dung lượng và loại file.
+- ✓ Nói rõ giới hạn dung lượng và loại file. ![Nên: Nói rõ giới hạn dung lượng và loại file.](images/file-uploader/do-noi-ro-gioi-han-dung-luong.png)
 
 ### Bố cục
 
-- ✗ Dùng độ rộng khác nhau cho vùng thả và các mục file đã tải lên.
+- ✗ Dùng độ rộng khác nhau cho vùng thả và các mục file đã tải lên. ![Không nên: Dùng độ rộng khác nhau cho vùng thả và các mục file đã tải lên.](images/file-uploader/dont-dung-do-rong-khac-nhau-cho.png)
 
 ### Accessibility
 
-- ✓ Vùng thả cũng phải dùng được bằng bàn phím thông qua nút Choose file.
-- ✓ Thông báo tiến độ tải lên và lỗi cho trình đọc màn hình.
-- ✓ Mỗi hành động xoá cần tên truy cập được có kèm tên file.
+- ✓ Vùng thả cũng phải dùng được bằng bàn phím thông qua nút Choose file. ![Nên: Vùng thả cũng phải dùng được bằng bàn phím thông qua nút Choose file.](images/file-uploader/do-vung-tha-cung-phai-dung-duoc.png)
+- ✓ Thông báo tiến độ tải lên và lỗi cho trình đọc màn hình. ![Nên: Thông báo tiến độ tải lên và lỗi cho trình đọc màn hình.](images/file-uploader/do-thong-bao-tien-do-tai-len.png)
+- ✓ Mỗi hành động xoá cần tên truy cập được có kèm tên file. ![Nên: Mỗi hành động xoá cần tên truy cập được có kèm tên file.](images/file-uploader/do-moi-hanh-dong-xoa-can-ten.png)
 
 ## Pattern liên quan
 
