@@ -547,7 +547,9 @@ function groupDoDont(blocks: Block[]): RenderBlock[] {
       continue
     }
     const [h1, l1, h2, l2] = blocks.slice(i, i + 4)
-    if (h1?.type === 'heading' && isMarkList(l1, 'do') && h2?.type === 'heading' && isMarkList(l2, 'dont')) {
+    // Illustrated lists under their own headings stay as heading + gallery.
+    const illustrated = [l1, l2].some((block) => block?.type === 'list' && block.items.every(itemImage))
+    if (!illustrated && h1?.type === 'heading' && isMarkList(l1, 'do') && h2?.type === 'heading' && isMarkList(l2, 'dont')) {
       out.push({
         type: 'dodont',
         doTitle: h1.text,
