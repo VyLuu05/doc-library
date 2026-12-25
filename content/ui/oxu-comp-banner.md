@@ -2,7 +2,7 @@
 title: Banner
 category: Feedback
 description: Banner truyền tải thông điệp ngắn, nổi bật mà không làm gián đoạn công việc: section banner, full-width banner và bốn loại thông điệp.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Feedback]
 status: published
 order: 140
@@ -39,23 +39,23 @@ Cấu trúc banner:
 
 ### Vị trí
 
-- ✓ Đặt banner ở đầu vùng liên quan và gắn mỗi banner với một trang hoặc thành phần cụ thể.
-- ✓ Để banner đẩy nội dung xuống thay vì che lên nội dung.
-- ✓ Chỉ hiện một banner mỗi lúc.
+- ✓ Đặt banner ở đầu vùng liên quan và gắn mỗi banner với một trang hoặc thành phần cụ thể. ![Nên: Đặt banner ở đầu vùng liên quan và gắn mỗi banner với một trang hoặc thành phần cụ thể.](images/banner/do-dat-banner-o-dau-vung-lien.png)
+- ✓ Để banner đẩy nội dung xuống thay vì che lên nội dung. ![Nên: Để banner đẩy nội dung xuống thay vì che lên nội dung.](images/banner/do-de-banner-day-noi-dung-xuong.png)
+- ✓ Chỉ hiện một banner mỗi lúc. ![Nên: Chỉ hiện một banner mỗi lúc.](images/banner/do-chi-hien-mot-banner-moi-luc.png)
 
 ### Nội dung
 
-- ✓ Viết một thông điệp rõ ràng, ngắn gọn; bỏ phần lặp và chi tiết thừa.
-- ✓ Giúp người dùng hiểu nhanh tác động và bước tiếp theo.
-- ✓ Dùng icon outline và màu tương ứng để thể hiện loại thông điệp.
-- ✓ Giữ nhãn link tối đa ba từ và mô tả hành động.
-- ✓ Chỉ dùng banner cho thông điệp về nội dung của giao diện.
+- ✓ Viết một thông điệp rõ ràng, ngắn gọn; bỏ phần lặp và chi tiết thừa. ![Nên: Viết một thông điệp rõ ràng, ngắn gọn; bỏ phần lặp và chi tiết thừa.](images/banner/do-viet-mot-thong-diep-ro-rang.png)
+- ✓ Giúp người dùng hiểu nhanh tác động và bước tiếp theo. ![Nên: Giúp người dùng hiểu nhanh tác động và bước tiếp theo.](images/banner/do-giup-nguoi-dung-hieu-nhanh-tac.png)
+- ✓ Dùng icon outline và màu tương ứng để thể hiện loại thông điệp. ![Nên: Dùng icon outline và màu tương ứng để thể hiện loại thông điệp.](images/banner/do-dung-icon-outline-va-mau-tuong.png)
+- ✓ Giữ nhãn link tối đa ba từ và mô tả hành động. ![Nên: Giữ nhãn link tối đa ba từ và mô tả hành động.](images/banner/do-giu-nhan-link-toi-da-ba.png)
+- ✓ Chỉ dùng banner cho thông điệp về nội dung của giao diện. ![Nên: Chỉ dùng banner cho thông điệp về nội dung của giao diện.](images/banner/do-chi-dung-banner-cho-thong-diep.png)
 
 ### Accessibility
 
-- ✓ Dùng `role="status"` cho banner thông tin và chỉ dùng `role="alert"` cho banner quan trọng.
-- ✓ Nút đóng cần tên truy cập được, như “Close banner”.
-- ✗ Chỉ dựa vào màu để thể hiện loại thông điệp.
+- ✓ Dùng `role="status"` cho banner thông tin và chỉ dùng `role="alert"` cho banner quan trọng. ![Nên: Dùng role="status" cho banner thông tin và chỉ dùng role="alert" cho banner quan trọng.](images/banner/do-dung-role-status-cho-banner-thong.png)
+- ✓ Nút đóng cần tên truy cập được, như “Close banner”. ![Nên: Nút đóng cần tên truy cập được, như “Close banner”.](images/banner/do-nut-dong-can-ten-truy-cap.png)
+- ✗ Chỉ dựa vào màu để thể hiện loại thông điệp. ![Không nên: Chỉ dựa vào màu để thể hiện loại thông điệp.](images/banner/dont-chi-dua-vao-mau-de-the.png)
 
 ## Pattern liên quan
 
