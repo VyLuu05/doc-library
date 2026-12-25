@@ -2,7 +2,7 @@
 title: Empty state
 category: Feedback
 description: Empty state xuất hiện khi trang, danh sách hoặc bảng không có nội dung, giải thích lý do và giúp người dùng làm bước tiếp theo.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Feedback]
 status: published
 order: 146
@@ -40,16 +40,16 @@ Giữ bố cục trang (header, bộ lọc) vẫn hiện để người dùng kh
 
 ### Nội dung
 
-- ✓ Đưa ra một bước tiếp theo rõ ràng.
-- ✓ Chọn minh hoạ khớp với trường hợp (trống, không có kết quả, lỗi).
-- ✗ Để vùng trống hoặc chỉ hiện “No data”.
-- ✗ Đổ lỗi cho người dùng.
+- ✓ Đưa ra một bước tiếp theo rõ ràng. ![Nên: Đưa ra một bước tiếp theo rõ ràng.](images/empty-state/do-dua-ra-mot-buoc-tiep-theo.png)
+- ✓ Chọn minh hoạ khớp với trường hợp (trống, không có kết quả, lỗi). ![Nên: Chọn minh hoạ khớp với trường hợp (trống, không có kết quả, lỗi).](images/empty-state/do-chon-minh-hoa-khop-voi-truong.png)
+- ✗ Để vùng trống hoặc chỉ hiện “No data”. ![Không nên: Để vùng trống hoặc chỉ hiện “No data”.](images/empty-state/dont-de-vung-trong-hoac-chi-hien.png)
+- ✗ Đổ lỗi cho người dùng. ![Không nên: Đổ lỗi cho người dùng.](images/empty-state/dont-do-loi-cho-nguoi-dung.png)
 
 ### Accessibility
 
-- ✓ Đánh dấu minh hoạ là trang trí (alt rỗng).
-- ✓ Dùng heading thật cho tiêu đề để người dùng trình đọc màn hình tìm được.
-- ✓ Sau khi tìm kiếm không có kết quả, thông báo số kết quả.
+- ✓ Đánh dấu minh hoạ là trang trí (alt rỗng). ![Nên: Đánh dấu minh hoạ là trang trí (alt rỗng).](images/empty-state/do-danh-dau-minh-hoa-la-trang.png)
+- ✓ Dùng heading thật cho tiêu đề để người dùng trình đọc màn hình tìm được. ![Nên: Dùng heading thật cho tiêu đề để người dùng trình đọc màn hình tìm được.](images/empty-state/do-dung-heading-that-cho-tieu-de.png)
+- ✓ Sau khi tìm kiếm không có kết quả, thông báo số kết quả. ![Nên: Sau khi tìm kiếm không có kết quả, thông báo số kết quả.](images/empty-state/do-sau-khi-tim-kiem-khong-co.png)
 
 ## Pattern liên quan
 
