@@ -2,7 +2,7 @@
 title: Form
 category: Form controls
 description: Form là nhóm control nhập liệu để nhập và sửa dữ liệu: năm thành phần cốt lõi, trạng thái và cách xử lý lỗi.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Form controls]
 status: published
 order: 121
@@ -44,15 +44,15 @@ Form B2B hiệu quả dựa trên năm thành phần cốt lõi:
 
 ### Nút gửi
 
-- ✓ Giữ CTA bật khi có lỗi. Ví dụ: chọn “Send” sẽ chuyển focus tới trường lỗi đầu tiên, là trường email.
-- ✗ Vô hiệu hoá CTA.
+- ✓ Giữ CTA bật khi có lỗi. Ví dụ: chọn “Send” sẽ chuyển focus tới trường lỗi đầu tiên, là trường email. ![Nên: Giữ CTA bật khi có lỗi. Ví dụ: chọn “Send” sẽ chuyển focus tới trường lỗi đầu tiên, là trường email.](images/form/do-giu-cta-bat-khi-co-loi.png)
+- ✗ Vô hiệu hoá CTA. ![Không nên: Vô hiệu hoá CTA.](images/form/dont-vo-hieu-hoa-cta.png)
 
 ### Accessibility
 
-- ✓ Mỗi trường cần nhãn nhìn thấy được; không dùng placeholder làm nhãn.
-- ✓ Đánh dấu trường bắt buộc bằng chữ, không chỉ bằng màu hay dấu sao.
-- ✓ Khi submit, chuyển focus tới lỗi đầu tiên và liên kết mỗi thông báo lỗi với trường của nó.
-- ✓ Giữ thứ tự Tab hợp lý.
+- ✓ Mỗi trường cần nhãn nhìn thấy được; không dùng placeholder làm nhãn. ![Nên: Mỗi trường cần nhãn nhìn thấy được; không dùng placeholder làm nhãn.](images/form/do-moi-truong-can-nhan-nhin-thay.png)
+- ✓ Đánh dấu trường bắt buộc bằng chữ, không chỉ bằng màu hay dấu sao. ![Nên: Đánh dấu trường bắt buộc bằng chữ, không chỉ bằng màu hay dấu sao.](images/form/do-danh-dau-truong-bat-buoc-bang.png)
+- ✓ Khi submit, chuyển focus tới lỗi đầu tiên và liên kết mỗi thông báo lỗi với trường của nó. ![Nên: Khi submit, chuyển focus tới lỗi đầu tiên và liên kết mỗi thông báo lỗi với trường của nó.](images/form/do-khi-submit-chuyen-focus-toi-loi.png)
+- ✓ Giữ thứ tự Tab hợp lý. ![Nên: Giữ thứ tự Tab hợp lý.](images/form/do-giu-thu-tu-tab-hop-ly.png)
 
 ## Pattern liên quan
 
