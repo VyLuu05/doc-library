@@ -2,7 +2,7 @@
 title: "Tuần 5b: UX Review thực hành – Search messages & AI"
 category: Tuần 5
 description: Áp dụng feature brief và checklist review vào tính năng Search messages của OXU Chat, rồi dùng AI làm prototype mà không rơi vào bẫy "nhìn xong rồi thì chắc là đúng".
-updatedAt: 2026-12-21
+updatedAt: 2026-12-25
 tags: [Product Owner, UX review, Feature brief, AI prototype]
 status: published
 order: 17
@@ -51,6 +51,8 @@ Sau đó là cách dùng AI để làm prototype, và tài liệu tự học.
 **Bước 2. Design đang được review**
 
 PO và designer xem panel search đã làm trên bản web trong 30 phút, thử với từ khóa "mã hóa" và so với brief ở trên. Những điểm làm tốt:
+
+![Wireframe panel tìm kiếm tin nhắn: ô search ở đầu, bên dưới là các nhóm kết quả có tên hội thoại, người gửi, đoạn trích và ngày. Sáu điểm đánh số từ 1 đến 6 chỉ vào các chỗ bị góp ý: nhãn @me, nhóm Contacts, dòng thông báo E2EE, kết quả cùng hội thoại, tiêu đề viết hoa, ngày màu xám nhạt.](images/tuan-5b/tuan-5b-po-va-designer-xem-panel-search.png)
 
 - Ô search nằm ngay đầu danh sách, chỗ user vào đầu tiên.
 - Từ khớp được in đậm nên dễ đọc mà không chỉ dựa vào màu.
