@@ -2,7 +2,7 @@
 title: "Tuần 5a: Wireframes & Prototypes – Brief, fidelity và review"
 category: Tuần 5
 description: PO không cần giỏi design. Fidelity ladder, 5 state của mỗi màn hình, phân vai PO và designer, template feature brief và checklist review.
-updatedAt: 2026-12-21
+updatedAt: 2026-12-25
 tags: [Product Owner, Wireframe, Prototype, UX review, Feature brief]
 status: published
 order: 16
@@ -80,6 +80,8 @@ Review diễn ra ở mọi mức, nhẹ nhàng lúc sketch và kỹ hơn ở moc
 Với tính năng dùng AI, cần thêm 3 state: **AI trả lời sai, độ tin cậy thấp và không có kết quả**. Ba state này cũng cần được thiết kế kỹ như trường hợp bình thường.
 
 > Mỗi state vẽ ra lúc này sẽ thành một acceptance criterion. Nếu bỏ qua, nó sẽ quay lại dưới dạng bug khi test.
+
+![Năm wireframe xám đặt cạnh nhau của cùng một màn hình tìm kiếm, ghi nhãn Empty, Loading, Error, Partial và Ideal. Mỗi khung có một dòng chú thích nêu câu hỏi state đó phải trả lời.](images/tuan-5a/tuan-5a-moi-state-ve-ra-luc-nay.png)
 
 Với dev, đây chính là bảng test case nhưng được làm trước khi viết code.
 
