@@ -2,7 +2,7 @@
 title: Navigation Bar
 category: Navigation components
 description: Navigation Bar nằm ở header, giúp người dùng định hướng và di chuyển giữa các khu vực chính của sản phẩm.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Navigation]
 status: published
 order: 132
@@ -36,23 +36,23 @@ Design system định nghĩa cấu trúc, hành vi và các vùng nội dung chu
 
 ### Nội dung
 
-- ✓ Bắt đầu từ template của design system, rồi điều chỉnh link và nội dung cho từng portal hoặc sản phẩm.
-- ✓ Đánh dấu mục mở submenu bằng chevron.
-- ✗ Dùng nhãn điều hướng dài quá hai dòng.
-- ✗ Bỏ nhãn khỏi các mục điều hướng.
+- ✓ Bắt đầu từ template của design system, rồi điều chỉnh link và nội dung cho từng portal hoặc sản phẩm. ![Nên: Bắt đầu từ template của design system, rồi điều chỉnh link và nội dung cho từng portal hoặc sản phẩm.](images/navigation-bar/do-bat-dau-tu-template-cua-design.png)
+- ✓ Đánh dấu mục mở submenu bằng chevron. ![Nên: Đánh dấu mục mở submenu bằng chevron.](images/navigation-bar/do-danh-dau-muc-mo-submenu-bang.png)
+- ✗ Dùng nhãn điều hướng dài quá hai dòng. ![Không nên: Dùng nhãn điều hướng dài quá hai dòng.](images/navigation-bar/dont-dung-nhan-dieu-huong-dai-qua.png)
+- ✗ Bỏ nhãn khỏi các mục điều hướng. ![Không nên: Bỏ nhãn khỏi các mục điều hướng.](images/navigation-bar/dont-bo-nhan-khoi-cac-muc-dieu.png)
 
 ### Số mục
 
-- ✗ Dùng quá năm mục trong navigation bar.
-- ✗ Dùng navigation bar cho ít hơn ba trang đích; hãy dùng Tabs.
-- ✗ Thay đổi tập mục của kênh giữa các trang.
+- ✗ Dùng quá năm mục trong navigation bar. ![Không nên: Dùng quá năm mục trong navigation bar.](images/navigation-bar/dont-dung-qua-nam-muc-trong-navigation.png)
+- ✗ Dùng navigation bar cho ít hơn ba trang đích; hãy dùng Tabs. ![Không nên: Dùng navigation bar cho ít hơn ba trang đích; hãy dùng Tabs.](images/navigation-bar/dont-dung-navigation-bar-cho-it-hon.png)
+- ✗ Thay đổi tập mục của kênh giữa các trang. ![Không nên: Thay đổi tập mục của kênh giữa các trang.](images/navigation-bar/dont-thay-doi-tap-muc-cua-kenh.png)
 
 ### Accessibility
 
-- ✓ Bọc trong phần tử `nav` có nhãn.
-- ✓ Đánh dấu mục hiện tại bằng `aria-current="page"`.
-- ✓ Submenu phải mở và đóng được bằng bàn phím và thông báo trạng thái mở rộng.
-- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.
+- ✓ Bọc trong phần tử `nav` có nhãn. ![Nên: Bọc trong phần tử nav có nhãn.](images/navigation-bar/do-boc-trong-phan-tu-nav-co.png)
+- ✓ Đánh dấu mục hiện tại bằng `aria-current="page"`. ![Nên: Đánh dấu mục hiện tại bằng aria-current="page".](images/navigation-bar/do-danh-dau-muc-hien-tai-bang.png)
+- ✓ Submenu phải mở và đóng được bằng bàn phím và thông báo trạng thái mở rộng. ![Nên: Submenu phải mở và đóng được bằng bàn phím và thông báo trạng thái mở rộng.](images/navigation-bar/do-submenu-phai-mo-va-dong-duoc.png)
+- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được. ![Nên: Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.](images/navigation-bar/do-dung-duoc-hoan-toan-bang-ban.png)
 
 ## Pattern liên quan
 
