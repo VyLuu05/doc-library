@@ -2,7 +2,7 @@
 title: Side navigation
 category: Navigation components
 description: Side navigation là điều hướng chính của ứng dụng OXU: app rail, sidebar cấp 1 và cấp 2, trạng thái thu gọn.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Navigation]
 status: published
 order: 133
@@ -44,21 +44,21 @@ Dùng side navigation cho các section chính của ứng dụng. Dùng Tabs đ�
 
 ### Nhất quán
 
-- ✓ Giữ cùng thứ tự mục trên mọi ứng dụng OXU (Apps trước, Settings sau cùng).
-- ✓ Chỉ một mục active mỗi lúc.
-- ✓ Ghi nhớ trạng thái thu gọn hoặc mở rộng cho từng người dùng.
+- ✓ Giữ cùng thứ tự mục trên mọi ứng dụng OXU (Apps trước, Settings sau cùng). ![Nên: Giữ cùng thứ tự mục trên mọi ứng dụng OXU (Apps trước, Settings sau cùng).](images/side-navigation/do-giu-cung-thu-tu-muc-tren.png)
+- ✓ Chỉ một mục active mỗi lúc. ![Nên: Chỉ một mục active mỗi lúc.](images/side-navigation/do-chi-mot-muc-active-moi-luc.png)
+- ✓ Ghi nhớ trạng thái thu gọn hoặc mở rộng cho từng người dùng. ![Nên: Ghi nhớ trạng thái thu gọn hoặc mở rộng cho từng người dùng.](images/side-navigation/do-ghi-nho-trang-thai-thu-gon.png)
 
 ### Cấu trúc
 
-- ✗ Lồng nhiều cấp hơn template cho phép.
-- ✗ Dùng icon không nhãn, trừ trong app rail khi thu gọn.
+- ✗ Lồng nhiều cấp hơn template cho phép. ![Không nên: Lồng nhiều cấp hơn template cho phép.](images/side-navigation/dont-long-nhieu-cap-hon-template-cho.png)
+- ✗ Dùng icon không nhãn, trừ trong app rail khi thu gọn. ![Không nên: Dùng icon không nhãn, trừ trong app rail khi thu gọn.](images/side-navigation/dont-dung-icon-khong-nhan-tru-trong.png)
 
 ### Accessibility
 
-- ✓ Bọc điều hướng trong navigation landmark có tên truy cập được (ví dụ “Main”).
-- ✓ Đánh dấu trang hiện tại bằng trạng thái “current page” truy cập được.
-- ✓ Nhóm mở rộng được cho biết trạng thái mở rộng và mở được bằng Enter hoặc Space.
-- ✓ Thêm link Skip to content trước phần điều hướng.
+- ✓ Bọc điều hướng trong navigation landmark có tên truy cập được (ví dụ “Main”). ![Nên: Bọc điều hướng trong navigation landmark có tên truy cập được (ví dụ “Main”).](images/side-navigation/do-boc-dieu-huong-trong-navigation-landmark.png)
+- ✓ Đánh dấu trang hiện tại bằng trạng thái “current page” truy cập được. ![Nên: Đánh dấu trang hiện tại bằng trạng thái “current page” truy cập được.](images/side-navigation/do-danh-dau-trang-hien-tai-bang.png)
+- ✓ Nhóm mở rộng được cho biết trạng thái mở rộng và mở được bằng Enter hoặc Space. ![Nên: Nhóm mở rộng được cho biết trạng thái mở rộng và mở được bằng Enter hoặc Space.](images/side-navigation/do-nhom-mo-rong-duoc-cho-biet.png)
+- ✓ Thêm link Skip to content trước phần điều hướng. ![Nên: Thêm link Skip to content trước phần điều hướng.](images/side-navigation/do-them-link-skip-to-content-truoc.png)
 
 ## Pattern liên quan
 
