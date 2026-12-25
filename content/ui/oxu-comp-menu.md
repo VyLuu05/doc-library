@@ -2,7 +2,7 @@
 title: Menu
 category: Navigation components
 description: Menu hiện danh sách hành động trong một lớp tạm thời, mở từ button, icon More actions hoặc click chuột phải.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Navigation]
 status: published
 order: 131
@@ -42,20 +42,20 @@ Menu hiện danh sách hành động trong một lớp tạm thời, mở từ m
 
 ### Hành vi
 
-- ✓ Đóng menu sau khi chọn một mục.
-- ✓ Thêm tooltip cho trigger chỉ có icon.
-- ✗ Lồng quá một cấp.
+- ✓ Đóng menu sau khi chọn một mục. ![Nên: Đóng menu sau khi chọn một mục.](images/menu/do-dong-menu-sau-khi-chon-mot.png)
+- ✓ Thêm tooltip cho trigger chỉ có icon. ![Nên: Thêm tooltip cho trigger chỉ có icon.](images/menu/do-them-tooltip-cho-trigger-chi-co.png)
+- ✗ Lồng quá một cấp. ![Không nên: Lồng quá một cấp.](images/menu/dont-long-qua-mot-cap.png)
 
 ### Thứ tự
 
-- ✓ Đặt hành động phá huỷ ở cuối, sau một divider.
-- ✗ Giấu cách duy nhất để làm một việc quan trọng trong menu.
+- ✓ Đặt hành động phá huỷ ở cuối, sau một divider. ![Nên: Đặt hành động phá huỷ ở cuối, sau một divider.](images/menu/do-dat-hanh-dong-pha-huy-o.png)
+- ✗ Giấu cách duy nhất để làm một việc quan trọng trong menu. ![Không nên: Giấu cách duy nhất để làm một việc quan trọng trong menu.](images/menu/dont-giau-cach-duy-nhat-de-lam.png)
 
 ### Accessibility
 
-- ✓ Dùng role `menu` và `menuitem`; trigger cho biết menu đang mở hay đóng.
-- ✓ Phím mũi tên di chuyển giữa các mục, Enter chạy hành động, Esc đóng menu và trả focus về trigger.
-- ✓ Gõ một chữ cái sẽ chuyển tới mục tiếp theo bắt đầu bằng chữ cái đó.
+- ✓ Dùng role `menu` và `menuitem`; trigger cho biết menu đang mở hay đóng. ![Nên: Dùng role menu và menuitem; trigger cho biết menu đang mở hay đóng.](images/menu/do-dung-role-menu-va-menuitem-trigger.png)
+- ✓ Phím mũi tên di chuyển giữa các mục, Enter chạy hành động, Esc đóng menu và trả focus về trigger. ![Nên: Phím mũi tên di chuyển giữa các mục, Enter chạy hành động, Esc đóng menu và trả focus về trigger.](images/menu/do-phim-mui-ten-di-chuyen-giua.png)
+- ✓ Gõ một chữ cái sẽ chuyển tới mục tiếp theo bắt đầu bằng chữ cái đó. ![Nên: Gõ một chữ cái sẽ chuyển tới mục tiếp theo bắt đầu bằng chữ cái đó.](images/menu/do-go-mot-chu-cai-se-chuyen.png)
 
 ## Pattern liên quan
 
