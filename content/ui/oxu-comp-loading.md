@@ -2,7 +2,7 @@
 title: Loading
 category: Feedback
 description: Loading wheel và loading indicator cho biết ứng dụng đang làm việc ở nền, kèm thời lượng phù hợp cho từng loại.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Feedback]
 status: published
 order: 143
@@ -28,13 +28,13 @@ Component này không tương tác và không có trạng thái tương tác.
 
 ### Thời lượng
 
-- ✓ Dùng loading indicator cho hành động ngắn, tối đa 5 giây.
-- ✓ Với nội dung trang tải trong 1–10 giây, dùng skeleton loader.
+- ✓ Dùng loading indicator cho hành động ngắn, tối đa 5 giây. ![Nên: Dùng loading indicator cho hành động ngắn, tối đa 5 giây.](images/loading/do-dung-loading-indicator-cho-hanh-dong.png)
+- ✓ Với nội dung trang tải trong 1–10 giây, dùng skeleton loader. ![Nên: Với nội dung trang tải trong 1–10 giây, dùng skeleton loader.](images/loading/do-voi-noi-dung-trang-tai-trong.png)
 
 ### Accessibility
 
-- ✓ Đặt nhãn truy cập được cho indicator, như “Loading”, và thông báo khi tải xong.
-- ✓ Tôn trọng tuỳ chọn giảm chuyển động (reduced motion).
+- ✓ Đặt nhãn truy cập được cho indicator, như “Loading”, và thông báo khi tải xong. ![Nên: Đặt nhãn truy cập được cho indicator, như “Loading”, và thông báo khi tải xong.](images/loading/do-dat-nhan-truy-cap-duoc-cho.png)
+- ✓ Tôn trọng tuỳ chọn giảm chuyển động (reduced motion). ![Nên: Tôn trọng tuỳ chọn giảm chuyển động (reduced motion).](images/loading/do-ton-trong-tuy-chon-giam-chuyen.png)
 
 ## Pattern liên quan
 
