@@ -2,7 +2,7 @@
 title: Progress indicator
 category: Feedback
 description: Progress indicator cho biết trạng thái của một tiến trình hoặc tiến độ của người dùng qua một luồng, dạng linear, circular hoặc step.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Feedback]
 status: published
 order: 145
@@ -39,21 +39,21 @@ Progress indicator cho biết trạng thái của một tiến trình hoặc ti�
 
 ### Step indicator
 
-- ✓ Hiện các bước theo thứ tự đánh số, từ trái sang phải hoặc từ trên xuống dưới.
-- ✓ Dùng nhãn rõ ràng 1–2 từ, tối đa 15 ký tự.
-- ✓ Đặt indicator phía trên nội dung, hoặc bên trái với luồng dọc.
-- ✓ Đánh dấu bước tuỳ chọn bằng “Optional” trong helper text.
-- ✗ Dùng step indicator cho form ngắn hoặc luồng ngắn.
-- ✗ Để nhãn ép đường nối; giữ ít nhất 16 px đường phân cách giữa các bước, và nới rộng nhóm nếu cần.
+- ✓ Hiện các bước theo thứ tự đánh số, từ trái sang phải hoặc từ trên xuống dưới. ![Nên: Hiện các bước theo thứ tự đánh số, từ trái sang phải hoặc từ trên xuống dưới.](images/progress-indicator/do-hien-cac-buoc-theo-thu-tu.png)
+- ✓ Dùng nhãn rõ ràng 1–2 từ, tối đa 15 ký tự. ![Nên: Dùng nhãn rõ ràng 1–2 từ, tối đa 15 ký tự.](images/progress-indicator/do-dung-nhan-ro-rang-1-2.png)
+- ✓ Đặt indicator phía trên nội dung, hoặc bên trái với luồng dọc. ![Nên: Đặt indicator phía trên nội dung, hoặc bên trái với luồng dọc.](images/progress-indicator/do-dat-indicator-phia-tren-noi-dung.png)
+- ✓ Đánh dấu bước tuỳ chọn bằng “Optional” trong helper text. ![Nên: Đánh dấu bước tuỳ chọn bằng “Optional” trong helper text.](images/progress-indicator/do-danh-dau-buoc-tuy-chon-bang.png)
+- ✗ Dùng step indicator cho form ngắn hoặc luồng ngắn. ![Không nên: Dùng step indicator cho form ngắn hoặc luồng ngắn.](images/progress-indicator/dont-dung-step-indicator-cho-form-ngan.png)
+- ✗ Để nhãn ép đường nối; giữ ít nhất 16 px đường phân cách giữa các bước, và nới rộng nhóm nếu cần. ![Không nên: Để nhãn ép đường nối; giữ ít nhất 16 px đường phân cách giữa các bước, và nới rộng nhóm nếu cần.](images/progress-indicator/dont-de-nhan-ep-duong-noi-giu.png)
 
 ### Kết hợp
 
-- ✗ Kết hợp hoặc lồng các progress indicator.
+- ✗ Kết hợp hoặc lồng các progress indicator. ![Không nên: Kết hợp hoặc lồng các progress indicator.](images/progress-indicator/dont-ket-hop-hoac-long-cac-progress.png)
 
 ### Accessibility
 
-- ✓ Dùng `role="progressbar"` với giá trị hiện tại khi đo được tiến độ.
-- ✓ Trong step indicator, đánh dấu bước hiện tại và thông báo các bước đã xong.
+- ✓ Dùng `role="progressbar"` với giá trị hiện tại khi đo được tiến độ. ![Nên: Dùng role="progressbar" với giá trị hiện tại khi đo được tiến độ.](images/progress-indicator/do-dung-role-progressbar-voi-gia-tri.png)
+- ✓ Trong step indicator, đánh dấu bước hiện tại và thông báo các bước đã xong. ![Nên: Trong step indicator, đánh dấu bước hiện tại và thông báo các bước đã xong.](images/progress-indicator/do-trong-step-indicator-danh-dau-buoc.png)
 
 ## Pattern liên quan
 
