@@ -2,7 +2,7 @@
 title: "Tuần 2a: Start with Why – Problem statement"
 category: Tuần 2
 description: Nhìn ra vấn đề thật trước khi với tới giải pháp. Đào vấn đề bằng 5 Whys, Mom Test và evidence ladder, rồi viết problem statement đạt 6 checks.
-updatedAt: 2026-12-18
+updatedAt: 2026-12-25
 tags: [Product Owner, Problem statement, Discovery, Evidence]
 status: published
 order: 12
@@ -64,6 +64,8 @@ Team chỉ được đổi hướng dẫn và trải nghiệm, **không được
 ## Double Diamond: mở rộng rồi thu hẹp, hai lần
 
 **Double Diamond** (Design Council UK, 2004) mô tả quá trình đi từ vấn đề đến giải pháp qua 4 giai đoạn:
+
+![Sơ đồ Double Diamond gồm hai hình thoi nối nhau. Hình thứ nhất gồm Discover mở rộng rồi Define thu hẹp. Hình thứ hai gồm Develop mở rộng rồi Deliver thu hẹp. Một mũi tên đánh dấu việc stakeholder thường nhảy thẳng vào hình thứ hai.](images/tuan-2a/tuan-2a-mo-ta-qua-trinh-di-tu.png)
 
 | Giai đoạn | Làm gì | Công cụ |
 | --- | --- | --- |
