@@ -2,7 +2,7 @@
 title: Number input
 category: Form controls
 description: Number input cho phép nhập giá trị số, bằng stepper hoặc gõ trực tiếp, khi có giá trị mặc định hợp lý.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Form controls]
 status: published
 order: 117
@@ -33,21 +33,21 @@ Component này chỉ có một biến thể mặc định.
 
 ### Nên dùng khi
 
-- ✓ Có giá trị mặc định hợp lý mà phần lớn người dùng không cần đổi.
-- ✓ Người dùng cũng có thể gõ giá trị trực tiếp, không chỉ dùng stepper.
-- ✓ Thay đổi dự kiến nhỏ và theo bước nguyên.
+- ✓ Có giá trị mặc định hợp lý mà phần lớn người dùng không cần đổi. ![Nên: Có giá trị mặc định hợp lý mà phần lớn người dùng không cần đổi.](images/number-input/do-co-gia-tri-mac-dinh-hop.png)
+- ✓ Người dùng cũng có thể gõ giá trị trực tiếp, không chỉ dùng stepper. ![Nên: Người dùng cũng có thể gõ giá trị trực tiếp, không chỉ dùng stepper.](images/number-input/do-nguoi-dung-cung-co-the-go.png)
+- ✓ Thay đổi dự kiến nhỏ và theo bước nguyên. ![Nên: Thay đổi dự kiến nhỏ và theo bước nguyên.](images/number-input/do-thay-doi-du-kien-nho-va.png)
 
 ### Không nên dùng khi
 
-- ✗ Giá trị biến động lớn và không có mặc định phù hợp (ví dụ tuổi). Hãy dùng text input.
-- ✗ Giá trị không phải số lượng, như số hộ chiếu, mã bưu chính hoặc số tài khoản ngân hàng. Hãy dùng text input.
-- ✗ Dùng placeholder trong number input.
+- ✗ Giá trị biến động lớn và không có mặc định phù hợp (ví dụ tuổi). Hãy dùng text input. ![Không nên: Giá trị biến động lớn và không có mặc định phù hợp (ví dụ tuổi). Hãy dùng text input.](images/number-input/dont-gia-tri-bien-dong-lon-va.png)
+- ✗ Giá trị không phải số lượng, như số hộ chiếu, mã bưu chính hoặc số tài khoản ngân hàng. Hãy dùng text input. ![Không nên: Giá trị không phải số lượng, như số hộ chiếu, mã bưu chính hoặc số tài khoản ngân hàng. Hãy dùng text input.](images/number-input/dont-gia-tri-khong-phai-so-luong.png)
+- ✗ Dùng placeholder trong number input. ![Không nên: Dùng placeholder trong number input.](images/number-input/dont-dung-placeholder-trong-number-input.png)
 
 ### Accessibility
 
-- ✓ Liên kết nhãn với trường.
-- ✓ Nút stepper cần tên truy cập được, như “Increase quantity”.
-- ✓ Hỗ trợ phím mũi tên để đổi giá trị.
+- ✓ Liên kết nhãn với trường. ![Nên: Liên kết nhãn với trường.](images/number-input/do-lien-ket-nhan-voi-truong.png)
+- ✓ Nút stepper cần tên truy cập được, như “Increase quantity”. ![Nên: Nút stepper cần tên truy cập được, như “Increase quantity”.](images/number-input/do-nut-stepper-can-ten-truy-cap.png)
+- ✓ Hỗ trợ phím mũi tên để đổi giá trị. ![Nên: Hỗ trợ phím mũi tên để đổi giá trị.](images/number-input/do-ho-tro-phim-mui-ten-de.png)
 
 ## Pattern liên quan
 
