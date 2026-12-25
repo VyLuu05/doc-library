@@ -2,7 +2,7 @@
 title: Select group
 category: Form controls
 description: Select group hiển thị các lựa chọn liên quan dưới dạng tile để người dùng so sánh và chọn một.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Form controls]
 status: published
 order: 113
@@ -33,26 +33,26 @@ Select group hiển thị các lựa chọn liên quan dưới dạng **tile có
 
 ### Khi nào dùng
 
-- ✓ Dùng khi việc so sánh và chuyển giữa các lựa chọn mang lại giá trị.
-- ✗ Dùng cho chỉ một lựa chọn.
-- ✗ Dùng cho danh sách dài hoặc khi việc chuyển đổi ít giá trị.
+- ✓ Dùng khi việc so sánh và chuyển giữa các lựa chọn mang lại giá trị. ![Nên: Dùng khi việc so sánh và chuyển giữa các lựa chọn mang lại giá trị.](images/select-group/do-dung-khi-viec-so-sanh-va.png)
+- ✗ Dùng cho chỉ một lựa chọn. ![Không nên: Dùng cho chỉ một lựa chọn.](images/select-group/dont-dung-cho-chi-mot-lua-chon.png)
+- ✗ Dùng cho danh sách dài hoặc khi việc chuyển đổi ít giá trị. ![Không nên: Dùng cho danh sách dài hoặc khi việc chuyển đổi ít giá trị.](images/select-group/dont-dung-cho-danh-sach-dai-hoac.png)
 
 ### Lựa chọn
 
-- ✓ Chỉ cho phép chọn một.
-- ✗ Cho phép chọn nhiều; hãy dùng checkbox.
+- ✓ Chỉ cho phép chọn một. ![Nên: Chỉ cho phép chọn một.](images/select-group/do-chi-cho-phep-chon-mot.png)
+- ✗ Cho phép chọn nhiều; hãy dùng checkbox. ![Không nên: Cho phép chọn nhiều; hãy dùng checkbox.](images/select-group/dont-cho-phep-chon-nhieu-hay-dung.png)
 
 ### Bố cục
 
-- ✓ Luôn hiện tất cả lựa chọn, xuống dòng khi cần.
-- ✓ Giữ khoảng cách dọc 32 px với các component khác.
-- ✗ Giấu lựa chọn trong thanh cuộn ngang trên viewport nhỏ.
+- ✓ Luôn hiện tất cả lựa chọn, xuống dòng khi cần. ![Nên: Luôn hiện tất cả lựa chọn, xuống dòng khi cần.](images/select-group/do-luon-hien-tat-ca-lua-chon.png)
+- ✓ Giữ khoảng cách dọc 32 px với các component khác. ![Nên: Giữ khoảng cách dọc 32 px với các component khác.](images/select-group/do-giu-khoang-cach-doc-32-px.png)
+- ✗ Giấu lựa chọn trong thanh cuộn ngang trên viewport nhỏ. ![Không nên: Giấu lựa chọn trong thanh cuộn ngang trên viewport nhỏ.](images/select-group/dont-giau-lua-chon-trong-thanh-cuon.png)
 
 ### Accessibility
 
-- ✓ Dùng ngữ nghĩa radio (`role="radiogroup"`) để trình đọc màn hình thông báo đây là lựa chọn duy nhất.
-- ✓ Mỗi lựa chọn cần nhãn nhìn thấy được.
-- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.
+- ✓ Dùng ngữ nghĩa radio (`role="radiogroup"`) để trình đọc màn hình thông báo đây là lựa chọn duy nhất. ![Nên: Dùng ngữ nghĩa radio (role="radiogroup") để trình đọc màn hình thông báo đây là lựa chọn duy nhất.](images/select-group/do-dung-ngu-nghia-radio-role-radiogroup.png)
+- ✓ Mỗi lựa chọn cần nhãn nhìn thấy được. ![Nên: Mỗi lựa chọn cần nhãn nhìn thấy được.](images/select-group/do-moi-lua-chon-can-nhan-nhin.png)
+- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được. ![Nên: Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.](images/select-group/do-dung-duoc-hoan-toan-bang-ban.png)
 
 ## Pattern liên quan
 
