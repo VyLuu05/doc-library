@@ -228,6 +228,8 @@ Cây đi từ **Outcome**, xuống các **Opportunity** (nhu cầu hoặc pain c
 
 Với PocketPay, request SMS của Mando treo ở **sai nhánh**. Nhánh "tôi chỉ quên hoàn thành" không có data, trong khi nhánh "tôi quét chip mãi không được và không biết tại sao" chiếm **77% lỗi**. Hãy fix nhánh mục tiêu trước.
 
+![Sơ đồ cây từ Outcome xuống hai Opportunity. Nhánh tôi chỉ quên hoàn thành không có data và gắn request SMS của Mando. Nhánh quét chip mãi không được chiếm 77% lỗi và được đánh dấu là nhánh cần sửa trước. Dưới mỗi nhánh là Solution rồi Test.](images/tuan-2a/tuan-2a-voi-pocketpay-request-sms-cua-mando.png)
+
 **Bước 3: Xếp hạng bằng RICE** (Sean McBride, Intercom)
 
 > Score = Reach × Impact × Confidence ÷ Effort
