@@ -2,7 +2,7 @@
 title: Text input
 category: Form controls
 description: Text input cho phép nhập chữ trong form, với nhãn, icon tuỳ chọn, helper text và các trạng thái validation.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Form controls]
 status: published
 order: 115
@@ -39,26 +39,26 @@ Các kiểu nhập được hỗ trợ: Text, Email address, Number, Telephone, 
 
 ### Kích thước và bố cục
 
-- ✓ Đặt độ rộng trường theo độ dài dự kiến của nội dung. Dùng text area cho chữ nhiều dòng.
-- ✓ Giữ khoảng cách dọc 32 px giữa các text input để có chỗ cho helper text và thông báo lỗi.
-- ✓ Chỉ dùng một icon, bên trái hoặc bên phải.
+- ✓ Đặt độ rộng trường theo độ dài dự kiến của nội dung. Dùng text area cho chữ nhiều dòng. ![Nên: Đặt độ rộng trường theo độ dài dự kiến của nội dung. Dùng text area cho chữ nhiều dòng.](images/text-input/do-dat-do-rong-truong-theo-do.png)
+- ✓ Giữ khoảng cách dọc 32 px giữa các text input để có chỗ cho helper text và thông báo lỗi. ![Nên: Giữ khoảng cách dọc 32 px giữa các text input để có chỗ cho helper text và thông báo lỗi.](images/text-input/do-giu-khoang-cach-doc-32-px.png)
+- ✓ Chỉ dùng một icon, bên trái hoặc bên phải. ![Nên: Chỉ dùng một icon, bên trái hoặc bên phải.](images/text-input/do-chi-dung-mot-icon-ben-trai.png)
 
 ### Nội dung
 
-- ✓ Dùng nhãn và helper text để hướng dẫn: hướng dẫn thiết yếu trong nhãn, chi tiết bổ sung trong helper text.
-- ✗ Hỏi thông tin không cần thiết.
-- ✗ Cắt nhãn, helper text hoặc thông báo lỗi.
-- ✗ Dùng nhãn hoặc helper text nhiều dòng.
+- ✓ Dùng nhãn và helper text để hướng dẫn: hướng dẫn thiết yếu trong nhãn, chi tiết bổ sung trong helper text. ![Nên: Dùng nhãn và helper text để hướng dẫn: hướng dẫn thiết yếu trong nhãn, chi tiết bổ sung trong helper text.](images/text-input/do-dung-nhan-va-helper-text-de.png)
+- ✗ Hỏi thông tin không cần thiết. ![Không nên: Hỏi thông tin không cần thiết.](images/text-input/dont-hoi-thong-tin-khong-can-thiet.png)
+- ✗ Cắt nhãn, helper text hoặc thông báo lỗi. ![Không nên: Cắt nhãn, helper text hoặc thông báo lỗi.](images/text-input/dont-cat-nhan-helper-text-hoac-thong.png)
+- ✗ Dùng nhãn hoặc helper text nhiều dòng. ![Không nên: Dùng nhãn hoặc helper text nhiều dòng.](images/text-input/dont-dung-nhan-hoac-helper-text-nhieu.png)
 
 ### Nhập số
 
-- ✓ Với nội dung là số, hiện bàn phím số trên mobile. Dùng number input khi phù hợp.
+- ✓ Với nội dung là số, hiện bàn phím số trên mobile. Dùng number input khi phù hợp. ![Nên: Với nội dung là số, hiện bàn phím số trên mobile. Dùng number input khi phù hợp.](images/text-input/do-voi-noi-dung-la-so-hien.png)
 
 ### Accessibility
 
-- ✓ Mỗi trường cần nhãn nhìn thấy được; không dùng placeholder làm nhãn.
-- ✓ Liên kết helper text và thông báo lỗi với trường.
-- ✓ Dùng đúng `type` và thuộc tính `autocomplete`.
+- ✓ Mỗi trường cần nhãn nhìn thấy được; không dùng placeholder làm nhãn. ![Nên: Mỗi trường cần nhãn nhìn thấy được; không dùng placeholder làm nhãn.](images/text-input/do-moi-truong-can-nhan-nhin-thay.png)
+- ✓ Liên kết helper text và thông báo lỗi với trường. ![Nên: Liên kết helper text và thông báo lỗi với trường.](images/text-input/do-lien-ket-helper-text-va-thong.png)
+- ✓ Dùng đúng `type` và thuộc tính `autocomplete`. ![Nên: Dùng đúng type và thuộc tính autocomplete.](images/text-input/do-dung-dung-type-va-thuoc-tinh.png)
 
 ## Pattern liên quan
 
