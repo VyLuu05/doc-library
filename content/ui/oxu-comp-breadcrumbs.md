@@ -2,7 +2,7 @@
 title: Breadcrumbs
 category: Navigation components
 description: Breadcrumbs cho biết người dùng đang ở đâu trong ứng dụng, dùng trên Tablet lg và Desktop, với độ rộng tối đa và quy tắc cắt nhãn.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Navigation]
 status: published
 order: 130
@@ -59,20 +59,20 @@ Breadcrumbs giúp người dùng điều hướng nội dung lồng nhau và hi�
 
 ### Link
 
-- ✓ Gắn link cho mỗi mục breadcrumb tới trang của nó, trừ trang hiện tại.
-- ✓ Dùng breadcrumbs cho cấu trúc phân cấp nhiều hơn hai cấp.
-- ✗ Dùng breadcrumbs cho điều hướng phẳng, chỉ một cấp.
+- ✓ Gắn link cho mỗi mục breadcrumb tới trang của nó, trừ trang hiện tại. ![Nên: Gắn link cho mỗi mục breadcrumb tới trang của nó, trừ trang hiện tại.](images/breadcrumbs/do-gan-link-cho-moi-muc-breadcrumb.png)
+- ✓ Dùng breadcrumbs cho cấu trúc phân cấp nhiều hơn hai cấp. ![Nên: Dùng breadcrumbs cho cấu trúc phân cấp nhiều hơn hai cấp.](images/breadcrumbs/do-dung-breadcrumbs-cho-cau-truc-phan.png)
+- ✗ Dùng breadcrumbs cho điều hướng phẳng, chỉ một cấp. ![Không nên: Dùng breadcrumbs cho điều hướng phẳng, chỉ một cấp.](images/breadcrumbs/dont-dung-breadcrumbs-cho-dieu-huong-phang.png)
 
 ### Vị trí
 
-- ✗ Thay điều hướng chính bằng breadcrumbs. Đặt breadcrumbs bên dưới làm điều hướng phụ.
-- ✗ Dùng nhãn dài đẩy breadcrumbs vượt độ rộng tối đa 844 px.
+- ✗ Thay điều hướng chính bằng breadcrumbs. Đặt breadcrumbs bên dưới làm điều hướng phụ. ![Không nên: Thay điều hướng chính bằng breadcrumbs. Đặt breadcrumbs bên dưới làm điều hướng phụ.](images/breadcrumbs/dont-thay-dieu-huong-chinh-bang-breadcrumbs.png)
+- ✗ Dùng nhãn dài đẩy breadcrumbs vượt độ rộng tối đa 844 px. ![Không nên: Dùng nhãn dài đẩy breadcrumbs vượt độ rộng tối đa 844 px.](images/breadcrumbs/dont-dung-nhan-dai-day-breadcrumbs-vuot.png)
 
 ### Accessibility
 
-- ✓ Bọc breadcrumbs trong phần tử `nav` có nhãn “Breadcrumb”.
-- ✓ Đánh dấu trang hiện tại bằng `aria-current="page"`.
-- ✓ Ẩn dấu phân cách khỏi trình đọc màn hình.
+- ✓ Bọc breadcrumbs trong phần tử `nav` có nhãn “Breadcrumb”. ![Nên: Bọc breadcrumbs trong phần tử nav có nhãn “Breadcrumb”.](images/breadcrumbs/do-boc-breadcrumbs-trong-phan-tu-nav.png)
+- ✓ Đánh dấu trang hiện tại bằng `aria-current="page"`. ![Nên: Đánh dấu trang hiện tại bằng aria-current="page".](images/breadcrumbs/do-danh-dau-trang-hien-tai-bang.png)
+- ✓ Ẩn dấu phân cách khỏi trình đọc màn hình. ![Nên: Ẩn dấu phân cách khỏi trình đọc màn hình.](images/breadcrumbs/do-an-dau-phan-cach-khoi-trinh.png)
 
 ## Pattern liên quan
 
