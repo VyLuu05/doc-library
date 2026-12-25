@@ -40,7 +40,7 @@ Tuần 7 gồm hai bài. Bài này trả lời câu 1 và 2. Bài sau, [Tuần 7
 
 > Product đã trưởng thành vẫn có thể ra một feature đang ở giai đoạn Introduction. Đánh giá feature theo giai đoạn của chính nó.
 
-![Hai dải ngang. Dải trên là product lifecycle từ Discovery đến Decline, đánh dấu product đang ở Maturity. Dải dưới là feature delivery lifecycle từ Discover đến Measure. Một mũi tên chỉ ra feature AI mới ở giai đoạn Introduction dù product đã trưởng thành, nên đo adoption chứ không đo NRR.](images/tuan-7a/tuan-7a-product-da-truong-thanh-van-co.png)
+![Hai dải ngang. Dải trên là product lifecycle từ Discovery đến Decline, đánh dấu product đang ở Maturity còn feature mới đang ở Introduction. Vì vậy đo feature bằng activation rate và time to first value, không đo bằng net revenue retention. Dải dưới là feature delivery lifecycle từ Discover đến Measure.](images/tuan-7a/tuan-7a-product-da-truong-thanh-van-co.png)
 
 ## Các giai đoạn của product lifecycle
 

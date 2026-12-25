@@ -52,8 +52,6 @@ Sau đó là cách dùng AI để làm prototype, và tài liệu tự học.
 
 PO và designer xem panel search đã làm trên bản web trong 30 phút, thử với từ khóa "mã hóa" và so với brief ở trên. Những điểm làm tốt:
 
-![Wireframe panel tìm kiếm tin nhắn: ô search ở đầu, bên dưới là các nhóm kết quả có tên hội thoại, người gửi, đoạn trích và ngày. Sáu điểm đánh số từ 1 đến 6 chỉ vào các chỗ bị góp ý: nhãn @me, nhóm Contacts, dòng thông báo E2EE, kết quả cùng hội thoại, tiêu đề viết hoa, ngày màu xám nhạt.](images/tuan-5b/tuan-5b-po-va-designer-xem-panel-search.png)
-
 - Ô search nằm ngay đầu danh sách, chỗ user vào đầu tiên.
 - Từ khớp được in đậm nên dễ đọc mà không chỉ dựa vào màu.
 - Gõ "mã hóa" vẫn ra "mã hoá".
@@ -61,6 +59,8 @@ PO và designer xem panel search đã làm trên bản web trong 30 phút, thử
 - Bấm ✕ là xóa search.
 
 **Bước 3. Review theo checklist**
+
+![Wireframe panel tìm kiếm tin nhắn: ô search ở đầu, bên dưới là các nhóm kết quả có tên hội thoại, người gửi, đoạn trích và ngày. Sáu điểm đánh số từ 1 đến 6 chỉ vào các chỗ bị góp ý: nhãn @me, nhóm Contacts, dòng thông báo E2EE, kết quả cùng hội thoại, tiêu đề viết hoa, ngày màu xám nhạt.](images/tuan-5b/tuan-5b-po-va-designer-xem-panel-search.png)
 
 | Mục | Góp ý | Nhãn |
 | --- | --- | --- |
