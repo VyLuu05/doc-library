@@ -2,7 +2,7 @@
 title: Drawer
 category: Overlays
 description: Drawer (side panel) trượt vào từ mép phải để hiện chi tiết hoặc form mà không rời trang hiện tại.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Overlays]
 status: published
 order: 151
@@ -41,21 +41,21 @@ Header có tiêu đề và nút đóng; footer chứa các hành động chính.
 
 ### Hành vi
 
-- ✓ Chỉ mở một drawer mỗi lúc.
-- ✓ Đóng drawer bằng Esc và nút đóng.
-- ✗ Mở drawer từ một drawer khác.
+- ✓ Chỉ mở một drawer mỗi lúc. ![Nên: Chỉ mở một drawer mỗi lúc.](images/drawer/do-chi-mo-mot-drawer-moi-luc.png)
+- ✓ Đóng drawer bằng Esc và nút đóng. ![Nên: Đóng drawer bằng Esc và nút đóng.](images/drawer/do-dong-drawer-bang-esc-va-nut.png)
+- ✗ Mở drawer từ một drawer khác. ![Không nên: Mở drawer từ một drawer khác.](images/drawer/dont-mo-drawer-tu-mot-drawer-khac.png)
 
 ### Bố cục
 
-- ✓ Đặt hành động chính ở footer, canh phải.
-- ✗ Đưa luồng dài nhiều bước vào drawer.
+- ✓ Đặt hành động chính ở footer, canh phải. ![Nên: Đặt hành động chính ở footer, canh phải.](images/drawer/do-dat-hanh-dong-chinh-o-footer.png)
+- ✗ Đưa luồng dài nhiều bước vào drawer. ![Không nên: Đưa luồng dài nhiều bước vào drawer.](images/drawer/dont-dua-luong-dai-nhieu-buoc-vao.png)
 
 ### Accessibility
 
-- ✓ Dùng role dialog với tên truy cập được lấy từ tiêu đề drawer.
-- ✓ Chuyển focus vào drawer khi mở và trả về trigger khi đóng.
-- ✓ Giữ focus bàn phím bên trong drawer khi đang mở.
-- ✓ Esc đóng drawer (sau khi kiểm tra thay đổi chưa lưu).
+- ✓ Dùng role dialog với tên truy cập được lấy từ tiêu đề drawer. ![Nên: Dùng role dialog với tên truy cập được lấy từ tiêu đề drawer.](images/drawer/do-dung-role-dialog-voi-ten-truy.png)
+- ✓ Chuyển focus vào drawer khi mở và trả về trigger khi đóng. ![Nên: Chuyển focus vào drawer khi mở và trả về trigger khi đóng.](images/drawer/do-chuyen-focus-vao-drawer-khi-mo.png)
+- ✓ Giữ focus bàn phím bên trong drawer khi đang mở. ![Nên: Giữ focus bàn phím bên trong drawer khi đang mở.](images/drawer/do-giu-focus-ban-phim-ben-trong.png)
+- ✓ Esc đóng drawer (sau khi kiểm tra thay đổi chưa lưu). ![Nên: Esc đóng drawer (sau khi kiểm tra thay đổi chưa lưu).](images/drawer/do-esc-dong-drawer-sau-khi-kiem.png)
 
 ## Pattern liên quan
 
