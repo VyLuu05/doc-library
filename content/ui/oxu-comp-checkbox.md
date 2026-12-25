@@ -2,7 +2,7 @@
 title: Checkbox
 category: Form controls
 description: Checkbox cho phép chọn một hoặc nhiều lựa chọn trong danh sách, hoặc xác nhận rõ ràng như đồng ý điều khoản.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Form controls]
 status: published
 order: 110
@@ -40,15 +40,15 @@ Dùng checkbox khi:
 
 ### Danh sách lựa chọn
 
-- ✓ Cho phép chọn một hoặc nhiều lựa chọn; dùng checkbox cha để dễ chọn hoặc bỏ chọn tất cả.
-- ✗ Dùng toggle (switch) cho danh sách nhiều lựa chọn liên quan. Hãy dùng checkbox: checkbox cho thấy các mục có liên quan và tốn ít chỗ hơn.
+- ✓ Cho phép chọn một hoặc nhiều lựa chọn; dùng checkbox cha để dễ chọn hoặc bỏ chọn tất cả. ![Nên: Cho phép chọn một hoặc nhiều lựa chọn; dùng checkbox cha để dễ chọn hoặc bỏ chọn tất cả.](images/checkbox/do-cho-phep-chon-mot-hoac-nhieu.png)
+- ✗ Dùng toggle (switch) cho danh sách nhiều lựa chọn liên quan. Hãy dùng checkbox: checkbox cho thấy các mục có liên quan và tốn ít chỗ hơn. ![Không nên: Dùng toggle (switch) cho danh sách nhiều lựa chọn liên quan. Hãy dùng checkbox: checkbox cho thấy các mục có liên quan và tốn ít chỗ hơn.](images/checkbox/dont-dung-toggle-switch-cho-danh-sach.png)
 
 ### Accessibility
 
-- ✓ Mỗi checkbox cần nhãn nhìn thấy được và click được.
-- ✓ Nhóm các checkbox liên quan trong `fieldset` có `legend`.
-- ✓ Dùng `aria-checked="mixed"` cho trạng thái indeterminate.
-- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.
+- ✓ Mỗi checkbox cần nhãn nhìn thấy được và click được. ![Nên: Mỗi checkbox cần nhãn nhìn thấy được và click được.](images/checkbox/do-moi-checkbox-can-nhan-nhin-thay.png)
+- ✓ Nhóm các checkbox liên quan trong `fieldset` có `legend`. ![Nên: Nhóm các checkbox liên quan trong fieldset có legend.](images/checkbox/do-nhom-cac-checkbox-lien-quan-trong.png)
+- ✓ Dùng `aria-checked="mixed"` cho trạng thái indeterminate. ![Nên: Dùng aria-checked="mixed" cho trạng thái indeterminate.](images/checkbox/do-dung-aria-checked-mixed-cho-trang.png)
+- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được. ![Nên: Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.](images/checkbox/do-dung-duoc-hoan-toan-bang-ban.png)
 
 ## Pattern liên quan
 
