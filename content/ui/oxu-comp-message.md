@@ -2,7 +2,7 @@
 title: Message
 category: Feedback
 description: Message truyền tải thông tin quan trọng: neutral, tip, success, warning và error, có thể đóng, tự đóng hoặc tồn tại tới khi xử lý xong.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-25
 tags: [OXU, UI Components, Feedback]
 status: published
 order: 141
@@ -41,18 +41,18 @@ Dùng message để:
 
 ### Nội dung
 
-- ✓ Rõ ràng: nêu mục đích của message và hành động cần làm nếu có.
+- ✓ Rõ ràng: nêu mục đích của message và hành động cần làm nếu có. ![Nên: Rõ ràng: nêu mục đích của message và hành động cần làm nếu có.](images/message/do-ro-rang-neu-muc-dich-cua.png)
 
 ### Hành vi
 
-- ✓ Cho phép đóng message, trừ khi hành động là quan trọng.
-- ✗ Chồng các message lên nhau.
+- ✓ Cho phép đóng message, trừ khi hành động là quan trọng. ![Nên: Cho phép đóng message, trừ khi hành động là quan trọng.](images/message/do-cho-phep-dong-message-tru-khi.png)
+- ✗ Chồng các message lên nhau. ![Không nên: Chồng các message lên nhau.](images/message/dont-chong-cac-message-len-nhau.png)
 
 ### Accessibility
 
-- ✓ Dùng `role="status"` cho message không quan trọng và `role="alert"` cho lỗi.
-- ✓ Mỗi loại có icon riêng; không chỉ dựa vào màu.
-- ✓ Cho người dùng đủ thời gian đọc message tự đóng.
+- ✓ Dùng `role="status"` cho message không quan trọng và `role="alert"` cho lỗi. ![Nên: Dùng role="status" cho message không quan trọng và role="alert" cho lỗi.](images/message/do-dung-role-status-cho-message-khong.png)
+- ✓ Mỗi loại có icon riêng; không chỉ dựa vào màu. ![Nên: Mỗi loại có icon riêng; không chỉ dựa vào màu.](images/message/do-moi-loai-co-icon-rieng-khong.png)
+- ✓ Cho người dùng đủ thời gian đọc message tự đóng. ![Nên: Cho người dùng đủ thời gian đọc message tự đóng.](images/message/do-cho-nguoi-dung-du-thoi-gian.png)
 
 ## Pattern liên quan
 
