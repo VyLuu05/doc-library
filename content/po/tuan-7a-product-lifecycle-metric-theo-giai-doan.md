@@ -2,7 +2,7 @@
 title: "Tuần 7a: Product Lifecycle – Metric theo giai đoạn"
 category: Tuần 7
 description: Metric đúng hay sai phụ thuộc vào giai đoạn của product và của feature. Hai vòng đời PO làm việc cùng lúc, metric leading và lagging theo từng giai đoạn, và metric riêng cho B2B enterprise.
-updatedAt: 2026-12-21
+updatedAt: 2026-12-25
 tags: [Product Owner, Product lifecycle, Success metrics, Leading metric, B2B]
 status: published
 order: 19
@@ -39,6 +39,8 @@ Tuần 7 gồm hai bài. Bài này trả lời câu 1 và 2. Bài sau, [Tuần 7
 - **Feature delivery lifecycle:** một feature đi từ problem tới release và học hỏi, Discover → Define → Design → Build → Launch → Measure. Câu hỏi của PO: feature này có giải đúng problem đã chọn không, và dựa vào đâu để biết?
 
 > Product đã trưởng thành vẫn có thể ra một feature đang ở giai đoạn Introduction. Đánh giá feature theo giai đoạn của chính nó.
+
+![Hai dải ngang. Dải trên là product lifecycle từ Discovery đến Decline, đánh dấu product đang ở Maturity. Dải dưới là feature delivery lifecycle từ Discover đến Measure. Một mũi tên chỉ ra feature AI mới ở giai đoạn Introduction dù product đã trưởng thành, nên đo adoption chứ không đo NRR.](images/tuan-7a/tuan-7a-product-da-truong-thanh-van-co.png)
 
 ## Các giai đoạn của product lifecycle
 
