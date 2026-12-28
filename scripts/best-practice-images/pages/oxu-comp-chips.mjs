@@ -12,7 +12,7 @@ const item = (t, meta) => div('border-bottom:1.5px solid #e3e6ea;padding-bottom:
 
 export default {
   // Khi nào dùng
-  'Dùng chips cho lựa chọn theo ngữ cảnh, bổ sung.': crop(h1('Laptops'), small('Optional filters'), chips(chip('Under $800', { on: true }), chip('In stock'), chip('Free shipping')), item('Acme Book 14', '$749 · In stock'), item('Acme Book 16', '$1,099 · In stock'), tag('Extra, optional: narrow the list')),
+  'Dùng chips cho lựa chọn theo ngữ cảnh, bổ sung.': crop(h1('Laptops'), small('Optional filters'), chips(chip('Under $800', { on: true }), chip('In stock'), chip('Free shipping')), item('Acme Book 14', '$749 · In stock'), item('Acme Book 13', '$699 · In stock'), tag('Extra, optional: narrow the list')),
   'Dùng chips cho lựa chọn theo việc, và button cho hành động tuyến tính, cố định.': crop(h1('Sales report'), chips(chip('This week', { on: true }), chip('This month'), chip('This year')), tag('Chips: choose what to see'), gap(6), row(btn('Export report', 'outline'), btn('Share', 'outline')), tag('Buttons: fixed actions')),
   'Dùng button cho bước cuối cùng của một việc.': crop(h1('Delivery'), small('Pick one option'), chips(chip('Standard', { on: true }), chip('Express')), gap(6), btn('Place order'), tag('Last step is a button')),
   'Thay hành động chính bằng chips. Hành động đưa người dùng tới bước sau hoặc bước trước luôn là button.': crop(h1('Shipping address'), small('Jane Miller · Acme'), p('12 Main Street'), gap(4), chips(chip('Back'), chip('Next')), gap(2), problem('Is “Next” a filter or a step? I can’t tell.')),
