@@ -2,7 +2,7 @@
 title: Chips
 category: Data display
 description: Chips giúp nhập thông tin, chọn, lọc nội dung hoặc kích hoạt hành động: assist, filter, input và suggestion chip.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-28
 tags: [OXU, UI Components, Data display]
 status: published
 order: 162
@@ -36,27 +36,27 @@ Chips giúp người dùng nhập thông tin, chọn lựa, lọc nội dung ho�
 
 ### Khi nào dùng
 
-- ✓ Dùng chips cho lựa chọn theo ngữ cảnh, bổ sung.
-- ✓ Dùng chips cho lựa chọn theo việc, và button cho hành động tuyến tính, cố định.
-- ✓ Dùng button cho bước cuối cùng của một việc.
-- ✗ Thay hành động chính bằng chips. Hành động đưa người dùng tới bước sau hoặc bước trước luôn là button.
-- ✗ Dùng chips để hoàn thành hoặc chuyển tiếp một việc.
+- ✓ Dùng chips cho lựa chọn theo ngữ cảnh, bổ sung. ![Nên: Dùng chips cho lựa chọn theo ngữ cảnh, bổ sung.](images/chips/do-dung-chips-cho-lua-chon-theo.png)
+- ✓ Dùng chips cho lựa chọn theo việc, và button cho hành động tuyến tính, cố định. ![Nên: Dùng chips cho lựa chọn theo việc, và button cho hành động tuyến tính, cố định.](images/chips/do-dung-chips-cho-lua-chon-theo-viec.png)
+- ✓ Dùng button cho bước cuối cùng của một việc. ![Nên: Dùng button cho bước cuối cùng của một việc.](images/chips/do-dung-button-cho-buoc-cuoi-cung.png)
+- ✗ Thay hành động chính bằng chips. Hành động đưa người dùng tới bước sau hoặc bước trước luôn là button. ![Không nên: Thay hành động chính bằng chips. Hành động đưa người dùng tới bước sau hoặc bước trước luôn là button.](images/chips/dont-thay-hanh-dong-chinh-bang-chips.png)
+- ✗ Dùng chips để hoàn thành hoặc chuyển tiếp một việc. ![Không nên: Dùng chips để hoàn thành hoặc chuyển tiếp một việc.](images/chips/dont-dung-chips-de-hoan-thanh-hoac.png)
 
 ### Bố cục
 
-- ✓ Hiện chips thành một bộ và cho cuộn ngang khi thiếu chỗ.
-- ✗ Hiện một chip đứng một mình.
+- ✓ Hiện chips thành một bộ và cho cuộn ngang khi thiếu chỗ. ![Nên: Hiện chips thành một bộ và cho cuộn ngang khi thiếu chỗ.](images/chips/do-hien-chips-thanh-mot-bo-va.png)
+- ✗ Hiện một chip đứng một mình. ![Không nên: Hiện một chip đứng một mình.](images/chips/dont-hien-mot-chip-dung-mot-minh.png)
 
 ### Nhãn
 
-- ✓ Giữ nhãn chip ngắn.
-- ✗ Dùng nhãn chip dài hơn 20 ký tự.
+- ✓ Giữ nhãn chip ngắn. ![Nên: Giữ nhãn chip ngắn.](images/chips/do-giu-nhan-chip-ngan.png)
+- ✗ Dùng nhãn chip dài hơn 20 ký tự. ![Không nên: Dùng nhãn chip dài hơn 20 ký tự.](images/chips/dont-dung-nhan-chip-dai-hon-20.png)
 
 ### Accessibility
 
-- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.
-- ✓ Thông báo trạng thái đã chọn của filter chip (`aria-pressed` hoặc `aria-selected`).
-- ✓ Chip bỏ được cần hành động bỏ có tên truy cập được.
+- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được. ![Nên: Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.](images/chips/do-dung-duoc-hoan-toan-bang-ban.png)
+- ✓ Thông báo trạng thái đã chọn của filter chip (`aria-pressed` hoặc `aria-selected`). ![Nên: Thông báo trạng thái đã chọn của filter chip (aria-pressed hoặc aria-selected).](images/chips/do-thong-bao-trang-thai-da-chon.png)
+- ✓ Chip bỏ được cần hành động bỏ có tên truy cập được. ![Nên: Chip bỏ được cần hành động bỏ có tên truy cập được.](images/chips/do-chip-bo-duoc-can-hanh-dong.png)
 
 ## Pattern liên quan
 
