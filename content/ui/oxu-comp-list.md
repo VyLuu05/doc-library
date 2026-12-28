@@ -2,7 +2,7 @@
 title: List
 category: Data display
 description: List là nhóm nội dung liên quan xếp dọc, bắt đầu bằng bullet, số, chữ cái, icon hoặc không có gì.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-28
 tags: [OXU, UI Components, Data display]
 status: published
 order: 165
@@ -32,18 +32,18 @@ List là một nhóm nội dung liên quan xếp dọc. Mỗi mục có thể b�
 
 ### Nhất quán
 
-- ✓ Đặt hình ảnh, chữ chính và hành động ở cùng vị trí trong mọi mục.
-- ✓ Dùng ngữ pháp nhất quán giữa các mục.
-- ✗ Trộn các loại list (ví dụ bullet và số) trong một danh sách.
+- ✓ Đặt hình ảnh, chữ chính và hành động ở cùng vị trí trong mọi mục. ![Nên: Đặt hình ảnh, chữ chính và hành động ở cùng vị trí trong mọi mục.](images/list/do-dat-hinh-anh-chu-chinh-va.png)
+- ✓ Dùng ngữ pháp nhất quán giữa các mục. ![Nên: Dùng ngữ pháp nhất quán giữa các mục.](images/list/do-dung-ngu-phap-nhat-quan-giua.png)
+- ✗ Trộn các loại list (ví dụ bullet và số) trong một danh sách. ![Không nên: Trộn các loại list (ví dụ bullet và số) trong một danh sách.](images/list/dont-tron-cac-loai-list-vi-du.png)
 
 ### Thứ tự
 
-- ✓ Sắp xếp mục hợp lý, ví dụ theo mức ưu tiên, thời gian hoặc bảng chữ cái.
+- ✓ Sắp xếp mục hợp lý, ví dụ theo mức ưu tiên, thời gian hoặc bảng chữ cái. ![Nên: Sắp xếp mục hợp lý, ví dụ theo mức ưu tiên, thời gian hoặc bảng chữ cái.](images/list/do-sap-xep-muc-hop-ly-vi.png)
 
 ### Accessibility
 
-- ✓ Dùng markup danh sách đúng ngữ nghĩa (`ul` hoặc `ol`).
-- ✓ Mục tương tác phải dùng được bằng bàn phím với focus ring nhìn thấy được.
+- ✓ Dùng markup danh sách đúng ngữ nghĩa (`ul` hoặc `ol`). ![Nên: Dùng markup danh sách đúng ngữ nghĩa (ul hoặc ol).](images/list/do-dung-markup-danh-sach-dung-ngu.png)
+- ✓ Mục tương tác phải dùng được bằng bàn phím với focus ring nhìn thấy được. ![Nên: Mục tương tác phải dùng được bằng bàn phím với focus ring nhìn thấy được.](images/list/do-muc-tuong-tac-phai-dung-duoc.png)
 
 ## Pattern liên quan
 
