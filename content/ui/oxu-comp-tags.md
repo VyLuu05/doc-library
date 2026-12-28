@@ -2,7 +2,7 @@
 title: Tags
 category: Data display
 description: Tags cho phép nhập, sắp xếp hoặc phân loại nội dung bằng từ khoá: filter tag và input tag.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-28
 tags: [OXU, UI Components, Data display]
 status: published
 order: 163
@@ -35,14 +35,14 @@ Hiện tags trong một **tag group** để bộ sưu tập luôn thẳng hàng,
 
 ### Dùng đúng component
 
-- ✓ Dùng tags cho metadata hỗ trợ: danh mục, thuộc tính, chủ đề.
-- ✗ Dùng tags cho trạng thái, mức ưu tiên hoặc quyền; hãy dùng semantic badge.
+- ✓ Dùng tags cho metadata hỗ trợ: danh mục, thuộc tính, chủ đề. ![Nên: Dùng tags cho metadata hỗ trợ: danh mục, thuộc tính, chủ đề.](images/tags/do-dung-tags-cho-metadata-ho-tro.png)
+- ✗ Dùng tags cho trạng thái, mức ưu tiên hoặc quyền; hãy dùng semantic badge. ![Không nên: Dùng tags cho trạng thái, mức ưu tiên hoặc quyền; hãy dùng semantic badge.](images/tags/dont-dung-tags-cho-trang-thai-muc.png)
 
 ### Accessibility
 
-- ✓ Hành động bỏ cần tên truy cập được có kèm nhãn của tag.
-- ✓ Thông báo trạng thái đã chọn của filter tag.
-- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.
+- ✓ Hành động bỏ cần tên truy cập được có kèm nhãn của tag. ![Nên: Hành động bỏ cần tên truy cập được có kèm nhãn của tag.](images/tags/do-hanh-dong-bo-can-ten-truy.png)
+- ✓ Thông báo trạng thái đã chọn của filter tag. ![Nên: Thông báo trạng thái đã chọn của filter tag.](images/tags/do-thong-bao-trang-thai-da-chon.png)
+- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được. ![Nên: Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.](images/tags/do-dung-duoc-hoan-toan-bang-ban.png)
 
 ## Pattern liên quan
 
