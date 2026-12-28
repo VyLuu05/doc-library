@@ -2,7 +2,7 @@
 title: Table
 category: Data display
 description: Table sắp xếp dữ liệu thành hàng và cột để lướt, so sánh và thao tác trên bản ghi; cách chính để quản lý danh sách trong OXU.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-28
 tags: [OXU, UI Components, Data display]
 status: published
 order: 166
@@ -52,22 +52,22 @@ Trong OXU, table là cách chính để quản lý danh sách. Table thường n
 
 ### Hàng và ô
 
-- ✓ Giữ chiều cao hàng nhất quán.
-- ✓ Hiện đầy đủ giá trị trong tooltip khi chữ bị cắt.
-- ✗ Trộn kích thước ô trong cùng một hàng hoặc cột.
+- ✓ Giữ chiều cao hàng nhất quán. ![Nên: Giữ chiều cao hàng nhất quán.](images/table/do-giu-chieu-cao-hang-nhat-quan.png)
+- ✓ Hiện đầy đủ giá trị trong tooltip khi chữ bị cắt. ![Nên: Hiện đầy đủ giá trị trong tooltip khi chữ bị cắt.](images/table/do-hien-day-du-gia-tri-trong.png)
+- ✗ Trộn kích thước ô trong cùng một hàng hoặc cột. ![Không nên: Trộn kích thước ô trong cùng một hàng hoặc cột.](images/table/dont-tron-kich-thuoc-o-trong-cung.png)
 
 ### Dữ liệu
 
-- ✗ Đưa vào dữ liệu người dùng không cần.
-- ✗ Cắt thông tin quan trọng như tên hoặc số tiền.
+- ✗ Đưa vào dữ liệu người dùng không cần. ![Không nên: Đưa vào dữ liệu người dùng không cần.](images/table/dont-dua-vao-du-lieu-nguoi-dung.png)
+- ✗ Cắt thông tin quan trọng như tên hoặc số tiền. ![Không nên: Cắt thông tin quan trọng như tên hoặc số tiền.](images/table/dont-cat-thong-tin-quan-trong-nhu.png)
 
 ### Accessibility
 
-- ✓ Dùng markup table thật với ô header và caption hoặc tên truy cập được.
-- ✓ Thông báo trạng thái sắp xếp trên header sắp xếp được.
-- ✓ Checkbox có nhãn như “Select [row name]”; thông báo số hàng đã chọn.
-- ✓ Hành động hàng tới được bằng bàn phím; icon button có tên truy cập được.
-- ✗ Chỉ dựa vào màu để thể hiện trạng thái hàng.
+- ✓ Dùng markup table thật với ô header và caption hoặc tên truy cập được. ![Nên: Dùng markup table thật với ô header và caption hoặc tên truy cập được.](images/table/do-dung-markup-table-that-voi-o.png)
+- ✓ Thông báo trạng thái sắp xếp trên header sắp xếp được. ![Nên: Thông báo trạng thái sắp xếp trên header sắp xếp được.](images/table/do-thong-bao-trang-thai-sap-xep.png)
+- ✓ Checkbox có nhãn như “Select [row name]”; thông báo số hàng đã chọn. ![Nên: Checkbox có nhãn như “Select row name”; thông báo số hàng đã chọn.](images/table/do-checkbox-co-nhan-nhu-select-row.png)
+- ✓ Hành động hàng tới được bằng bàn phím; icon button có tên truy cập được. ![Nên: Hành động hàng tới được bằng bàn phím; icon button có tên truy cập được.](images/table/do-hanh-dong-hang-toi-duoc-bang.png)
+- ✗ Chỉ dựa vào màu để thể hiện trạng thái hàng. ![Không nên: Chỉ dựa vào màu để thể hiện trạng thái hàng.](images/table/dont-chi-dua-vao-mau-de-the.png)
 
 ## Pattern liên quan
 
