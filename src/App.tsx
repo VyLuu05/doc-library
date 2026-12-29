@@ -225,8 +225,11 @@ function HomePage({
           <kbd>⌘ K</kbd>
         </button>
         <div className="topic-grid">
-          {groups.map((group) => (
-            <a className={`topic-card ${group.id}`} key={group.id} href={docsPath(group.id)} data-doc-slug={group.id}>
+          {groups.map((group) => {
+            // Bấm card là đọc ngay bài đầu tiên của chủ đề, trùng với bài đứng đầu menu trái.
+            const slug = articles.find((article) => article.group === group.id)?.slug ?? group.id
+            return (
+            <a className={`topic-card ${group.id}`} key={group.id} href={docsPath(slug)} data-doc-slug={slug}>
               <TopicArt group={group.id} />
               <span className="topic-title">
                 <strong>{group.name}</strong>
@@ -234,7 +237,8 @@ function HomePage({
               </span>
               <span className="topic-description">{group.description}</span>
             </a>
-          ))}
+            )
+          })}
         </div>
       </section>
 
