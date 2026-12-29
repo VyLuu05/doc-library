@@ -2,7 +2,7 @@
 title: "Tuần 2b: From Why to What – PRD, Stories & AC"
 category: Tuần 2
 description: Viết ít nhất có thể nhưng đủ để team build đúng thứ: chọn đúng tài liệu, viết PRD, requirements kiểm được, user story và acceptance criteria.
-updatedAt: 2026-12-18
+updatedAt: 2026-12-29
 tags: [Product Owner, PRD, User story, Acceptance criteria]
 status: published
 order: 13
@@ -91,6 +91,8 @@ Tên gọi và người viết khác nhau giữa các công ty. Ở team mới, 
 - **Quá nặng là lãng phí:** không ai đọc, và lỗi thời sau 1 tuần.
 
 **Chuỗi liên kết:** Request → Intake → Problem statement → (BRD nếu cần) → PRD → Stories + AC → Tech design → Build & test → Release notes. **Decision log** chạy xuyên suốt: mỗi quyết định một dòng, có ngày và lý do.
+
+![Sơ đồ chín bước nối tiếp từ Request, Intake, Problem statement, BRD tùy chọn, PRD, Stories và AC, Tech design, Build và test đến Release notes. Một thanh Decision log chạy xuyên suốt tất cả các bước.](images/tuan-2b/tuan-2b-request-intake-problem-statement-brd-neu.png)
 
 ## Viết PRD: 11 section, mỗi section trả lời một câu
 
