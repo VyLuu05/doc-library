@@ -2,7 +2,7 @@
 title: "Tuần 7b: Success Metrics – Framework, template & bài tập"
 category: Tuần 7
 description: Chọn framework theo câu hỏi (North Star, HEART, AARRR, OKRs, guardrails), điền template 9 trường cho PRD, tách model metric khỏi product metric, và luyện qua 3 game.
-updatedAt: 2026-12-21
+updatedAt: 2026-12-29
 tags: [Product Owner, Success metrics, North Star, HEART, Guardrail]
 status: published
 order: 20
@@ -34,6 +34,8 @@ Bài này đi tiếp bước 3: **định nghĩa success metric cho feature mìn
 Ví dụ: **Weekly Active Secure Conversations per org** = 12.800 hội thoại ÷ 4.000 tổ chức active = **3,2**.
 
 Ba input team tác động được: số seat onboard mỗi tổ chức, tỷ lệ verify thiết bị, tỷ lệ quay lại tuần 2.
+
+![Sơ đồ cây hai tầng. Ở trên là North Star Weekly Active Secure Conversations per org bằng 3,2. Từ đó có ba nhánh xuống ba input: số seat onboard mỗi tổ chức, tỷ lệ verify thiết bị, tỷ lệ quay lại tuần 2.](images/tuan-7b/tuan-7b-ba-input-team-tac-dong-duoc.png)
 
 - North Star tốt thể hiện giá trị user nhận được, thay đổi trước doanh thu và tách được thành input.
 - Không lấy doanh thu làm North Star (đó là kết quả, không phải đòn bẩy), và không có 5 North Star.
