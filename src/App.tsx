@@ -928,9 +928,9 @@ export default function App() {
 
         <main className="main-content">
           {article ? (
-            <ArticlePage article={article} onSelectArticle={selectArticle} onHome={goHome} />
+            <ArticlePage key={article.slug} article={article} onSelectArticle={selectArticle} onHome={goHome} />
           ) : topic ? (
-            <TopicPage group={topic} onHome={goHome} />
+            <TopicPage key={topic.id} group={topic} onHome={goHome} />
           ) : (
             <HomePage
               onSelectArticle={selectArticle}
