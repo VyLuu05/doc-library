@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { articles, getArticle, getGroup, getSectionId, groups, imageSrc, parseInline, resolveHref, sectionText } from './lib/content'
 import type { Article, Block, Inline } from './lib/content'
+import { TopicArt } from './HomeArt'
 
 const RECENT_LIMIT = 5
+
+/** Ba bài mở đầu của ba chủ đề, hiện ở đầu trang chủ. */
 
 function SearchIcon() {
   return (
@@ -202,10 +205,12 @@ function HomePage({
   activeGroup,
   onSelectGroup,
   onSelectArticle,
+  onOpenSearch,
 }: {
   activeGroup: string
   onSelectGroup: (group: string) => void
   onSelectArticle: (slug: string) => void
+  onOpenSearch: () => void
 }) {
   // "Tài liệu gần đây": 5 bài cập nhật mới nhất; trong một chủ đề thì hiện đủ.
   const visibleArticles = activeGroup === 'all'
@@ -216,68 +221,35 @@ function HomePage({
 
   return (
     <div className="home-page">
-      <div className="home-eyebrow"><span /> THƯ VIỆN KIẾN THỨC CỦA BẠN</div>
       <section className="hero">
-        <div className="hero-copy">
-          <p className="overline">HỌC HỎI · GHI CHÚ · PHÁT TRIỂN</p>
-          <h1>Mọi kiến thức,<br /><em>ở đúng một nơi.</em></h1>
-          <p className="hero-intro">
-            Không gian lưu trữ những điều bạn đang học về UX, Product Owner và UI Design.
-            Dễ tìm lại, dễ kết nối và luôn sẵn sàng cho ý tưởng tiếp theo.
-          </p>
-          <button type="button" className="primary-button" onClick={() => onSelectArticle('ux-foundations')}>
-            Bắt đầu khám phá <ArrowIcon />
-          </button>
-        </div>
-        <div className="hero-art" aria-hidden="true">
-          <div className="art-orbit orbit-one" />
-          <div className="art-orbit orbit-two" />
-          <div className="art-sheet sheet-back">
-            <span className="art-label">LEARNING PATH</span>
-            <div className="art-line short" />
-            <div className="art-line" />
-            <div className="art-mini-row"><i /><span /><b /></div>
-          </div>
-          <div className="art-sheet sheet-front">
-            <span className="art-file-icon">✳</span>
-            <span className="art-label">YOUR KNOWLEDGE</span>
-            <strong>Ideas become<br />understanding.</strong>
-            <div className="art-progress"><i /></div>
-            <span className="art-progress-caption">A little, every day</span>
-          </div>
-          <span className="art-spark spark-one">✳</span>
-          <span className="art-spark spark-two">✦</span>
-        </div>
-      </section>
-
-      <div className="section-heading">
-        <div>
-          <p className="overline">KHÁM PHÁ THEO CHỦ ĐỀ</p>
-          <h2>Chọn nơi bạn muốn bắt đầu</h2>
-        </div>
-        <span className="count-pill">{articles.length} tài liệu mẫu</span>
-      </div>
-      <div className="category-grid">
-        {groups.map((group, index) => {
-          const count = articles.filter((article) => article.group === group.id).length
-          return (
+        <h1>Mọi kiến thức, <em>ở đúng một nơi.</em></h1>
+        <p className="hero-intro">
+          {articles.length} tài liệu về UX, Product Owner và UI Design, có hình minh hoạ đi kèm.
+        </p>
+        <button type="button" className="hero-search" onClick={onOpenSearch}>
+          <SearchIcon />
+          <span>Tìm tài liệu, chủ đề...</span>
+          <kbd>⌘ K</kbd>
+        </button>
+        <div className="topic-grid">
+          {groups.map((group) => (
             <button
               type="button"
-              className={`category-card ${group.id}${activeGroup === group.id ? ' selected' : ''}`}
+              className={`topic-card ${group.id}`}
               key={group.id}
+              aria-pressed={activeGroup === group.id}
               onClick={() => onSelectGroup(activeGroup === group.id ? 'all' : group.id)}
             >
-              <span className="category-topline">
-                <span>0{index + 1}</span><span>{String(count).padStart(2, '0')} NOTES</span>
+              <TopicArt group={group.id} />
+              <span className="topic-title">
+                <strong>{group.name}</strong>
+                <span>{articles.filter((article) => article.group === group.id).length} tài liệu</span>
               </span>
-              <span className="category-icon">{group.short}</span>
-              <strong>{group.name}</strong>
-              <span className="category-description">{group.description}</span>
-              <span className="category-link">Khám phá chủ đề <ArrowIcon /></span>
+              <span className="topic-description">{group.description}</span>
             </button>
-          )
-        })}
-      </div>
+          ))}
+        </div>
+      </section>
 
       <div className="section-heading recent-heading">
         <div>
@@ -304,6 +276,17 @@ function HomePage({
       </div>
     </div>
   )
+}
+
+// Trang chủ mở ra chưa có thanh nav, cuộn xuống thì thanh nav mới hiện.
+function useScrolledPast(distance: number) {
+  const [past, setPast] = useState(() => window.scrollY > distance)
+  useEffect(() => {
+    const update = () => setPast(window.scrollY > distance)
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [distance])
+  return past
 }
 
 function useActiveSection(ids: string[]) {
@@ -763,6 +746,7 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const article = getArticle(articleSlug)
+  const scrolled = useScrolledPast(40)
 
   const goHome = () => {
     navigate(null)
@@ -821,7 +805,7 @@ export default function App() {
   }, [])
 
   return (
-    <div className="document-app">
+    <div className={`document-app${article ? '' : ' home'}${article || scrolled ? '' : ' nav-hidden'}`}>
       <header className="topbar">
         <div className="topbar-brand">
           <button
@@ -926,6 +910,7 @@ export default function App() {
               activeGroup={activeGroup}
               onSelectGroup={selectGroup}
               onSelectArticle={selectArticle}
+              onOpenSearch={() => setSearchOpen(true)}
             />
           )}
           <footer className="footer">
