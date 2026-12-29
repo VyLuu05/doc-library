@@ -2,7 +2,7 @@
 title: Carousel
 category: Media & content
 description: Carousel hiển thị một bộ nội dung cuộn được với năm bố cục: multi-browse, uncontained, hero, center-aligned hero và full-screen.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-29
 tags: [OXU, UI Components, Media]
 status: published
 order: 170
@@ -41,14 +41,14 @@ Indicator giúp người dùng đi qua nội dung tuần tự, như testimonial,
 
 ### Kích thước mục
 
-- ✓ Đặt kích thước mục lớn để ảnh và chữ dễ đọc, dễ nhận ra.
-- ✗ Dùng mục nhỏ tới mức không nhận ra ảnh.
+- ✓ Đặt kích thước mục lớn để ảnh và chữ dễ đọc, dễ nhận ra. ![Nên: Đặt kích thước mục lớn để ảnh và chữ dễ đọc, dễ nhận ra.](images/carousel/do-dat-kich-thuoc-muc-lon-de.png)
+- ✗ Dùng mục nhỏ tới mức không nhận ra ảnh. ![Không nên: Dùng mục nhỏ tới mức không nhận ra ảnh.](images/carousel/dont-dung-muc-nho-toi-muc-khong.png)
 
 ### Accessibility
 
-- ✓ Không bao giờ tự chạy khi không có nút tạm dừng nhìn thấy được; tôn trọng tuỳ chọn giảm chuyển động.
-- ✓ Control trước, sau và indicator cần tên truy cập được, như “Slide 2 of 5”.
-- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.
+- ✓ Không bao giờ tự chạy khi không có nút tạm dừng nhìn thấy được; tôn trọng tuỳ chọn giảm chuyển động. ![Nên: Không bao giờ tự chạy khi không có nút tạm dừng nhìn thấy được; tôn trọng tuỳ chọn giảm chuyển động.](images/carousel/do-khong-bao-gio-tu-chay-khi.png)
+- ✓ Control trước, sau và indicator cần tên truy cập được, như “Slide 2 of 5”. ![Nên: Control trước, sau và indicator cần tên truy cập được, như “Slide 2 of 5”.](images/carousel/do-control-truoc-sau-va-indicator-can.png)
+- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được. ![Nên: Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.](images/carousel/do-dung-duoc-hoan-toan-bang-ban.png)
 
 ## Pattern liên quan
 
