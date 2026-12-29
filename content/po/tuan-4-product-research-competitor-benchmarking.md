@@ -2,7 +2,7 @@
 title: "Tuần 4: Product Research & Competitor Benchmarking"
 category: Tuần 4
 description: Research giúp ra quyết định, nhưng không quyết định thay PO. Chọn method theo câu hỏi, benchmark có evidence, đi từ evidence đến insight rồi đến một recommendation có điều kiện.
-updatedAt: 2026-12-21
+updatedAt: 2026-12-29
 tags: [Product Owner, Research, Benchmark, Evidence, Solution proposal]
 status: published
 order: 15
@@ -121,6 +121,8 @@ Bốn nhãn này nối tiếp tinh thần evidence ladder của Tuần 2a: luôn
 ## Từ evidence đến insight
 
 **Quy trình xuyên suốt:** Collect → Understand → Options → Recommend → Package.
+
+![Sơ đồ ngang sáu khối nối nhau bằng mũi tên: Collect, Understand, Options, cân bốn khía cạnh value usability feasibility viability, Recommend với bốn loại kết luận, và Package là solution proposal. Dưới mỗi khối ghi sản phẩm của bước đó.](images/tuan-4/tuan-4-collect-understand-options-recommend-package.png)
 
 Dù có tiếp cận được user hay không, vẫn đi qua 3 bước **Evidence → Finding → Insight**, kèm "chắc đến đâu".
 
