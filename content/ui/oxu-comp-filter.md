@@ -2,7 +2,7 @@
 title: Filter
 category: Data display
 description: Filter giúp thu hẹp tập dữ liệu bằng dropdown hoặc ô tìm kiếm, với bộ lọc đang áp dụng hiện thành badge bỏ được.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-29
 tags: [OXU, UI Components, Data display]
 status: published
 order: 168
@@ -32,19 +32,19 @@ Filter giúp người dùng thu hẹp một tập dữ liệu bằng cách hiệ
 
 ### Khi nào dùng
 
-- ✓ Dùng filter để giúp người dùng duyệt tập dữ liệu lớn.
+- ✓ Dùng filter để giúp người dùng duyệt tập dữ liệu lớn. ![Nên: Dùng filter để giúp người dùng duyệt tập dữ liệu lớn.](images/filter/do-dung-filter-de-giup-nguoi-dung.png)
 
 ### Badge bộ lọc
 
-- ✓ Khi các badge bộ lọc vượt quá một dòng, xuống dòng tiếp theo.
-- ✗ Bắt đầu dòng badge mới khi dòng hiện tại chưa đầy.
-- ✗ Để badge tràn hoặc bị container cắt mất.
+- ✓ Khi các badge bộ lọc vượt quá một dòng, xuống dòng tiếp theo. ![Nên: Khi các badge bộ lọc vượt quá một dòng, xuống dòng tiếp theo.](images/filter/do-khi-cac-badge-bo-loc-vuot.png)
+- ✗ Bắt đầu dòng badge mới khi dòng hiện tại chưa đầy. ![Không nên: Bắt đầu dòng badge mới khi dòng hiện tại chưa đầy.](images/filter/dont-bat-dau-dong-badge-moi-khi.png)
+- ✗ Để badge tràn hoặc bị container cắt mất. ![Không nên: Để badge tràn hoặc bị container cắt mất.](images/filter/dont-de-badge-tran-hoac-bi-container.png)
 
 ### Accessibility
 
-- ✓ Thông báo số kết quả sau khi bộ lọc thay đổi.
-- ✓ Badge bộ lọc bỏ được cần tên truy cập được.
-- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.
+- ✓ Thông báo số kết quả sau khi bộ lọc thay đổi. ![Nên: Thông báo số kết quả sau khi bộ lọc thay đổi.](images/filter/do-thong-bao-so-ket-qua-sau.png)
+- ✓ Badge bộ lọc bỏ được cần tên truy cập được. ![Nên: Badge bộ lọc bỏ được cần tên truy cập được.](images/filter/do-badge-bo-loc-bo-duoc-can.png)
+- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được. ![Nên: Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.](images/filter/do-dung-duoc-hoan-toan-bang-ban.png)
 
 ## Pattern liên quan
 
