@@ -2,7 +2,7 @@
 title: Image Slider
 category: Media & content
 description: Image Slider hiển thị một bộ ảnh người dùng tự chuyển, không tự chạy, dùng giữa trang để làm nổi sản phẩm ưu tiên.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-29
 tags: [OXU, UI Components, Media]
 status: published
 order: 172
@@ -32,20 +32,20 @@ Component này chỉ có một biến thể mặc định.
 
 ### Ảnh
 
-- ✓ Dùng ảnh khác nhau cho mỗi slide.
-- ✓ Dùng 4–10 ảnh; càng ít slide càng dễ dùng.
-- ✗ Lặp lại cùng một ảnh.
+- ✓ Dùng ảnh khác nhau cho mỗi slide. ![Nên: Dùng ảnh khác nhau cho mỗi slide.](images/image-slider/do-dung-anh-khac-nhau-cho-moi.png)
+- ✓ Dùng 4–10 ảnh; càng ít slide càng dễ dùng. ![Nên: Dùng 4–10 ảnh; càng ít slide càng dễ dùng.](images/image-slider/do-dung-4-10-anh-cang-it.png)
+- ✗ Lặp lại cùng một ảnh. ![Không nên: Lặp lại cùng một ảnh.](images/image-slider/dont-lap-lai-cung-mot-anh.png)
 
 ### Vị trí và nội dung
 
-- ✗ Dùng slider làm thành phần hero.
-- ✗ Thêm chữ hoặc CTA vào slider.
+- ✗ Dùng slider làm thành phần hero. ![Không nên: Dùng slider làm thành phần hero.](images/image-slider/dont-dung-slider-lam-thanh-phan-hero.png)
+- ✗ Thêm chữ hoặc CTA vào slider. ![Không nên: Thêm chữ hoặc CTA vào slider.](images/image-slider/dont-them-chu-hoac-cta-vao-slider.png)
 
 ### Accessibility
 
-- ✓ Mỗi ảnh cần alt text.
-- ✓ Nút trước và sau cần tên truy cập được.
-- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.
+- ✓ Mỗi ảnh cần alt text. ![Nên: Mỗi ảnh cần alt text.](images/image-slider/do-moi-anh-can-alt-text.png)
+- ✓ Nút trước và sau cần tên truy cập được. ![Nên: Nút trước và sau cần tên truy cập được.](images/image-slider/do-nut-truoc-va-sau-can-ten.png)
+- ✓ Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được. ![Nên: Dùng được hoàn toàn bằng bàn phím (Tab để tới, Enter hoặc Space để kích hoạt) với focus ring nhìn thấy được.](images/image-slider/do-dung-duoc-hoan-toan-bang-ban.png)
 
 ## Pattern liên quan
 
