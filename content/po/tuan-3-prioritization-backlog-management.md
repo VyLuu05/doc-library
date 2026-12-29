@@ -2,7 +2,7 @@
 title: "Tuần 3: Prioritization & Backlog Management"
 category: Tuần 3
 description: Cần gì trước khi tạo backlog, một backlog item tốt gồm gì, xếp hạng bằng tiêu chí và framework nào, và khi nào backlog sẵn sàng để review và để dev làm.
-updatedAt: 2026-12-21
+updatedAt: 2026-12-29
 tags: [Product Owner, Backlog, Prioritization, WSJF, Definition of Ready]
 status: published
 order: 14
@@ -162,6 +162,8 @@ Thống nhất các luật này trước với team và stakeholder, để việ
 | Ready | Đạt Definition of Ready và đã ước lượng | Team đồng ý trong refinement |
 | In sprint | Được chọn trong sprint planning | Team |
 | Done | Đạt Definition of Done | Team làm, PO accept |
+
+![Sơ đồ sáu trạng thái nối tiếp của một backlog item: Draft, PO review, Internal review, Ready, In sprint, Done. Dưới mỗi bước ghi người chuyển trạng thái. Cổng Definition of Ready đặt trước Ready, cổng Definition of Done đặt trước Done.](images/tuan-3/tuan-3-y-tuong-hoac-yeu-cau-da.png)
 
 ## Review trước khi vào sprint
 
