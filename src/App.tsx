@@ -760,21 +760,24 @@ function navigate(slug: string | null) {
 
 export default function App() {
   const [articleSlug, setArticleSlug] = useState(readSlugFromLocation)
-  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({ ux: true, po: true, ui: true })
+  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>(() => {
+    const group = getArticle(readSlugFromLocation())?.group
+    return group ? { [group]: true } : { ux: true, po: true, ui: true }
+  })
   const [searchOpen, setSearchOpen] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const article = getArticle(articleSlug)
   const topic = article || !articleSlug ? undefined : getGroup(articleSlug)
   const isHome = !article && !topic
 
-  // Vào trang chủ đề thì menu trái chỉ mở chủ đề đó; mở một bài thì chủ đề của bài luôn mở.
+  // Sang chủ đề khác thì menu trái chỉ mở chủ đề đó, để bài đang đọc nằm ngay trên đầu menu. Đổi bài trong cùng chủ đề thì giữ nguyên các nhóm đang mở.
   const currentGroup = topic?.id ?? article?.group
   const menuKey = topic ? `topic:${topic.id}` : currentGroup
   const [prevMenuKey, setPrevMenuKey] = useState<string | undefined>(article?.group)
   if (menuKey !== prevMenuKey) {
     setPrevMenuKey(menuKey)
-    if (topic) setExpandedGroups({ [topic.id]: true })
-    else if (currentGroup) setExpandedGroups((current) => ({ ...current, [currentGroup]: true }))
+    const sameGroup = !topic && prevMenuKey?.replace('topic:', '') === currentGroup
+    if (currentGroup) setExpandedGroups((current) => (sameGroup ? { ...current, [currentGroup]: true } : { [currentGroup]: true }))
   }
 
   const goHome = () => {
