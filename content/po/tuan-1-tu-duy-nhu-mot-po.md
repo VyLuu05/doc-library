@@ -2,7 +2,7 @@
 title: "Tuần 1: Tư duy như một Product Owner"
 category: Tuần 1
 description: Bảy nguyên tắc nền tảng giúp bạn chuyển từ "làm thế nào" sang "tại sao", từ output sang outcome, và chịu trách nhiệm cho quyết định sản phẩm.
-updatedAt: 2026-12-18
+updatedAt: 2026-12-29
 tags: [Product Owner, Mindset, Think like a PO]
 status: published
 order: 11
@@ -77,6 +77,8 @@ Khi cân nhắc, hãy đặt hai nhóm yếu tố lên bàn cân:
 | **User impact:** ảnh hưởng tới bao nhiêu user, ở mức nào | **Effort:** công sức cần bỏ ra |
 | **Business value:** giá trị mang lại cho business | **Dependency:** phụ thuộc vào ai, vào gì |
 | **Urgency:** mức độ gấp | **Constraint** và **competing priorities:** giới hạn và những việc khác đang tranh nguồn lực |
+
+![Chiếc cân hai đĩa thăng bằng. Đĩa Lợi ích có User impact, Business value và Urgency. Đĩa Chi phí và rủi ro có Effort, Dependency, Constraint và competing priorities. Bên dưới là ba kết luận: giữ nguyên, thay đổi, chưa commit, kèm câu hỏi thông tin nào sẽ khiến mình đổi kết luận.](images/tuan-1/tuan-1-business-value-gia-tri-mang-lai.png)
 
 Kết luận không nhất thiết là "làm" hay "không làm". Nó có thể là **giữ nguyên**, **thay đổi**, hoặc **chưa commit**. Điều quan trọng là biết rõ **thông tin nào sẽ khiến mình đổi kết luận**, để khi thông tin đó xuất hiện, bạn quyết định lại nhanh và có cơ sở.
 
