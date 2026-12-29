@@ -2,7 +2,7 @@
 title: "Tuần 6: Communication & Stakeholder Management"
 category: Tuần 6
 description: PO không chỉ nhận yêu cầu rồi chuyển cho team. Làm cầu nối hai chiều, thuyết phục bằng dữ liệu khi không có quyền ra lệnh, đàm phán theo lợi ích và minh bạch về trade-off.
-updatedAt: 2026-12-21
+updatedAt: 2026-12-29
 tags: [Product Owner, Stakeholder, Communication, Negotiation, Trade-off]
 status: published
 order: 18
@@ -17,6 +17,8 @@ Bài này dùng lại nhiều thứ từ các tuần trước: framework xếp h
 ## PO là cầu nối giữa business và team
 
 PO đứng ở giữa chiến lược kinh doanh và việc thực thi kỹ thuật. Thông tin phải đi theo **cả hai chiều**:
+
+![Sơ đồ ba khối nằm ngang: Business, Product Owner, Dev Team. Mũi tên hai chiều nối các khối: từ Business sang Dev Team là nhu cầu của business, từ Dev Team về Business là năng lực, rủi ro và tiến độ. Ba việc của PO ghi quanh khối giữa.](images/tuan-6/tuan-6-po-dung-o-giua-chien-luoc.png)
 
 - Đưa nhu cầu của business xuống team.
 - Đưa thực tế của team (năng lực, rủi ro, tiến độ) lên business.
