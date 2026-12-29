@@ -2,7 +2,7 @@
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   font-family: var(--font-sans);
   color: #292730;
-  background: #fbfafc;
+  background: #fefefe;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -47,7 +47,7 @@ button:focus-visible {
   --sticky-top: 88px;
   min-height: 100vh;
   color: var(--ink);
-  background: #f9f9f9;
+  background: #fefefe;
 }
 
 .topbar {
@@ -534,7 +534,7 @@ button:focus-visible {
 
 .home-page {
   container-type: inline-size;
-  max-width: 1050px;
+  max-width: 1160px;
   margin: 0 auto;
   padding: 8px 0 56px;
 }
@@ -558,32 +558,10 @@ button:focus-visible {
   stroke-linejoin: round;
 }
 
-/* Trang chủ có nền riêng. Thanh nav nằm đè lên trang nên khi hiện ra không đẩy nội dung xuống. */
-.document-app.home {
-  background: #fff1cf;
-}
-
+/* Trang chủ không có menu trái, vào chủ đề hoặc bài viết thì menu mới hiện. Trên điện thoại menu vẫn mở được bằng nút ở góc. */
 @media (min-width: 681px) {
-  .home .topbar {
-    position: fixed;
-    inset: 0 0 auto;
-    transition: transform 220ms ease;
-  }
-
-  .home.nav-hidden .topbar:not(:focus-within) {
-    transform: translateY(-101%);
-  }
-
-  .home.nav-hidden {
-    --sticky-top: 16px;
-  }
-
-  .home .workspace {
-    min-height: 100vh;
-  }
-
   .home .sidebar {
-    transition: top 220ms ease, height 220ms ease;
+    display: none;
   }
 }
 
@@ -596,7 +574,7 @@ button:focus-visible {
 }
 
 .home .footer {
-  border-color: #e8d5a5;
+  border-color: #e0dfe3;
 }
 
 .home .footer > span:first-child,
@@ -606,7 +584,7 @@ button:focus-visible {
 
 .home .recent-list {
   padding: 4px 14px;
-  border: 0;
+  border: 1px solid #e6e5e8;
   border-radius: 20px;
   background: var(--paper);
 }
@@ -621,14 +599,14 @@ button:focus-visible {
 }
 
 .hero {
-  padding-top: 52px;
+  padding-top: 72px;
   text-align: center;
 }
 
 .hero h1 {
   margin: 0;
   color: var(--ink);
-  font-size: clamp(32px, 5.2cqi, 54px);
+  font-size: clamp(32px, 5.6cqi, 64px);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.12;
@@ -698,11 +676,24 @@ button:focus-visible {
   outline-color: var(--ink);
 }
 
+.topic-card:focus-visible,
+.topic-item:focus-visible,
+.breadcrumb a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
 .topic-grid {
-  margin-top: 48px;
+  margin-top: 60px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
+}
+
+.topic-card,
+.topic-item {
+  color: var(--ink);
+  text-decoration: none;
 }
 
 .topic-card {
@@ -710,9 +701,8 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 0;
+  border: 1px solid #e6e5e8;
   border-radius: 20px;
-  color: var(--ink);
   background: var(--paper);
   cursor: pointer;
   text-align: left;
@@ -720,7 +710,7 @@ button:focus-visible {
 }
 
 .topic-card:hover,
-.topic-card[aria-pressed='true'] {
+.topic-item:hover {
   box-shadow: 0 0 0 2px var(--ink);
 }
 
@@ -770,8 +760,126 @@ button:focus-visible {
   line-height: 1.5;
 }
 
+.topic-page {
+  container-type: inline-size;
+  padding-bottom: 48px;
+}
+
+.topic-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 38%);
+  overflow: hidden;
+}
+
+.topic-header > div:first-child {
+  padding: 34px 40px 32px;
+}
+
+.topic-header h1 {
+  margin: 0 0 12px;
+  font-size: clamp(32px, 4vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.topic-count {
+  margin: 20px 0 0;
+  color: #65616d;
+  font-size: 14px;
+}
+
+.topic-header-art {
+  display: grid;
+  place-items: center;
+}
+
+.topic-header-art svg {
+  width: 100%;
+  display: block;
+}
+
+.topic-header-art.ux {
+  background: #cfe7d9;
+}
+
+.topic-header-art.po {
+  background: #ffcf9e;
+}
+
+.topic-header-art.ui {
+  background: #ddd5fc;
+}
+
+.topic-section h2 {
+  margin: 36px 0 14px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.topic-list {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.topic-section h2 + .topic-list {
+  margin-top: 0;
+}
+
+.topic-item {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid #e6e5e8;
+  border-radius: 16px;
+  background: var(--paper);
+  transition: box-shadow 150ms ease;
+}
+
+.topic-item strong {
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.topic-item span {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #65616d;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.topic-item small {
+  margin-top: auto;
+  padding-top: 4px;
+  color: #65616d;
+  font-size: 13px;
+}
+
+@container (max-width: 620px) {
+  .topic-header,
+  .topic-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topic-header > div:first-child {
+    padding: 24px 20px;
+  }
+
+  .topic-header-art {
+    order: -1;
+  }
+}
+
 /* Theo bề rộng của trang chủ chứ không theo màn hình, vì cột menu bên trái có lúc hiện, lúc ẩn. */
-@container (max-width: 760px) {
+@container (max-width: 640px) {
   .hero {
     padding-top: 28px;
   }
@@ -809,16 +917,6 @@ button:focus-visible {
 
 .recent-heading {
   margin-top: 41px;
-}
-
-.text-button {
-  padding: 6px 0;
-  border: 0;
-  color: var(--primary);
-  background: transparent;
-  cursor: pointer;
-  font-size: 13px;
-  font-weight: 650;
 }
 
 .recent-list {
@@ -1009,6 +1107,11 @@ button:focus-visible {
   font-size: 12px;
 }
 
+.breadcrumb a {
+  color: #8d8995;
+  text-decoration: none;
+}
+
 .breadcrumb button {
   padding: 0;
   border: 0;
@@ -1018,6 +1121,7 @@ button:focus-visible {
   font-size: inherit;
 }
 
+.breadcrumb a:hover,
 .breadcrumb button:hover {
   color: var(--primary);
 }

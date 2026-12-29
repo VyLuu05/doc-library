@@ -202,22 +202,15 @@ function SidebarSeries({
 }
 
 function HomePage({
-  activeGroup,
-  onSelectGroup,
   onSelectArticle,
   onOpenSearch,
 }: {
-  activeGroup: string
-  onSelectGroup: (group: string) => void
   onSelectArticle: (slug: string) => void
   onOpenSearch: () => void
 }) {
-  // "Tài liệu gần đây": 5 bài cập nhật mới nhất; trong một chủ đề thì hiện đủ.
-  const visibleArticles = activeGroup === 'all'
-    ? [...articles]
-      .sort((a, b) => b.updatedAtIso.localeCompare(a.updatedAtIso) || b.order - a.order)
-      .slice(0, RECENT_LIMIT)
-    : articles.filter((article) => article.group === activeGroup)
+  const recentArticles = [...articles]
+    .sort((a, b) => b.updatedAtIso.localeCompare(a.updatedAtIso) || b.order - a.order)
+    .slice(0, RECENT_LIMIT)
 
   return (
     <div className="home-page">
@@ -233,35 +226,26 @@ function HomePage({
         </button>
         <div className="topic-grid">
           {groups.map((group) => (
-            <button
-              type="button"
-              className={`topic-card ${group.id}`}
-              key={group.id}
-              aria-pressed={activeGroup === group.id}
-              onClick={() => onSelectGroup(activeGroup === group.id ? 'all' : group.id)}
-            >
+            <a className={`topic-card ${group.id}`} key={group.id} href={docsPath(group.id)} data-doc-slug={group.id}>
               <TopicArt group={group.id} />
               <span className="topic-title">
                 <strong>{group.name}</strong>
                 <span>{articles.filter((article) => article.group === group.id).length} tài liệu</span>
               </span>
               <span className="topic-description">{group.description}</span>
-            </button>
+            </a>
           ))}
         </div>
       </section>
 
       <div className="section-heading recent-heading">
         <div>
-          <p className="overline">{activeGroup === 'all' ? 'ĐỌC VÀ TIẾP TỤC HỌC' : getGroup(activeGroup)?.name.toUpperCase()}</p>
-          <h2>{activeGroup === 'all' ? 'Tài liệu gần đây' : 'Tài liệu trong chủ đề'}</h2>
+          <p className="overline">ĐỌC VÀ TIẾP TỤC HỌC</p>
+          <h2>Tài liệu gần đây</h2>
         </div>
-        {activeGroup !== 'all' && (
-          <button type="button" className="text-button" onClick={() => onSelectGroup('all')}>Xem tất cả</button>
-        )}
       </div>
       <div className="recent-list">
-        {visibleArticles.map((article, index) => (
+        {recentArticles.map((article, index) => (
           <button type="button" className="recent-row" key={article.slug} onClick={() => onSelectArticle(article.slug)}>
             <span className={`recent-number ${article.group}`}>0{index + 1}</span>
             <span className="recent-copy">
@@ -278,15 +262,46 @@ function HomePage({
   )
 }
 
-// Trang chủ mở ra chưa có thanh nav, cuộn xuống thì thanh nav mới hiện.
-function useScrolledPast(distance: number) {
-  const [past, setPast] = useState(() => window.scrollY > distance)
-  useEffect(() => {
-    const update = () => setPast(window.scrollY > distance)
-    window.addEventListener('scroll', update, { passive: true })
-    return () => window.removeEventListener('scroll', update)
-  }, [distance])
-  return past
+// Trang của một chủ đề (/docs/ux, /docs/po, /docs/ui): mọi bài trong chủ đề, xếp theo nhóm.
+function TopicPage({ group, onHome }: { group: (typeof groups)[number]; onHome: () => void }) {
+  const list = articles.filter((article) => article.group === group.id)
+  const categories = [...new Set(list.map((article) => article.category))]
+    .map((title) => ({ title, items: list.filter((article) => article.category === title) }))
+  const singles = categories.filter((category) => category.items.length === 1).flatMap((category) => category.items)
+  // Product Owner gần như mỗi tuần một bài nên để liền một danh sách. Chủ đề khác gom các nhóm chỉ có một bài lên đầu.
+  const sections = list.length < categories.length * 2
+    ? [{ title: '', items: list }]
+    : [{ title: '', items: singles }, ...categories.filter((category) => category.items.length > 1)].filter((section) => section.items.length)
+
+  return (
+    <div className="topic-page">
+      <header className="card topic-header">
+        <div>
+          <div className="breadcrumb">
+            <button type="button" onClick={onHome}>Document</button><span>/</span><span>{group.name}</span>
+          </div>
+          <h1>{group.name}</h1>
+          <p className="article-description">{group.description}</p>
+          <p className="topic-count">{list.length} tài liệu</p>
+        </div>
+        <div className={`topic-header-art ${group.id}`}><TopicArt group={group.id} /></div>
+      </header>
+      {sections.map((section) => (
+        <section className="topic-section" key={section.title}>
+          {section.title && <h2>{section.title}</h2>}
+          <div className="topic-list">
+            {section.items.map((article) => (
+              <a className="topic-item" key={article.slug} href={docsPath(article.slug)} data-doc-slug={article.slug}>
+                <strong>{article.title}</strong>
+                <span>{article.description}</span>
+                <small>{article.readTime}</small>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  )
 }
 
 function useActiveSection(ids: string[]) {
@@ -385,7 +400,7 @@ function ArticlePage({
       <header className="card article-header">
         <div className="breadcrumb">
           <button type="button" onClick={onHome}>Document</button><span>/</span>
-          <button type="button" onClick={onHome}>{group?.name}</button><span>/</span>
+          <a href={docsPath(article.group)} data-doc-slug={article.group}>{group?.name}</a><span>/</span>
           {article.series && <><span>{article.series}</span><span>/</span></>}
           <span>{article.series ? article.title : article.category}</span>
         </div>
@@ -741,21 +756,31 @@ function navigate(slug: string | null) {
 
 export default function App() {
   const [articleSlug, setArticleSlug] = useState(readSlugFromLocation)
-  const [activeGroup, setActiveGroup] = useState('all')
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({ ux: true, po: true, ui: true })
   const [searchOpen, setSearchOpen] = useState(false)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const article = getArticle(articleSlug)
-  const scrolled = useScrolledPast(40)
+  const topic = article || !articleSlug ? undefined : getGroup(articleSlug)
+  const isHome = !article && !topic
+
+  // Vào trang chủ đề thì menu trái chỉ mở chủ đề đó; mở một bài thì chủ đề của bài luôn mở.
+  const currentGroup = topic?.id ?? article?.group
+  const menuKey = topic ? `topic:${topic.id}` : currentGroup
+  const [prevMenuKey, setPrevMenuKey] = useState<string | undefined>(article?.group)
+  if (menuKey !== prevMenuKey) {
+    setPrevMenuKey(menuKey)
+    if (topic) setExpandedGroups({ [topic.id]: true })
+    else if (currentGroup) setExpandedGroups((current) => ({ ...current, [currentGroup]: true }))
+  }
 
   const goHome = () => {
     navigate(null)
     setArticleSlug(null)
-    setActiveGroup('all')
     setSidebarOpen(false)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  // slug là của một bài, hoặc của một chủ đề (ux, po, ui).
   const selectArticle = (slug: string) => {
     navigate(slug)
     setArticleSlug(slug)
@@ -764,15 +789,10 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
-  const selectGroup = (group: string) => {
-    setActiveGroup(group)
-    goHome()
-    if (group !== 'all') setActiveGroup(group)
-  }
-
   useEffect(() => {
     const onPopState = () => {
       setArticleSlug(readSlugFromLocation())
+      setSidebarOpen(false)
       window.scrollTo({ top: 0, behavior: 'smooth' })
     }
     // In-article links to other articles navigate without a full page load.
@@ -805,7 +825,7 @@ export default function App() {
   }, [])
 
   return (
-    <div className={`document-app${article ? '' : ' home'}${article || scrolled ? '' : ' nav-hidden'}`}>
+    <div className={`document-app${isHome ? ' home' : ''}`}>
       <header className="topbar">
         <div className="topbar-brand">
           <button
@@ -823,13 +843,13 @@ export default function App() {
           <span className="brand-subtitle">KNOWLEDGE SPACE</span>
         </div>
         <nav className="top-nav" aria-label="Chủ đề tài liệu">
-          <button className={activeGroup === 'all' && !article ? 'active' : ''} onClick={() => selectGroup('all')} type="button">Tất cả</button>
+          <button className={isHome ? 'active' : ''} onClick={goHome} type="button">Tất cả</button>
           {groups.map((group) => (
             <button
               type="button"
-              className={activeGroup === group.id || article?.group === group.id ? 'active' : ''}
+              className={currentGroup === group.id ? 'active' : ''}
               key={group.id}
-              onClick={() => selectGroup(group.id)}
+              onClick={() => selectArticle(group.id)}
             >
               {group.short}
             </button>
@@ -845,7 +865,7 @@ export default function App() {
       <div className="workspace">
         {sidebarOpen && <button className="mobile-scrim" aria-label="Đóng menu" onClick={() => setSidebarOpen(false)} />}
         <aside className={`sidebar card${sidebarOpen ? ' open' : ''}`}>
-          <button type="button" className={`sidebar-home${!article ? ' active' : ''}`} onClick={goHome}>
+          <button type="button" className={`sidebar-home${isHome ? ' active' : ''}`} onClick={goHome}>
             <span className="home-icon">⌂</span> Tổng quan
           </button>
           <div className="sidebar-heading">
@@ -861,7 +881,7 @@ export default function App() {
                   <button
                     className="sidebar-group-title"
                     type="button"
-                    aria-expanded={expanded}
+                    aria-expanded={Boolean(expanded)}
                     onClick={() => setExpandedGroups((current) => ({ ...current, [group.id]: !current[group.id] }))}
                   >
                     <span className={`sidebar-group-icon ${group.id}`}>{group.short.slice(0, 1)}</span>
@@ -905,10 +925,10 @@ export default function App() {
         <main className="main-content">
           {article ? (
             <ArticlePage article={article} onSelectArticle={selectArticle} onHome={goHome} />
+          ) : topic ? (
+            <TopicPage group={topic} onHome={goHome} />
           ) : (
             <HomePage
-              activeGroup={activeGroup}
-              onSelectGroup={selectGroup}
               onSelectArticle={selectArticle}
               onOpenSearch={() => setSearchOpen(true)}
             />
