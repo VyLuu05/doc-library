@@ -2,7 +2,7 @@
 title: Layout: Grid và spacing
 category: UI Foundation
 description: Vùng bố cục, spacing, grid và các page template đã duyệt của OXU: trang ứng dụng 3 cấp điều hướng và email.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-30
 tags: [OXU, UI Foundation]
 status: published
 order: 12
@@ -76,15 +76,15 @@ Viết nội dung email theo UX Writing Guideline.
 
 ### Spacing
 
-- ✓ Dùng các giá trị spacing có sẵn (8 / 16 / 24 px, 64 / 80 px).
-- ✓ Giữ nhóm lồng bên trong sát hơn nhóm cha.
-- ✗ Tự đặt giá trị spacing riêng.
+- ✓ Dùng các giá trị spacing có sẵn (8 / 16 / 24 px, 64 / 80 px). ![Nên: Dùng các giá trị spacing có sẵn (8 / 16 / 24 px, 64 / 80 px).](images/layout/do-dung-cac-gia-tri-spacing-co.png)
+- ✓ Giữ nhóm lồng bên trong sát hơn nhóm cha. ![Nên: Giữ nhóm lồng bên trong sát hơn nhóm cha.](images/layout/do-giu-nhom-long-ben-trong-sat.png)
+- ✗ Tự đặt giá trị spacing riêng. ![Không nên: Tự đặt giá trị spacing riêng.](images/layout/dont-tu-dat-gia-tri-spacing-rieng.png)
 
 ### Trang ứng dụng
 
-- ✓ Dùng một hành động chính mỗi trang, đặt ở góc trên phải vùng nội dung.
-- ✓ Đặt tiêu đề trang ngay dưới breadcrumbs; thêm mô tả một dòng khi trang cần ngữ cảnh.
-- ✓ Ẩn sidebar cấp 2 khi ứng dụng không có section con (biến thể iframe without menu 3).
+- ✓ Dùng một hành động chính mỗi trang, đặt ở góc trên phải vùng nội dung. ![Nên: Dùng một hành động chính mỗi trang, đặt ở góc trên phải vùng nội dung.](images/layout/do-dung-mot-hanh-dong-chinh-moi.png)
+- ✓ Đặt tiêu đề trang ngay dưới breadcrumbs; thêm mô tả một dòng khi trang cần ngữ cảnh. ![Nên: Đặt tiêu đề trang ngay dưới breadcrumbs; thêm mô tả một dòng khi trang cần ngữ cảnh.](images/layout/do-dat-tieu-de-trang-ngay-duoi.png)
+- ✓ Ẩn sidebar cấp 2 khi ứng dụng không có section con (biến thể iframe without menu 3). ![Nên: Ẩn sidebar cấp 2 khi ứng dụng không có section con (biến thể iframe without menu 3).](images/layout/do-an-sidebar-cap-2-khi-ung.png)
 
 ## Pattern liên quan
 
