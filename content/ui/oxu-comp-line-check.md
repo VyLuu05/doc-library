@@ -2,7 +2,7 @@
 title: Line check
 category: Engagement
 description: Line check cho phép kiểm tra tốc độ internet khả dụng tại một địa chỉ cụ thể: tốc độ, trạng thái 5G và gói nâng cấp.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-30
 tags: [OXU, UI Components, Engagement]
 status: published
 order: 182
@@ -32,18 +32,18 @@ Mỗi viewport (mobile, tablet, desktop) có phiên bản riêng.
 
 ### Nhất quán
 
-- ✓ Dùng component nhất quán trên mọi portal, và dùng đúng phiên bản cho từng viewport.
-- ✗ Đổi style hoặc hành vi của component.
+- ✓ Dùng component nhất quán trên mọi portal, và dùng đúng phiên bản cho từng viewport. ![Nên: Dùng component nhất quán trên mọi portal, và dùng đúng phiên bản cho từng viewport.](images/line-check/do-dung-component-nhat-quan-tren-moi.png)
+- ✗ Đổi style hoặc hành vi của component. ![Không nên: Đổi style hoặc hành vi của component.](images/line-check/dont-doi-style-hoac-hanh-vi-cua.png)
 
 ### Nội dung
 
-- ✗ Thêm chữ hoặc xuống dòng thủ công vào nội dung của component.
+- ✗ Thêm chữ hoặc xuống dòng thủ công vào nội dung của component. ![Không nên: Thêm chữ hoặc xuống dòng thủ công vào nội dung của component.](images/line-check/dont-them-chu-hoac-xuong-dong-thu.png)
 
 ### Accessibility
 
-- ✓ Liên kết trường địa chỉ với nhãn.
-- ✓ Thông báo kết quả cho trình đọc màn hình khi kiểm tra xong.
-- ✓ Hiện tốc độ và tình trạng khả dụng bằng chữ, không chỉ bằng icon hoặc màu.
+- ✓ Liên kết trường địa chỉ với nhãn. ![Nên: Liên kết trường địa chỉ với nhãn.](images/line-check/do-lien-ket-truong-dia-chi-voi.png)
+- ✓ Thông báo kết quả cho trình đọc màn hình khi kiểm tra xong. ![Nên: Thông báo kết quả cho trình đọc màn hình khi kiểm tra xong.](images/line-check/do-thong-bao-ket-qua-cho-trinh.png)
+- ✓ Hiện tốc độ và tình trạng khả dụng bằng chữ, không chỉ bằng icon hoặc màu. ![Nên: Hiện tốc độ và tình trạng khả dụng bằng chữ, không chỉ bằng icon hoặc màu.](images/line-check/do-hien-toc-do-va-tinh-trang.png)
 
 ## Pattern liên quan
 
