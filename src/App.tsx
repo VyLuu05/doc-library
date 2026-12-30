@@ -147,28 +147,63 @@ function SidebarArticle({
 
 type SidebarEntry =
   | { kind: 'article'; article: Article }
-  | { kind: 'series'; title: string; articles: Article[] }
+  | { kind: 'series' | 'folder'; title: string; articles: Article[] }
 
-/** Gom các bài liền nhau có cùng `series` thành một mục cha. */
-function toSidebarEntries(list: Article[]): SidebarEntry[] {
+/** Gom các bài liền nhau: cùng `folder` thành một thư mục, trong đó cùng `series` thành một mục cha. */
+function toSidebarEntries(list: Article[], insideFolder = false): SidebarEntry[] {
   const entries: SidebarEntry[] = []
   for (const article of list) {
     const last = entries[entries.length - 1]
-    if (article.series && last?.kind === 'series' && last.title === article.series) last.articles.push(article)
+    const folder = insideFolder ? undefined : article.folder
+    if (folder && last?.kind === 'folder' && last.title === folder) last.articles.push(article)
+    else if (folder) entries.push({ kind: 'folder', title: folder, articles: [article] })
+    else if (article.series && last?.kind === 'series' && last.title === article.series) last.articles.push(article)
     else if (article.series) entries.push({ kind: 'series', title: article.series, articles: [article] })
     else entries.push({ kind: 'article', article })
   }
   return entries
 }
 
+function SidebarEntries({
+  entries,
+  activeSlug,
+  onSelect,
+}: {
+  entries: SidebarEntry[]
+  activeSlug?: string
+  onSelect: (slug: string) => void
+}) {
+  return entries.map((entry) =>
+    entry.kind === 'article' ? (
+      <SidebarArticle
+        key={entry.article.slug}
+        article={entry.article}
+        active={activeSlug === entry.article.slug}
+        onSelect={onSelect}
+      />
+    ) : (
+      <SidebarSeries
+        key={`${entry.kind}:${entry.title}`}
+        title={entry.title}
+        items={entry.articles}
+        isFolder={entry.kind === 'folder'}
+        activeSlug={activeSlug}
+        onSelect={onSelect}
+      />
+    ),
+  )
+}
+
 function SidebarSeries({
   title,
   items,
+  isFolder,
   activeSlug,
   onSelect,
 }: {
   title: string
   items: Article[]
+  isFolder: boolean
   activeSlug?: string
   onSelect: (slug: string) => void
 }) {
@@ -192,9 +227,11 @@ function SidebarSeries({
       </button>
       {open && (
         <div className="sidebar-series-items">
-          {items.map((item) => (
-            <SidebarArticle key={item.slug} article={item} active={activeSlug === item.slug} onSelect={onSelect} />
-          ))}
+          <SidebarEntries
+            entries={isFolder ? toSidebarEntries(items, true) : items.map((article) => ({ kind: 'article', article }))}
+            activeSlug={activeSlug}
+            onSelect={onSelect}
+          />
         </div>
       )}
     </div>
@@ -405,8 +442,9 @@ function ArticlePage({
         <div className="breadcrumb">
           <button type="button" onClick={onHome}>Document</button><span>/</span>
           <a href={docsPath(article.group)} data-doc-slug={article.group}>{group?.name}</a><span>/</span>
+          {article.folder && <><span>{article.folder}</span><span>/</span></>}
           {article.series && <><span>{article.series}</span><span>/</span></>}
-          <span>{article.series ? article.title : article.category}</span>
+          <span>{article.folder || article.series ? article.title : article.category}</span>
         </div>
         <div className={`article-label ${article.group}`}><span />{group?.name.toUpperCase()}<i />{article.category.toUpperCase()}</div>
         <h1>{article.title}</h1>
@@ -898,24 +936,11 @@ export default function App() {
                   </button>
                   {expanded && (
                     <div className="sidebar-items">
-                      {toSidebarEntries(groupArticles).map((entry) =>
-                        entry.kind === 'series' ? (
-                          <SidebarSeries
-                            key={`series:${entry.title}`}
-                            title={entry.title}
-                            items={entry.articles}
-                            activeSlug={article?.slug}
-                            onSelect={selectArticle}
-                          />
-                        ) : (
-                          <SidebarArticle
-                            key={entry.article.slug}
-                            article={entry.article}
-                            active={article?.slug === entry.article.slug}
-                            onSelect={selectArticle}
-                          />
-                        ),
-                      )}
+                      <SidebarEntries
+                        entries={toSidebarEntries(groupArticles)}
+                        activeSlug={article?.slug}
+                        onSelect={selectArticle}
+                      />
                     </div>
                   )}
                 </div>

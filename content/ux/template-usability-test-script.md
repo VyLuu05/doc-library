@@ -7,6 +7,7 @@ tags: [Template, Usability Test, Testing]
 status: published
 order: 12.2
 series: "Template: Testing"
+folder: "Bộ template UX"
 ---
 
 ## Dùng khi nào?

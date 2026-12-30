@@ -7,6 +7,7 @@ tags: [Template, Checklist, Audit]
 status: published
 order: 14.3
 series: "Template: Audit"
+folder: "Bộ template UX"
 ---
 
 ## Dùng khi nào?

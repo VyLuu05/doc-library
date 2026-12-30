@@ -7,6 +7,7 @@ tags: [Hướng dẫn, Scoring, Audit]
 status: published
 order: 14.2
 series: "Template: Audit"
+folder: "Bộ template UX"
 ---
 
 ## Đọc trước lần audit đầu tiên

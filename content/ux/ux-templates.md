@@ -1,11 +1,12 @@
 ---
-title: "Bộ template UX"
+title: "Chọn template phù hợp"
 category: Templates
 description: Chọn đúng template cho từng việc: tìm hiểu vấn đề, nghiên cứu, kiểm thử và audit.
 updatedAt: 2026-12-30
 tags: [Template, Research, Testing, Audit]
 status: published
 order: 10
+folder: "Bộ template UX"
 ---
 
 ## Chọn template theo việc đang làm

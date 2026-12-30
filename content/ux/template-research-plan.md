@@ -7,6 +7,7 @@ tags: [Template, Research Plan, Research]
 status: published
 order: 10.2
 series: "Template: Research"
+folder: "Bộ template UX"
 ---
 
 ## Dùng khi nào?

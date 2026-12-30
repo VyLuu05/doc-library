@@ -7,6 +7,7 @@ tags: [Template, Discovery, Research]
 status: published
 order: 10.1
 series: "Template: Research"
+folder: "Bộ template UX"
 ---
 
 ## Dùng khi nào?

@@ -7,6 +7,7 @@ tags: [Template, Consent, Testing]
 status: published
 order: 12.3
 series: "Template: Testing"
+folder: "Bộ template UX"
 ---
 
 ## Dùng khi nào?

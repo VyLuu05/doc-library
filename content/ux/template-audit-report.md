@@ -7,6 +7,7 @@ tags: [Template, Report, Audit]
 status: published
 order: 14.4
 series: "Template: Audit"
+folder: "Bộ template UX"
 ---
 
 ## Dùng khi nào?

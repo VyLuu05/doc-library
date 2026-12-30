@@ -45,6 +45,8 @@ export type Article = {
   order: number
   /** Tên mục cha trong sidebar: các bài cùng series được gom lại (vd: Tuần 5a, 5b). */
   series?: string
+  /** Tên thư mục trong sidebar, bọc ngoài các series (vd: Bộ template UX). */
+  folder?: string
   /** Slug cũ của bài (đã đổi tên hoặc tách bài): link cũ tự chuyển về bài này. */
   aliases: string[]
   sections: Section[]
@@ -423,6 +425,7 @@ export function parseArticle(raw: string, path: string): ParseResult {
       status,
       order: Number.isFinite(order) && str('order') ? order : 999,
       ...(str('series') ? { series: str('series') } : {}),
+      ...(str('folder') ? { folder: str('folder') } : {}),
       aliases: Array.isArray(data.aliases) ? data.aliases : str('aliases') ? [str('aliases')] : [],
       sections,
     },

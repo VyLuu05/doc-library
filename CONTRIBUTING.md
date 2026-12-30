@@ -41,6 +41,7 @@ tags: [User story, Backlog]
 status: draft          # draft | review | published
 order: 3               # thứ tự trong nhóm (không bắt buộc)
 series: "Tuần 5: ..."   # gom các bài liền nhau cùng series thành một mục cha trong sidebar (không bắt buộc)
+folder: "Bộ ..."       # thư mục bọc ngoài các series liền nhau trong sidebar (không bắt buộc)
 readTime: 5            # số phút đọc (không bắt buộc, mặc định tự tính)
 ---
 

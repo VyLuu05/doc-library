@@ -7,6 +7,7 @@ tags: [Template, Report, Testing]
 status: published
 order: 12.5
 series: "Template: Testing"
+folder: "Bộ template UX"
 ---
 
 ## Dùng khi nào?
