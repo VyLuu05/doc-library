@@ -2,7 +2,7 @@
 title: Typography
 category: UI Foundation
 description: Font Inter, thang chữ Display/Heading/Paragraph, độ đậm và cách định dạng nhấn mạnh trong OXU.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-30
 tags: [OXU, UI Foundation]
 status: published
 order: 11
@@ -46,23 +46,23 @@ Không dùng chữ nhỏ hơn 16 px trong ô nhập của form trên mobile, đ�
 
 ### Headings
 
-- ✓ Dùng H1 một lần mỗi trang; giữ thứ tự H1 → H6, không nhảy cấp.
-- ✗ Chọn cấp heading theo kích thước; hãy dùng đúng cấp và đúng style.
+- ✓ Dùng H1 một lần mỗi trang; giữ thứ tự H1 → H6, không nhảy cấp. ![Nên: Dùng H1 một lần mỗi trang; giữ thứ tự H1 → H6, không nhảy cấp.](images/typography/do-dung-h1-mot-lan-moi-trang.png)
+- ✗ Chọn cấp heading theo kích thước; hãy dùng đúng cấp và đúng style. ![Không nên: Chọn cấp heading theo kích thước; hãy dùng đúng cấp và đúng style.](images/typography/dont-chon-cap-heading-theo-kich-thuoc.png)
 
 ### Body
 
-- ✓ Dùng Paragraph Medium (16 px) cho chữ để đọc; giữ mỗi dòng khoảng 60–80 ký tự.
-- ✗ Dùng Bold cho đoạn văn dài.
+- ✓ Dùng Paragraph Medium (16 px) cho chữ để đọc; giữ mỗi dòng khoảng 60–80 ký tự. ![Nên: Dùng Paragraph Medium (16 px) cho chữ để đọc; giữ mỗi dòng khoảng 60–80 ký tự.](images/typography/do-dung-paragraph-medium-16-px-cho.png)
+- ✗ Dùng Bold cho đoạn văn dài. ![Không nên: Dùng Bold cho đoạn văn dài.](images/typography/dont-dung-bold-cho-doan-van-dai.png)
 
 ### UI text
 
-- ✓ Dùng Paragraph Small (14 px) Medium hoặc Semi Bold cho nút, badge, link, header bảng, phân trang và giá trị trong card.
-- ✗ Dùng style chữ UI làm heading.
+- ✓ Dùng Paragraph Small (14 px) Medium hoặc Semi Bold cho nút, badge, link, header bảng, phân trang và giá trị trong card. ![Nên: Dùng Paragraph Small (14 px) Medium hoặc Semi Bold cho nút, badge, link, header bảng, phân trang và giá trị trong card.](images/typography/do-dung-paragraph-small-14-px-medium.png)
+- ✗ Dùng style chữ UI làm heading. ![Không nên: Dùng style chữ UI làm heading.](images/typography/dont-dung-style-chu-ui-lam-heading.png)
 
 ### Numbers
 
-- ✓ Dùng chữ số đều độ rộng (tính năng `tnum` của Inter) trong bảng để các chữ số thẳng hàng.
-- ✗ Dùng chữ số tỉ lệ (proportional) trong bảng.
+- ✓ Dùng chữ số đều độ rộng (tính năng `tnum` của Inter) trong bảng để các chữ số thẳng hàng. ![Nên: Dùng chữ số đều độ rộng (tính năng tnum của Inter) trong bảng để các chữ số thẳng hàng.](images/typography/do-dung-chu-so-deu-do-rong.png)
+- ✗ Dùng chữ số tỉ lệ (proportional) trong bảng. ![Không nên: Dùng chữ số tỉ lệ (proportional) trong bảng.](images/typography/dont-dung-chu-so-ti-le-proportional.png)
 
 ## Pattern liên quan
 
