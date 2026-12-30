@@ -2,7 +2,7 @@
 title: Elevation và shadow
 category: UI Foundation
 description: Các cấp elevation từ phẳng tới top, thang shadow xs–3xl và cách dùng shadow tiết chế trong OXU.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-30
 tags: [OXU, UI Foundation]
 status: published
 order: 13
@@ -45,13 +45,13 @@ Mọi shadow đều màu đen (`#000000`), không có spread. Effect style trong
 
 ### Nhất quán
 
-- ✓ Dùng cùng một cấp elevation cho cùng một loại bề mặt trên mọi sản phẩm OXU.
-- ✓ Kết hợp shadow với viền 1 px trên bề mặt trắng đặt trên nền trắng để cạnh vẫn rõ.
+- ✓ Dùng cùng một cấp elevation cho cùng một loại bề mặt trên mọi sản phẩm OXU. ![Nên: Dùng cùng một cấp elevation cho cùng một loại bề mặt trên mọi sản phẩm OXU.](images/elevation/do-dung-cung-mot-cap-elevation-cho.png)
+- ✓ Kết hợp shadow với viền 1 px trên bề mặt trắng đặt trên nền trắng để cạnh vẫn rõ. ![Nên: Kết hợp shadow với viền 1 px trên bề mặt trắng đặt trên nền trắng để cạnh vẫn rõ.](images/elevation/do-ket-hop-shadow-voi-vien-1.png)
 
 ### Tiết chế
 
-- ✗ Chồng nhiều shadow hoặc dùng shadow có màu.
-- ✗ Dùng cùng lúc shadow và nền gradient trên một thành phần nhỏ.
+- ✗ Chồng nhiều shadow hoặc dùng shadow có màu. ![Không nên: Chồng nhiều shadow hoặc dùng shadow có màu.](images/elevation/dont-chong-nhieu-shadow-hoac-dung-shadow.png)
+- ✗ Dùng cùng lúc shadow và nền gradient trên một thành phần nhỏ. ![Không nên: Dùng cùng lúc shadow và nền gradient trên một thành phần nhỏ.](images/elevation/dont-dung-cung-luc-shadow-va-nen.png)
 
 ## Pattern liên quan
 
