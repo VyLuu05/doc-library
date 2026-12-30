@@ -688,7 +688,7 @@ function ContentBlock({
         )
       })
       const marked = block.items.some((item) => DO_MARK.test(item) || DONT_MARK.test(item))
-      return block.ordered ? <ol>{items}</ol> : <ul className={marked ? 'mark-list' : undefined}>{items}</ul>
+      return block.ordered ? <ol>{items}</ol> : <ul className={marked ? 'mark-list' : block.items.every((item) => item.startsWith('☐')) ? 'check-list' : undefined}>{items}</ul>
     }
     case 'callout':
       return <blockquote><span>GHI NHỚ</span><p><RichText text={block.text} /></p></blockquote>

@@ -2321,3 +2321,7 @@ button:focus-visible {
 @keyframes frame-in { from { opacity: 0; transform: scale(0.72); } }
 @keyframes breathe { 50% { transform: scale(1.06); } }
 @keyframes swatch-in { from { opacity: 0; transform: translateY(-26px); } }
+
+/* Checklist trong template: ô ☐ thay cho dấu chấm đầu dòng. */
+.article-body ul.check-list { list-style: none; padding-left: 0; }
+.article-body ul.check-list li { padding-left: 1.2em; text-indent: -1.2em; }
