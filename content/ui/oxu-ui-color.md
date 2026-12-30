@@ -2,7 +2,7 @@
 title: Color
 category: UI Foundation
 description: Bảng màu OXU: màu cốt lõi, màu ngữ nghĩa, màu thương hiệu, thang màu 50–900 và quy tắc tương phản.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-30
 tags: [OXU, UI Foundation]
 status: published
 order: 10
@@ -99,38 +99,38 @@ So với nền trắng. WCAG 2.1 AA yêu cầu 4.5:1 cho chữ thường và 3:1
 
 ### Primary
 
-- ✓ Dùng Primary cho hành động quan trọng nhất và trạng thái đã chọn chính, như Create workspace hoặc Submit request.
-- ✗ Dùng Primary để trang trí, cho hành động phụ hoặc các thành phần tranh giành sự chú ý.
+- ✓ Dùng Primary cho hành động quan trọng nhất và trạng thái đã chọn chính, như Create workspace hoặc Submit request. ![Nên: Dùng Primary cho hành động quan trọng nhất và trạng thái đã chọn chính, như Create workspace hoặc Submit request.](images/color/do-dung-primary-cho-hanh-dong-quan.png)
+- ✗ Dùng Primary để trang trí, cho hành động phụ hoặc các thành phần tranh giành sự chú ý. ![Không nên: Dùng Primary để trang trí, cho hành động phụ hoặc các thành phần tranh giành sự chú ý.](images/color/dont-dung-primary-de-trang-tri-cho.png)
 
 ### Neutrals
 
-- ✓ Dùng thang đen và xám cho chữ, viền, đường phân cách và bề mặt: Dark cho chữ chính, Gray cho chữ phụ, gray 1000–1200 cho nền.
-- ✗ Dùng màu thương hiệu cho chữ nội dung.
+- ✓ Dùng thang đen và xám cho chữ, viền, đường phân cách và bề mặt: Dark cho chữ chính, Gray cho chữ phụ, gray 1000–1200 cho nền. ![Nên: Dùng thang đen và xám cho chữ, viền, đường phân cách và bề mặt: Dark cho chữ chính, Gray cho chữ phụ, gray 1000–1200 cho nền.](images/color/do-dung-thang-den-va-xam-cho.png)
+- ✗ Dùng màu thương hiệu cho chữ nội dung. ![Không nên: Dùng màu thương hiệu cho chữ nội dung.](images/color/dont-dung-mau-thuong-hieu-cho-chu.png)
 
 ### Semantic
 
-- ✓ Chỉ dùng Success, Warning và Error để báo trạng thái, luôn kèm icon và chữ.
-- ✗ Dùng màu ngữ nghĩa để trang trí hoặc làm thương hiệu.
+- ✓ Chỉ dùng Success, Warning và Error để báo trạng thái, luôn kèm icon và chữ. ![Nên: Chỉ dùng Success, Warning và Error để báo trạng thái, luôn kèm icon và chữ.](images/color/do-chi-dung-success-warning-va-error.png)
+- ✗ Dùng màu ngữ nghĩa để trang trí hoặc làm thương hiệu. ![Không nên: Dùng màu ngữ nghĩa để trang trí hoặc làm thương hiệu.](images/color/dont-dung-mau-ngu-nghia-de-trang.png)
 
 ### Brand colors
 
-- ✓ Dùng màu thương hiệu cho nhận diện sản phẩm, danh mục, tag và biểu đồ: bước nhạt (50–100) cho nền, 500–700 cho icon và điểm nhấn.
-- ✗ Thêm màu hoặc biến thể chưa được duyệt làm loãng thương hiệu OXU.
+- ✓ Dùng màu thương hiệu cho nhận diện sản phẩm, danh mục, tag và biểu đồ: bước nhạt (50–100) cho nền, 500–700 cho icon và điểm nhấn. ![Nên: Dùng màu thương hiệu cho nhận diện sản phẩm, danh mục, tag và biểu đồ: bước nhạt (50–100) cho nền, 500–700 cho icon và điểm nhấn.](images/color/do-dung-mau-thuong-hieu-cho-nhan.png)
+- ✗ Thêm màu hoặc biến thể chưa được duyệt làm loãng thương hiệu OXU. ![Không nên: Thêm màu hoặc biến thể chưa được duyệt làm loãng thương hiệu OXU.](images/color/dont-them-mau-hoac-bien-the-chua.png)
 
 ### Gradient
 
-- ✓ Dùng Gradient 1 tiết chế, ở vùng hero và điểm nhấn thương hiệu.
-- ✗ Dùng gradient phía sau nội dung dày đặc hoặc dữ liệu quan trọng.
+- ✓ Dùng Gradient 1 tiết chế, ở vùng hero và điểm nhấn thương hiệu. ![Nên: Dùng Gradient 1 tiết chế, ở vùng hero và điểm nhấn thương hiệu.](images/color/do-dung-gradient-1-tiet-che-o.png)
+- ✗ Dùng gradient phía sau nội dung dày đặc hoặc dữ liệu quan trọng. ![Không nên: Dùng gradient phía sau nội dung dày đặc hoặc dữ liệu quan trọng.](images/color/dont-dung-gradient-phia-sau-noi-dung.png)
 
 ### Links
 
-- ✓ Link trong đoạn văn dùng Primary kèm gạch chân, tách biệt rõ với chữ xung quanh.
-- ✗ Chỉ dùng màu để nhận biết link.
+- ✓ Link trong đoạn văn dùng Primary kèm gạch chân, tách biệt rõ với chữ xung quanh. ![Nên: Link trong đoạn văn dùng Primary kèm gạch chân, tách biệt rõ với chữ xung quanh.](images/color/do-link-trong-doan-van-dung-primary.png)
+- ✗ Chỉ dùng màu để nhận biết link. ![Không nên: Chỉ dùng màu để nhận biết link.](images/color/dont-chi-dung-mau-de-nhan-biet.png)
 
 ### Accessibility
 
-- ✓ Luôn thêm icon, nhãn hoặc hoa văn bên cạnh màu.
-- ✗ Chỉ dựa vào màu để truyền tải thông tin.
+- ✓ Luôn thêm icon, nhãn hoặc hoa văn bên cạnh màu. ![Nên: Luôn thêm icon, nhãn hoặc hoa văn bên cạnh màu.](images/color/do-luon-them-icon-nhan-hoac-hoa.png)
+- ✗ Chỉ dựa vào màu để truyền tải thông tin. ![Không nên: Chỉ dựa vào màu để truyền tải thông tin.](images/color/dont-chi-dua-vao-mau-de-truyen.png)
 
 ## Pattern liên quan
 
