@@ -2,7 +2,7 @@
 title: Focus
 category: UI Foundation
 description: Focus ring thống nhất cho mọi thành phần tương tác: màu, độ dày, khoảng cách và cách hiển thị trong OXU.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-31
 tags: [OXU, UI Foundation]
 status: published
 order: 15
@@ -26,17 +26,17 @@ Mọi thành phần tương tác đều hiện **focus ring nhìn thấy đượ
 
 ### Khi nào hiện ring
 
-- ✓ Chỉ hiện ring khi focus bằng **bàn phím**, không hiện khi click chuột.
-- ✗ Bỏ outline focus mà không có cách thể hiện thay thế.
+- ✓ Chỉ hiện ring khi focus bằng **bàn phím**, không hiện khi click chuột. ![Nên: Chỉ hiện ring khi focus bằng bàn phím, không hiện khi click chuột.](images/focus/do-chi-hien-ring-khi-focus-bang.png)
+- ✗ Bỏ outline focus mà không có cách thể hiện thay thế. ![Không nên: Bỏ outline focus mà không có cách thể hiện thay thế.](images/focus/dont-bo-outline-focus-ma-khong-co.png)
 
 ### Ô nhập chữ
 
-- ✓ Đổi viền sang Blue 500 **và** hiện ring.
-- ✗ Chỉ dựa vào màu viền để thể hiện focus.
+- ✓ Đổi viền sang Blue 500 **và** hiện ring. ![Nên: Đổi viền sang Blue 500 và hiện ring.](images/focus/do-doi-vien-sang-blue-500-va.png)
+- ✗ Chỉ dựa vào màu viền để thể hiện focus. ![Không nên: Chỉ dựa vào màu viền để thể hiện focus.](images/focus/dont-chi-dua-vao-mau-vien-de.png)
 
 ### Nền tối
 
-- ✓ Trên nền tối hoặc nền xanh, dùng ring màu **trắng**.
+- ✓ Trên nền tối hoặc nền xanh, dùng ring màu **trắng**. ![Nên: Trên nền tối hoặc nền xanh, dùng ring màu trắng.](images/focus/do-tren-nen-toi-hoac-nen-xanh.png)
 
 ## Pattern liên quan
 
