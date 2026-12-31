@@ -2,7 +2,7 @@
 title: Motion
 category: UI Foundation
 description: Tốc độ, easing và quy tắc chuyển động ngắn, tinh tế, có mục đích trong OXU.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-31
 tags: [OXU, UI Foundation]
 status: published
 order: 17
@@ -38,22 +38,22 @@ Lưu ý: Confluence ghi rằng Figma chưa có thông số motion. Hai bảng b�
 
 ### Animation
 
-- ✓ Animate độ mờ và vị trí/tỉ lệ.
-- ✓ Animation thoát dài khoảng 70% thời lượng animation vào.
-- ✗ Animate chiều rộng và chiều cao.
+- ✓ Animate độ mờ và vị trí/tỉ lệ. ![Nên: Animate độ mờ và vị trí/tỉ lệ.](images/motion/do-animate-do-mo-va-vi-tri.png)
+- ✓ Animation thoát dài khoảng 70% thời lượng animation vào. ![Nên: Animation thoát dài khoảng 70% thời lượng animation vào.](images/motion/do-animation-thoat-dai-khoang-70-thoi.png)
+- ✗ Animate chiều rộng và chiều cao. ![Không nên: Animate chiều rộng và chiều cao.](images/motion/dont-animate-chieu-rong-va-chieu-cao.png)
 
 ### Nội dung
 
-- ✗ Animate nội dung người dùng cần đọc.
-- ✗ Tự chạy chuyển động không tạm dừng được (Countdown, Carousel trong phần Components).
+- ✗ Animate nội dung người dùng cần đọc. ![Không nên: Animate nội dung người dùng cần đọc.](images/motion/dont-animate-noi-dung-nguoi-dung-can.png)
+- ✗ Tự chạy chuyển động không tạm dừng được (Countdown, Carousel trong phần Components). ![Không nên: Tự chạy chuyển động không tạm dừng được (Countdown, Carousel trong phần Components).](images/motion/dont-tu-chay-chuyen-dong-khong-tam.png)
 
 ### Reduced motion
 
-- ✓ Tôn trọng cài đặt giảm chuyển động của thiết bị: thay chuyển động bằng hiệu ứng mờ dần hoặc không animation (hiệu ứng sóng của Skeleton Loader).
+- ✓ Tôn trọng cài đặt giảm chuyển động của thiết bị: thay chuyển động bằng hiệu ứng mờ dần hoặc không animation (hiệu ứng sóng của Skeleton Loader). ![Nên: Tôn trọng cài đặt giảm chuyển động của thiết bị: thay chuyển động bằng hiệu ứng mờ dần hoặc không animation (hiệu ứng sóng của Skeleton Loader).](images/motion/do-ton-trong-cai-dat-giam-chuyen.png)
 
 ### Loading
 
-- ✓ Chỉ hiện chỉ báo loading sau 300 ms, để thao tác nhanh không chớp spinner.
+- ✓ Chỉ hiện chỉ báo loading sau 300 ms, để thao tác nhanh không chớp spinner. ![Nên: Chỉ hiện chỉ báo loading sau 300 ms, để thao tác nhanh không chớp spinner.](images/motion/do-chi-hien-chi-bao-loading-sau.png)
 
 ## Pattern liên quan
 
