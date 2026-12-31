@@ -1414,6 +1414,13 @@ button:focus-visible {
   list-style: none;
 }
 
+/* Only ✓ or only ✗: lay the images out in the same two columns, so each keeps the size it has in a pair */
+.content-section .dodont-gallery:only-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(240px, calc(50% - 10px)), 1fr));
+}
+
 .content-section .dodont-gallery li {
   margin: 0;
   padding: 0;
