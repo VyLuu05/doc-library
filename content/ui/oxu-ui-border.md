@@ -2,7 +2,7 @@
 title: Border
 category: UI Foundation
 description: Độ dày, màu viền theo trạng thái và quy tắc dùng viền liền, viền nét đứt trong OXU.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-31
 tags: [OXU, UI Foundation]
 status: published
 order: 14
@@ -29,12 +29,12 @@ Viền dùng để tách vùng và bao quanh control. Figma dùng viền **1 px*
 
 ### Kiểu viền
 
-- ✓ Dùng viền **liền** trong UI.
-- ✗ Dùng viền nét đứt ngoài vùng thả file (dropzone) và placeholder trống.
+- ✓ Dùng viền **liền** trong UI. ![Nên: Dùng viền liền trong UI.](images/border/do-dung-vien-lien-trong-ui.png)
+- ✗ Dùng viền nét đứt ngoài vùng thả file (dropzone) và placeholder trống. ![Không nên: Dùng viền nét đứt ngoài vùng thả file (dropzone) và placeholder trống.](images/border/dont-dung-vien-net-dut-ngoai-vung.png)
 
 ### Kết hợp
 
-- ✗ Dùng cùng lúc viền và shadow đậm trên cùng một card.
+- ✗ Dùng cùng lúc viền và shadow đậm trên cùng một card. ![Không nên: Dùng cùng lúc viền và shadow đậm trên cùng một card.](images/border/dont-dung-cung-luc-vien-va-shadow.png)
 
 ## Pattern liên quan
 
