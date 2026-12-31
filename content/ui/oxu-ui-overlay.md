@@ -2,7 +2,7 @@
 title: Overlay
 category: UI Foundation
 description: Lớp phủ phía sau modal, trên hình ảnh, cho trạng thái hover và tooltip trong OXU.
-updatedAt: 2026-12-23
+updatedAt: 2026-12-31
 tags: [OXU, UI Foundation]
 status: published
 order: 16
@@ -29,12 +29,12 @@ Hai mức overlay 20% và 50% trên hình ảnh lấy từ phần UI Components.
 
 ### Modal
 
-- ✓ Dùng overlay đen 50% phía sau modal và drawer.
-- ✗ Cho click vào overlay đóng modal quan trọng.
+- ✓ Dùng overlay đen 50% phía sau modal và drawer. ![Nên: Dùng overlay đen 50% phía sau modal và drawer.](images/overlay/do-dung-overlay-den-50-phia-sau.png)
+- ✗ Cho click vào overlay đóng modal quan trọng. ![Không nên: Cho click vào overlay đóng modal quan trọng.](images/overlay/dont-cho-click-vao-overlay-dong-modal.png)
 
 ### Hình ảnh
 
-- ✓ Chọn 20% cho hình yên, 50% cho hình rối, để chữ trên hình luôn dễ đọc.
+- ✓ Chọn 20% cho hình yên, 50% cho hình rối, để chữ trên hình luôn dễ đọc. ![Nên: Chọn 20% cho hình yên, 50% cho hình rối, để chữ trên hình luôn dễ đọc.](images/overlay/do-chon-20-cho-hinh-yen-50.png)
 
 ## Pattern liên quan
 
